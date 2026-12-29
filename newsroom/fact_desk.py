@@ -16,6 +16,8 @@ def review(story, source, ask):
         if not isinstance(item, dict):
             return ["사실검증 결과를 읽을 수 없습니다"]
         quote, reason = str(item.get("quote", "")).strip(), str(item.get("reason", "")).strip()
+        if item.get("verdict") == "ok":  # 살펴보니 맞다고 스스로 적은 항목
+            continue
         # 글에 없는 문장을 문제 삼은 지적은 검증부의 착각이므로 버린다.
         if quote and json.dumps(quote, ensure_ascii=False)[1:-1] in whole:
             problems.append(f"원문과 맞지 않음: “{quote}” ({reason})")
