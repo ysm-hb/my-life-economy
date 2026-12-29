@@ -10,4 +10,4 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python3 -c "from marketing.company import stats_desk, trend_desk; stats_desk.run(); print(trend_desk.run().split('# 최근 30일')[-1][:1800])"
+        run: python3 -c "from marketing.company import stats_desk, trend_desk; print(stats_desk.run()); print(trend_desk.run().split('# 최근 30일')[-1][:1800])"
