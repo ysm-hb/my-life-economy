@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내 생에 경제</title>
+<meta name="claude:search" content="하루 세 건 이내의 공공기관 경제 발표를 쉬운 말로 풀고, 학생부터 은퇴기까지 다섯 시기별 영향과 할 일, 퀴즈 3종을 보여 주는 생활경제 학습 사이트. 노란 언덕길 그림에서 시기를 고른다.">
+<meta name="description" content="공공기관 경제 발표를 쉬운 해설, 퀴즈 3종, 생애주기별 할 일로 풀어 드려요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top"><a class="name" href="index.html">내 생에 경제</a><nav><a href="#archive">지난 호</a><a href="about.html">운영 원칙</a></nav></header>
+<main>
+<section class="band hero">
+  <h1>오늘의 경제 소식, 내 시기엔 무슨 뜻일까</h1>
+  <p id="date" role="status">오늘 호를 불러오고 있어요.</p>
+  <div class="road">
+    <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="905" cy="92" r="54" fill="var(--sun)"/>
+      <path d="M0 210C180 120 330 190 500 150S860 90 1200 180V380H0z" fill="var(--hill1)"/>
+      <path d="M0 270C220 200 420 270 640 225S1010 190 1200 250V380H0z" fill="var(--hill2)"/>
+      <path d="M-20 352C200 290 380 350 600 312S1000 290 1220 330" fill="none" stroke="var(--road)" stroke-width="44"/>
+      <path d="M-20 352C200 290 380 350 600 312S1000 290 1220 330" fill="none" stroke="var(--dash)" stroke-width="3" stroke-dasharray="20 18"/>
+      <g><path d="M60 210h120v96H60z" fill="var(--wall)"/><path d="M150 210h30v96h-30z" fill="var(--shade)"/><path d="M50 212l70-44 70 44z" fill="var(--red)"/><path d="M118 168v-42h2v42z" fill="var(--ink)"/><path d="M120 127l32 9-32 10z" fill="var(--red)"/><path d="M108 262h26v44h-26z" fill="var(--ink)"/><path d="M72 228h22v20H72zM144 228h22v20h-22z" fill="var(--glass)"/></g>
+      <g><path d="M312 132h92v178h-92z" fill="var(--ink2)"/><path d="M380 132h24v178h-24z" fill="var(--ink)"/><path d="M324 148h16v18h-16zM350 148h16v18h-16zM324 180h16v18h-16zM350 180h16v18h-16zM324 212h16v18h-16zM350 212h16v18h-16z" fill="var(--lit)"/><path d="M336 268h22v42h-22z" fill="var(--glass)"/></g>
+      <g><path d="M540 214h124v90H540z" fill="var(--wall)"/><path d="M636 214h28v90h-28z" fill="var(--shade)"/><path d="M526 218l76-62 76 62z" fill="var(--red)"/><path d="M640 160h16v34h-16z" fill="var(--ink)"/><path d="M588 252h28v52h-28z" fill="var(--ink2)"/><path d="M552 232h24v24h-24z" fill="var(--glass)"/><path d="M690 272h38a19 19 0 0 1-38 0z" fill="var(--red)"/><path d="M709 272v-20a20 20 0 0 1 19 20z" fill="var(--ink)"/><circle cx="699" cy="298" r="6" fill="var(--ink)"/><circle cx="720" cy="298" r="6" fill="var(--ink)"/></g>
+      <g><path d="M792 142h70v158h-70zM872 110h64v190h-64z" fill="var(--wall)"/><path d="M844 142h18v158h-18zM918 110h18v190h-18z" fill="var(--shade)"/><path d="M802 158h34v12h-34zM802 184h34v12h-34zM802 210h34v12h-34zM802 236h34v12h-34zM880 126h30v12h-30zM880 152h30v12h-30zM880 178h30v12h-30zM880 204h30v12h-30zM880 230h30v12h-30z" fill="var(--glass)"/></g>
+      <g><path d="M1106 306v-90h14v90z" fill="var(--ink)"/><circle cx="1112" cy="180" r="56" fill="var(--leaf)"/><path d="M1112 124a56 56 0 0 1 0 112 80 80 0 0 0 0-112z" fill="var(--leaf2)"/><path d="M1010 262h76v9h-76zM1010 280h76v9h-76zM1018 289h8v20h-8zM1070 289h8v20h-8z" fill="var(--red)"/></g>
+    </svg>
+    <div id="stages" role="group" aria-label="내 시기 고르기"></div>
+  </div>
+</section>
+<section class="band" id="today">
+  <h2>오늘의 소식</h2>
+  <div id="stories" role="group" aria-label="소식 고르기"></div>
+</section>
+<article id="story" tabindex="-1"></article>
+<section class="band" id="archive"><h2>지난 호</h2><ul id="editions"></ul></section>
+</main>
+<footer class="band">
+  <p><b>이 글은 생성형 AI가 썼어요.</b> 공공기관 발표를 바탕으로 AI가 해설과 퀴즈를 만들고, 자동 검수를 거쳐 발행해요. 틀린 내용이 있을 수 있으니 중요한 결정 전에는 원문과 담당 기관에서 확인하세요.</p>
+  <p>경제 교육용 자료이며 투자, 세무, 법률 자문이 아니에요. 특정 금융상품을 권하지 않아요. 정부나 공공기관이 운영하는 사이트가 아니에요.</p>
+  <p>회원가입, 광고, 방문 추적이 없어요. 고른 시기와 퀴즈 기록은 이 기기에만 저장돼요. <a href="about.html">운영 원칙 보기</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+name: 매일 발행
+
+# 스위치: 저장소 변수 PUBLISH가 on일 때만 매일 자동 실행되고 사이트가 공개된다.
+# 꺼져 있을 때 Run workflow를 누르면 글만 만들어 저장하고, 공개하지 않는다.
+
+on:
+  schedule: # 한국시간 오전 7시 23분. 실패하면 10시 23분, 오후 1시 23분에 다시 시도한다.
+    - cron: "23 22 * * *"
+    - cron: "23 1 * * *"
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/daily.yml"]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  newsroom:
+    if: vars.PUBLISH == 'on' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 테스트
+        run: python -m unittest discover -s tests
+      - name: 다섯 부서 실행
+        id: newsroom
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          python -u -m newsroom 2>&1 | tee run.log
+      - name: 결과와 자료 창고 저장
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p briefs state
+          git add -A site/data briefs state
+          git diff --staged --quiet || git commit -m "$(TZ=Asia/Seoul date +%F) 운영 기록"
+          git push
+      - name: 마지막 시도까지 실패하면 알림
+        if: steps.newsroom.outcome == 'failure' && (github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "오늘 호를 내지 못했습니다. 사이트에는 지난 호가 그대로 있습니다."; echo; echo '```'; tail -n 40 run.log; echo '```'; echo "실행 기록: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > alert.md
+          open=$(gh issue list --state open --search "발행 실패 in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file alert.md; else gh issue create --title "발행 실패 알림" --body-file alert.md; fi
+      - name: 실패를 표시
+        if: steps.newsroom.outcome == 'failure'
+        run: exit 1
+
+  deploy:
+    needs: newsroom
+    if: ${{ !cancelled() && vars.PUBLISH == 'on' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
