@@ -7,7 +7,7 @@ from .common import prompt
 def review(story, source, ask):
     """문제 목록. 비어 있으면 통과. 답의 모양이 이상하면 통과시키지 않는다."""
     answer = ask(prompt("fact_desk", story=story, source=source[:9000]))
-    found = answer.get("problems") if isinstance(answer, dict) else answer  # 목록만 바로 답할 때도 있다
+    found = answer.get("problems") if isinstance(answer, dict) else answer or None  # 지적 목록만 바로 답할 때도 있다. 빈 답은 통과로 보지 않는다
     if not isinstance(found, list):
         return ["사실검증 결과를 읽을 수 없습니다"]
     whole = json.dumps(story, ensure_ascii=False)
