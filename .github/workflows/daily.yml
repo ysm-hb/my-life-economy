@@ -53,7 +53,7 @@ jobs:
           set -o pipefail
           python -u -m newsroom 2>&1 | tee run.log
       - name: 시험 결과 보기
-        if: inputs.trial
+        if: inputs.trial && steps.newsroom.outcome == 'success'
         run: cat "site/data/$(TZ=Asia/Seoul date +%F).json"
       - name: 결과와 자료 창고 저장
         if: github.event_name != 'push' && !inputs.trial
@@ -65,7 +65,7 @@ jobs:
           git diff --staged --quiet || git commit -m "$(TZ=Asia/Seoul date +%F) 운영 기록"
           git push
       - name: 마지막 시도까지 실패하면 알림
-        if: steps.newsroom.outcome == 'failure' && (github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch')
+        if: steps.newsroom.outcome == 'failure' && !inputs.trial && (github.event.schedule == '23 4 * * *' || github.event_name == 'workflow_dispatch')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
