@@ -18,7 +18,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 
 # latest 별칭은 모델 세대가 바뀌어도 고칠 필요가 없다. 붐비면 다음 모델로 넘어가고, 한도가 큰 lite를 끝에 둔다.
 MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest").split(",") if m.strip()]
+    "GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-2.5-flash").split(",") if m.strip()]
 
 
 def today():
@@ -56,7 +56,7 @@ def ask_gemini(text):
     if not key:
         raise RuntimeError("GEMINI_API_KEY가 없습니다. README의 '처음 한 번만' 항목을 보세요.")
     problems = []
-    for attempt in range(2):
+    for wait in (30, 90, 0):  # 붐비는 시간은 잠깐일 때가 많아 간격을 늘려 다시 묻는다.
         for model in list(MODELS):
             body = json.dumps({
                 "model": model, "temperature": 0.4, "reasoning_effort": "low",
@@ -77,6 +77,5 @@ def ask_gemini(text):
             print(f"[AI] {problems[-1]}, 다음 모델로 넘어갑니다.")
             MODELS.remove(model)
             MODELS.append(model)
-        if attempt == 0:
-            time.sleep(30)
+        time.sleep(wait)
     raise RuntimeError("Gemini 호출 실패 - " + ", ".join(problems))
