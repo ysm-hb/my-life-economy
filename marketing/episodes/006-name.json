@@ -1,0 +1,288 @@
+{
+ "id": "006-name",
+ "title": "돈을 늦게 갚으면 이름이 지워진다",
+ "villain": "연체",
+ "summary": "대출이나 카드값을 제때 갚지 않으면 연체 기록이 신용평가에 나쁜 영향을 줄 수 있어요. 신용이 나빠지면 대출이 어려워지거나 이자가 비싸질 수 있어요.",
+ "todo": "자동이체 날짜와 월급날을 비교해 보기",
+ "disclaimer": "금융 상식: 연체와 신용. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "starter",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 돈을 늦게 갚으면 이름이 지워진다.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "마을 명부",
+    "윤수빈",
+    "최영수"
+   ],
+   "mood": "night"
+  },
+  {
+   "who": "starter",
+   "text": "에이, 겨우 카드값 조금인데 뭐.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "shrug",
+   "set": "home",
+   "mood": "day"
+  },
+  {
+   "who": "narrator",
+   "text": "하루, 이틀, 그리고 한 달.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "마을 명부",
+    "윤수□",
+    "연체 중"
+   ],
+   "fade": "black",
+   "hold": 0.3,
+   "mood": "night"
+  },
+  {
+   "who": "starter",
+   "text": "저기요! 저 윤수빈인데요!",
+   "shot": "close",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "bank",
+   "mood": "day"
+  },
+  {
+   "who": "narrator",
+   "text": "은행은, 수빈을 믿어 주지 않았다.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "shake",
+   "set": "bank"
+  },
+  {
+   "who": "monster",
+   "text": "넌 잊었지? 난, 다 기억해.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "big": "연체 기록",
+   "mood": "evil"
+  },
+  {
+   "who": "starter",
+   "text": "집을 구해야 하는데… 아무도 날 안 믿어.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "fade": "black",
+   "cam": "creep",
+   "hold": 0.4,
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그때 누군가, 낡은 명부를 내밀었다.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "거기엔, 영수의 이름이 지워져 있었다.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "오래된 명부",
+    "최□□",
+    "연체 중"
+   ],
+   "fade": "white",
+   "hold": 0.7,
+   "mood": "flashback",
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "아저씨도… 이름이 없었어요?",
+   "shot": "close",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "그해 겨울엔, 애들 얼굴도 못 보겠더라.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "home",
+   "echo": true,
+   "speed": 0.92,
+   "hold": 0.7,
+   "fade": "white",
+   "mood": "flashback",
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "작은 약속부터 지켰어. 하루도 안 빼고.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "nod",
+   "set": "town",
+   "fade": "white",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "영수는, 수빈의 갚는 날을 대신 적어 주었다.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "수빈이 갚는 날",
+    "잊지 말 것",
+    "- 영수"
+   ],
+   "hold": 0.7,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "봄, 여름, 가을. 수빈은 한 번도 늦지 않았다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "fade": "white",
+   "mood": "day"
+  },
+  {
+   "who": "narrator",
+   "text": "그리고, 어느 아침.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "마을 명부",
+    "윤수빈",
+    "최영수"
+   ],
+   "fade": "black",
+   "hold": 1.2,
+   "mood": "day"
+  },
+  {
+   "who": "starter",
+   "text": "아저씨. 저… 이름, 돌아왔어요.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "tear": true,
+   "speed": 0.92,
+   "hold": 1.4,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "그래. 수빈아.",
+   "shot": "close",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "warm",
+   "set": "town",
+   "speed": 0.88,
+   "hold": 1.6,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "이름은, 지킨 약속으로 다시 쓴다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "fade": "black",
+   "hold": 0.8,
+   "mood": "sunset"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

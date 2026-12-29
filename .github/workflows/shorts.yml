@@ -1,14 +1,19 @@
 name: 숏폼 만들기
 
-# 버튼을 눌렀을 때만 돈다. 영상은 Releases의 '숏폼 보관함' 초안에 저장한다.
+# 매일 아침 7시 23분(한국 시간)에 한 편을 만들고, 버튼으로도 만들 수 있다. 영상은 Releases의 '숏폼 보관함' 초안에 저장한다.
 # 초안은 저장소 주인에게만 보이고, 유튜브나 인스타그램에는 자동으로 올리지 않는다.
 on:
+  schedule:
+    - cron: "23 22 * * *"
   workflow_dispatch:
     inputs:
       episode:
-        description: "auto = 최신 뉴스로 새 이야기, know:복리 = 금융 상식 (물가, 복리, 비상금, 보이스피싱, 신용, 분산), 또는 episodes 안의 파일 이름"
-        default: auto
+        description: "daily = 써 둔 대본 다음 편, auto = 최신 뉴스로 새 이야기, know:복리 = 금융 상식 (물가, 복리, 비상금, 보이스피싱, 신용, 분산), 또는 episodes 안의 파일 이름"
+        default: daily
         required: true
+
+concurrency:
+  group: shorts
 
 permissions:
   contents: write
@@ -21,7 +26,7 @@ jobs:
       run:
         working-directory: marketing
     env:
-      REQUEST: ${{ inputs.episode }}
+      REQUEST: ${{ inputs.episode || 'daily' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +37,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p marketing/out
+          gh release view shorts --json assets --jq '.assets[].name' > marketing/out/done.txt || test "$REQUEST" != daily
           python -u -m marketing.company "$REQUEST"
           echo "EPISODE=$(cat marketing/out/latest)" >> "$GITHUB_ENV"
       - uses: actions/cache@v4

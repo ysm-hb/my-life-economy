@@ -1,0 +1,269 @@
+{
+ "id": "007-boxes",
+ "title": "하룻밤에 전 재산이 사라졌다",
+ "villain": "한 상자",
+ "summary": "돈을 한곳에 모두 두면 그곳에 문제가 생겼을 때 한꺼번에 잃을 수 있어요. 여러 곳에 나누면 한 번에 잃는 돈은 줄지만, 나눈다고 손실이 아예 없어지는 것은 아니에요.",
+ "todo": "내 돈이 어디에 얼마나 있는지 적어 보기",
+ "disclaimer": "금융 상식: 돈을 나누어 두는 까닭. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "family",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 하룻밤에 전 재산이 사라진다.",
+   "shot": "chest",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "open": true,
+   "empty": true,
+   "cam": "crane",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "그땐 모두, 가장 큰 상자 하나에 돈을 몰아넣었다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "fade": "white",
+   "mood": "day"
+  },
+  {
+   "who": "student",
+   "text": "근데 할머니는, 다섯 군데나 나눴대요.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "starter"
+   ],
+   "act": "point",
+   "set": "town"
+  },
+  {
+   "who": "starter",
+   "text": "겁이 많으신가 봐. 한곳이면 편한데!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "shrug",
+   "set": "town"
+  },
+  {
+   "who": "senior",
+   "text": "…난, 다 잃어 본 적이 있거든.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "cam": "creep",
+   "hold": 0.6,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밤, 그것이 찾아왔다.",
+   "shot": "giant",
+   "on": [
+    "student",
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "fade": "black",
+   "hold": 0.3,
+   "mood": "evil"
+  },
+  {
+   "who": "monster",
+   "text": "한 상자만 삼키면 끝이네? 고맙다!",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "big": "한곳에, 전부",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "아침이 오자, 큰 상자는 텅 비어 있었다.",
+   "shot": "chest",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "open": true,
+   "empty": true,
+   "fade": "black",
+   "hold": 0.5,
+   "mood": "day"
+  },
+  {
+   "who": "family",
+   "text": "아기 분윳값도… 저 안에 있었는데.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "town",
+   "hold": 0.5,
+   "mood": "day",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "할머니도, 상자 하나를 잃었다.",
+   "shot": "chest",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "open": true,
+   "empty": true,
+   "mood": "day",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "하지만, 네 개가 남아 있었다.",
+   "shot": "chest",
+   "on": [
+    "senior"
+   ],
+   "act": "idle",
+   "set": "town",
+   "open": true,
+   "big": "다섯 중 넷은 무사",
+   "mood": "sunset"
+  },
+  {
+   "who": "starter",
+   "text": "비웃어서 죄송해요. 할머니가 맞았어요.",
+   "shot": "close",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "맞으면 뭐 해. 그때 내 옆엔, 아무도 없었는데.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "home",
+   "tear": true,
+   "echo": true,
+   "speed": 0.9,
+   "fade": "white",
+   "hold": 1.4,
+   "mood": "flashback",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "순자는 남은 상자를, 하나씩 들고 나왔다.",
+   "shot": "chest",
+   "on": [
+    "senior",
+    "family"
+   ],
+   "act": "idle",
+   "set": "town",
+   "open": true,
+   "fade": "white",
+   "hold": 0.4,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "이건 아기 분윳값. 이건 도윤이 학비.",
+   "shot": "close",
+   "on": [
+    "senior",
+    "family"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "family",
+   "text": "왜… 이렇게까지 해 주세요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "town",
+   "hold": 0.4,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "나눠 담는 건, 돈만이 아니거든.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "cam": "creep",
+   "speed": 0.9,
+   "hold": 1.6,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날부터 마을은, 서로의 상자가 되었다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "fade": "black",
+   "hold": 1.0,
+   "mood": "sunset"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

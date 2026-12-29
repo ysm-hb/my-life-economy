@@ -1,0 +1,266 @@
+{
+ "id": "005-voice",
+ "title": "손주 목소리로 할머니를 턴다",
+ "villain": "가짜 목소리",
+ "summary": "가족인 척하는 전화 사기는 급하게 몰아붙이고 주변에 말하지 말라고 해요. 목소리도 흉내 낼 수 있으니, 전화를 끊고 알고 있던 번호로 직접 다시 걸어 확인해야 해요.",
+ "todo": "가족끼리만 아는 확인 질문 하나 정하기",
+ "disclaimer": "금융 상식: 가족 사칭 전화. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "senior",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 손주 목소리를 훔쳐 간다.",
+   "shot": "giant",
+   "on": [
+    "student",
+    "senior",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "한밤중, 순자의 전화가 울렸다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "idle",
+   "set": "home",
+   "fade": "black",
+   "mood": "night"
+  },
+  {
+   "who": "monster",
+   "text": "할머니, 나야. 사고 났어. 돈 좀 보내 줘.",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "home",
+   "voice_as": "student",
+   "big": "도윤이 목소리?",
+   "mood": "evil"
+  },
+  {
+   "who": "senior",
+   "text": "도윤아! 많이 다쳤어? 울지 마!",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "shock",
+   "set": "home",
+   "mood": "night"
+  },
+  {
+   "who": "monster",
+   "text": "아무한테도 말하지 마. 지금 당장!",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "home",
+   "voice_as": "student",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "순자는 맨발로, 평생 모은 돈을 안고 뛰었다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "senior",
+   "text": "빨리요! 우리 손주가 다쳤다고요!",
+   "shot": "close",
+   "on": [
+    "senior",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "bank",
+   "fade": "black",
+   "mood": "day"
+  },
+  {
+   "who": "midlife",
+   "text": "잠깐만요. 손주한테, 직접 걸어 보셨어요?",
+   "shot": "close",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "shake",
+   "set": "bank"
+  },
+  {
+   "who": "senior",
+   "text": "비켜요! 애가 울고 있다니까요!",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "shake",
+   "set": "bank",
+   "cam": "creep"
+  },
+  {
+   "who": "narrator",
+   "text": "영수는 끝까지 버티고, 진짜 번호로 걸었다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "idle",
+   "set": "bank"
+  },
+  {
+   "who": "student",
+   "text": "여보세요? 할머니? 저 자고 있었는데요.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "think",
+   "set": "home",
+   "hold": 0.5,
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "가짜는, 그제야 사라졌다.",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "cry",
+   "set": "bank",
+   "big": "목소리도 훔칠 수 있다",
+   "mood": "evil"
+  },
+  {
+   "who": "midlife",
+   "text": "큰일 날 뻔했어요. 평생 모은 돈인데.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "bank",
+   "fade": "black",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "돈은 됐어요. 우리 애가, 안 다쳤잖아요.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "bank",
+   "tear": true,
+   "cam": "creep",
+   "speed": 0.9,
+   "hold": 2.0,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날 아침, 도윤이도 맨발로 달려왔다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "run",
+   "set": "town",
+   "fade": "black",
+   "hold": 0.3,
+   "mood": "sunset"
+  },
+  {
+   "who": "student",
+   "text": "할머니. 우리 둘만 아는 암호, 정해요.",
+   "shot": "close",
+   "on": [
+    "student",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "speed": 0.93,
+   "hold": 0.4,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "…국밥.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "speed": 0.9,
+   "hold": 1.3,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "이제 그 말을 모르면, 손주가 아니다.",
+   "shot": "table",
+   "on": [
+    "student",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "market",
+   "bowls": 1,
+   "fade": "black",
+   "hold": 1.0,
+   "mood": "sunset"
+  },
+  {
+   "who": "narrator",
+   "text": "의심되면 끊고, 아는 번호로 다시 걸 것.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "nod",
+   "set": "town",
+   "big": "끊고, 다시 걸기",
+   "mood": "day"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

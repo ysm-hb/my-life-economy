@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
+from marketing.company import __main__ as company
 from marketing.company import channel_desks, review_desk, script_desk, stats_desk, trend_desk
 
 EP = json.loads((Path(__file__).parent.parent / "marketing/episodes/001-lunch-tax.json").read_text("utf-8"))
@@ -45,6 +46,17 @@ class Marketing(unittest.TestCase):
             script_desk.from_news("참고", lambda text: idea if "시나리오 회의" in text else copy.deepcopy(bad), 1)
         answers = [idea, copy.deepcopy(FILM), {"problems": []}, strong]
         self.assertIn("물가", script_desk.from_knowledge("참고", lambda text: answers.pop(0), "물가")["disclaimer"])
+
+    def test_every_script_passes(self):
+        for path in sorted((Path(__file__).parent.parent / "marketing/episodes").glob("0*.json")):
+            ep = json.loads(path.read_text("utf-8"))
+            if "source" not in ep:
+                self.assertEqual(review_desk.check(ep, ep["summary"], True), [], path.stem)
+
+    def test_daily_queue(self):
+        stock = sorted(p.stem for p in (Path(__file__).parent.parent / "marketing/episodes").glob("0*.json"))
+        self.assertEqual(company.daily(set(stock[:3])), [stock[3]])
+        self.assertTrue(all(c.startswith("know:") for c in company.daily(set(stock))))
 
     def test_tidy(self):
         def on(who, shot, people):

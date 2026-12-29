@@ -1,0 +1,261 @@
+{
+ "id": "004-dad",
+ "title": "밤마다 돈을 빼돌리는 아빠",
+ "villain": "급한 빚",
+ "summary": "비상금은 갑자기 큰돈이 들거나 일을 못 하게 될 때 쓰려고 따로 떼어 둔 돈이에요. 없으면 급할 때 이자가 비싼 빚을 쓰게 될 수 있어요.",
+ "todo": "한 달에 꼭 나가는 돈이 얼마인지 적기",
+ "disclaimer": "금융 상식: 비상금이 필요한 까닭. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "family",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 밤마다 아빠가 돈을 빼돌린다.",
+   "shot": "chest",
+   "on": [
+    "family"
+   ],
+   "act": "idle",
+   "set": "town",
+   "cam": "crane",
+   "open": true,
+   "mood": "night"
+  },
+  {
+   "who": "starter",
+   "text": "민재 씨, 매일 밤 몰래 어딜 가는 거지?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "think",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "점심도 거르고, 닳은 신발도 그대로였다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "office",
+   "mood": "day"
+  },
+  {
+   "who": "midlife",
+   "text": "숨겨 둔 빚이라도 있나 본데.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "think",
+   "set": "market"
+  },
+  {
+   "who": "narrator",
+   "text": "결국 마을 사람들이, 뒤를 밟았다.",
+   "shot": "search",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "idle",
+   "set": "town",
+   "fade": "black"
+  },
+  {
+   "who": "starter",
+   "text": "잡았다! 그 돈, 다 어디에 쓰려고요?!",
+   "shot": "close",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "family",
+   "text": "…제발, 모른 척해 주세요.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "town",
+   "cam": "creep",
+   "hold": 0.6,
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밤, 아기 몸이 불덩이가 됐다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "home",
+   "fade": "black",
+   "hold": 0.3,
+   "mood": "night"
+  },
+  {
+   "who": "monster",
+   "text": "돈 급하지? 내가 빌려줄게. 아주 비싸게.",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "home",
+   "big": "급할수록 비싼 빚",
+   "mood": "evil"
+  },
+  {
+   "who": "family",
+   "text": "필요 없어. 이날을 위해, 모아 뒀거든.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "point",
+   "set": "home",
+   "cam": "low",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "상자 바닥에, 쪽지가 붙어 있었다.",
+   "shot": "chest",
+   "on": [
+    "family"
+   ],
+   "act": "idle",
+   "set": "town",
+   "open": true,
+   "fade": "black",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "family",
+   "text": "우리 아기가, 아픈 날에만 열 것.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "letter": [
+    "우리 아기가",
+    "아픈 날에만",
+    "열 것.",
+    "- 아빠"
+   ],
+   "echo": true,
+   "speed": 0.92,
+   "hold": 1.3,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "민재는 빚 대신, 병원으로 뛰었다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "아침이 되자, 아기가 웃었다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "warm",
+   "set": "home",
+   "fade": "white",
+   "hold": 1.0,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "미안해요. 난, 그런 줄도 모르고…",
+   "shot": "close",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "sad",
+   "set": "home",
+   "hold": 0.4,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "영수가 말없이, 상자에 동전 하나를 넣었다.",
+   "shot": "chest",
+   "on": [
+    "midlife",
+    "family"
+   ],
+   "act": "idle",
+   "set": "town",
+   "open": true,
+   "fade": "black",
+   "hold": 0.6,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "우리 애 아플 땐, 이런 상자가 없었어.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "tear": true,
+   "cam": "creep",
+   "speed": 0.9,
+   "hold": 1.8,
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날부터 집집마다, 상자가 하나씩 생겼다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "fade": "black",
+   "hold": 1.0,
+   "mood": "sunset"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

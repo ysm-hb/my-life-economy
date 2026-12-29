@@ -118,6 +118,13 @@ def trim(voice, rate):
     return voice * .15 / rms
 
 
+def smooth(values, window):
+    """앞뒤 window만큼의 평균. 누적합으로 구해 긴 소리도 바로 끝난다."""
+    pad_left = window // 2
+    total = np.cumsum(np.concatenate([[0.0], np.pad(np.asarray(values, dtype=float), (pad_left, window - pad_left), "edge")]))
+    return ((total[window:] - total[:-window]) / window)[: len(values)]
+
+
 def echo(voice):
     """회상과 편지 목소리에 넣는 은은한 울림"""
     tail = int(RATE * .9)
@@ -142,7 +149,7 @@ def speak(lines, cast):
         tts = TTS(auto_download=True)
     out = []
     for line in lines:
-        role = cast[line["who"]]
+        role = cast[line.get("voice_as", line["who"])]
         wav, _ = tts.synthesize(line["text"], voice_style=tts.get_voice_style(voice_name=role["voice"]),
                                 total_steps=12, speed=role["speed"] * line.get("speed", 1), lang="ko")
         voice = trim(wav, tts.sample_rate)
@@ -194,14 +201,14 @@ def main():
             put(sfx, t["start"] + .5, effect("big"))
     if voices:  # 말할 때는 음악을 줄인다
         window = RATE // 5
-        busy = np.convolve(np.abs(talk) > .01, np.ones(window) / window, "same")
+        busy = smooth(np.abs(talk) > .01, window)
         level = 1 - .62 * np.clip(busy * 1.6, 0, 1)
     back = music(start, scenes)
     soft = np.ones(len(back))
     for t, line in zip(timing, lines):
         if line.get("quiet"):
             soft[int(t["start"] * RATE): int((t["start"] + t["dur"]) * RATE)] = .45
-    back *= np.convolve(np.pad(soft, RATE // 4, "edge"), np.ones(RATE // 2) / (RATE // 2), "same")[RATE // 4: RATE // 4 + len(back)] if (soft < 1).any() else 1
+    back *= smooth(soft, RATE // 2)
     mix = (talk + sfx * .8 + back[: len(talk)] * level)[: int(start * RATE)]
     fade = np.ones(len(mix))
     fade[-RATE:] = np.linspace(1, 0, RATE)

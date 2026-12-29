@@ -183,7 +183,7 @@ window.setup = async (episode, castData, times) => {
 
 // 연기: 대사마다 정한 동작(act)과 듣는 사람의 반응
 function pose(p, line, t, dur, i, voiceEnd) {
-  const { g, body, arms, legs, head } = p, mon = p.id === 'monster', w = t * 4.6 + i * 1.7, act = line.act, me = line.who === p.id, talking = me && t > .1 && t < voiceEnd;
+  const { g, body, arms, legs, head } = p, mon = p.id === 'monster', w = t * 4.6 + i * 1.7, act = line.act, speaker = line.who === p.id, me = speaker || (act === 'run' && line.who === 'narrator' && i === 0), talking = speaker && t > .1 && t < voiceEnd;
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); body.rotation.set(0, 0, 0); body.position.set(0, 0, 0); head.rotation.set(0, 0, 0); if (!mon) head.scale.setScalar(1);
   arms.forEach((a, k) => a.rotation.set(Math.sin(w + k * 3) * .08, 0, (k ? 1 : -1) * .1)); legs.forEach(l => l.rotation.set(0, 0, 0)); const br = Math.sin(w) * .014; body.scale.set(1 - br, 1 + br, 1 - br);
   let eyes = (t + i * .9 + .5) % 2.9 < .11 ? 'blink' : 'open', mouth = 0, brow = 'flat';
@@ -212,6 +212,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
   if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
+  if (!mon && act === 'run' && !speaker && ['night', 'evil'].includes(line.mood)) { eyes = 'wide'; brow = 'sad'; mouth = 4; } // 급하게 뛰는 얼굴
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
   if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
   p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow); p.face.material.needsUpdate = true;
@@ -243,7 +244,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   burst ? rays(t) : sky(mood, global, inside);
   const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s); };
   const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;
-  if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open; glow.intensity = open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
+  if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
   else if (line.shot === 'letter') { letter.visible = true; letter.position.set(0, 3.1, 1.5); letter.rotation.set(-.06, drift * .14, -.04 + drift * .03); writeLetter(line.letter, clamp((t - .2) / (dur * .72))); look(0, 3.1, 14.4 - push * 1.2, 0, 2.45, 0); }
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }

@@ -62,10 +62,12 @@ def check(ep, original, knowledge=False):
         for key, allowed in (("mood", MOODS), ("cam", CAMS), ("fade", ["black", "white"])):
             if key in line and line[key] not in allowed:
                 problems.append(at + f".{key}: 없는 값입니다")
+        if line.get("voice_as", "student") not in PEOPLE:
+            problems.append(at + ".voice_as: 등장인물이 아닙니다")
         if (line.get("tear") and who not in PEOPLE) or ("speed" in line and (type(line["speed"]) not in (int, float) or not .8 <= line["speed"] <= 1.2)):
             problems.append(at + ": tear는 말하는 사람에게만, speed는 0.8~1.2입니다")
-        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
-            problems.append(at + ": open, spoons, tear, slide, echo, quiet는 true/false, bowls는 1~5, hold는 0~2입니다")
+        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet", "empty")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
+            problems.append(at + ": open, spoons, tear, slide, echo, quiet, empty는 true/false, bowls는 1~5, hold는 0~2입니다")
         pets = line.get("pets")
         if (shot == "pets" and not pets) or (pets is not None and (type(pets) is not int or not 1 <= pets <= 28)) or line.get("petact", "pop") not in ("pop", "hungry", "leave") or type(line.get("tag", True)) is not bool or (shot == "pets" and len(on) > 2):
             problems.append(at + ": pets는 1~28마리, petact는 pop, hungry, leave입니다")
