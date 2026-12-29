@@ -1,0 +1,38 @@
+"""음성 검수: 만든 목소리를 받아쓰기 AI로 다시 글로 옮겨 대본과 비교한다. 많이 다르면 멈춘다."""
+import difflib
+import json
+import re
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).parent
+
+
+def plain(text):
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", text)
+
+
+def main():
+    from faster_whisper import WhisperModel
+    episode = json.loads(Path(sys.argv[1]).read_text("utf-8"))
+    out = ROOT / "out" / episode["id"]
+    timing = json.loads((out / "timing.json").read_text("utf-8"))
+    with wave.open(str(out / "sound.wav")) as f:
+        rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2") / 32768
+    model, bad = WhisperModel("medium", compute_type="int8"), 0
+    for line, t in zip([*episode["lines"], episode["end"]], timing):
+        clip = sound[int(t["start"] * rate): int((t["start"] + t["dur"]) * rate)]
+        clip = np.interp(np.arange(0, len(clip) / rate, 1 / 16000), np.arange(len(clip)) / rate, clip).astype("float32")
+        heard = "".join(s.text for s in model.transcribe(clip, language="ko", beam_size=5)[0]).strip()
+        score = difflib.SequenceMatcher(None, plain(line["text"]), plain(heard)).ratio()
+        bad += score < .6
+        print(f"[발음] {score:.2f} 대본: {line['text']} / 들림: {heard}")
+    if bad > 2:
+        sys.exit(f"대본과 다르게 들리는 대사가 {bad}개입니다.")
+
+
+if __name__ == "__main__":
+    main()
