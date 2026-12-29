@@ -118,6 +118,18 @@ def trim(voice, rate):
     return voice * .15 / rms
 
 
+def echo(voice):
+    """회상과 편지 목소리에 넣는 은은한 울림"""
+    tail = int(RATE * .9)
+    room = np.random.default_rng(3).normal(0, 1, tail) * np.exp(-np.arange(tail) / RATE * 6)
+    room = np.convolve(room, np.ones(9) / 9, "same")
+    size = len(voice) + tail
+    wet = np.fft.irfft(np.fft.rfft(voice, size) * np.fft.rfft(room, size), size)
+    wet *= .28 * np.abs(voice).max() / max(1e-6, np.abs(wet).max())
+    wet[: len(voice)] += voice
+    return wet
+
+
 def speak(lines, cast):
     from supertonic import TTS
     try:
@@ -132,8 +144,9 @@ def speak(lines, cast):
     for line in lines:
         role = cast[line["who"]]
         wav, _ = tts.synthesize(line["text"], voice_style=tts.get_voice_style(voice_name=role["voice"]),
-                                total_steps=12, speed=role["speed"], lang="ko")
-        out.append(trim(wav, tts.sample_rate))
+                                total_steps=12, speed=role["speed"] * line.get("speed", 1), lang="ko")
+        voice = trim(wav, tts.sample_rate)
+        out.append(echo(voice) if line.get("echo") else voice)
     return out
 
 
@@ -174,6 +187,8 @@ def main():
             put(sfx, t["start"] + .3, effect("chest"))
         if line.get("spoons"):
             put(sfx, t["start"] + .5, effect("spoon"))
+        if line.get("quiet"):  # 조용한 장면에는 장면 전환 소리를 넣지 않는다
+            continue
         put(sfx, t["start"] + (.42 if act == "drop" else 0), effect(act if act in ("drop", "jump") else "cut"))
         if line.get("big"):
             put(sfx, t["start"] + .5, effect("big"))
@@ -182,6 +197,11 @@ def main():
         busy = np.convolve(np.abs(talk) > .01, np.ones(window) / window, "same")
         level = 1 - .62 * np.clip(busy * 1.6, 0, 1)
     back = music(start, scenes)
+    soft = np.ones(len(back))
+    for t, line in zip(timing, lines):
+        if line.get("quiet"):
+            soft[int(t["start"] * RATE): int((t["start"] + t["dur"]) * RATE)] = .45
+    back *= np.convolve(np.pad(soft, RATE // 4, "edge"), np.ones(RATE // 2) / (RATE // 2), "same")[RATE // 4: RATE // 4 + len(back)] if (soft < 1).any() else 1
     mix = (talk + sfx * .8 + back[: len(talk)] * level)[: int(start * RATE)]
     fade = np.ones(len(mix))
     fade[-RATE:] = np.linspace(1, 0, RATE)

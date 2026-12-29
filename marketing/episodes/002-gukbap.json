@@ -22,32 +22,45 @@
   },
   {
    "who": "narrator",
-   "text": "30년 전, 순자는 상자 하나를 묻었다.",
-   "shot": "chest",
-   "on": [
-    "senior"
-   ],
-   "act": "idle",
-   "set": "town",
-   "mood": "flashback",
-   "fade": "white",
-   "open": true
-  },
-  {
-   "who": "senior",
-   "text": "국밥 다섯 그릇 값. 이 정도면 든든하지.",
+   "text": "30년 전, 배고픈 순자가 국밥집에 앉았다.",
    "shot": "table",
    "on": [
     "senior"
    ],
-   "act": "warm",
+   "act": "idle",
    "set": "market",
-   "mood": "flashback",
-   "bowls": 5
+   "fade": "white",
+   "bowls": 1,
+   "mood": "flashback"
+  },
+  {
+   "who": "senior",
+   "text": "다섯 그릇 값은, 있는데…",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "market",
+   "echo": true,
+   "mood": "flashback"
   },
   {
    "who": "narrator",
-   "text": "그리고 오늘, 상자가 열렸다.",
+   "text": "순자는 한 술도 안 뜨고, 돈을 땅에 묻었다.",
+   "shot": "chest",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "open": true,
+   "hold": 0.4,
+   "mood": "flashback"
+  },
+  {
+   "who": "narrator",
+   "text": "그리고 오늘, 그 상자가 열렸다.",
    "shot": "chest",
    "on": [
     "student",
@@ -61,7 +74,7 @@
   },
   {
    "who": "student",
-   "text": "할머니, 우리 국밥 먹으러 가요!",
+   "text": "돈이다! 할머니, 국밥 다섯 그릇이요!",
    "shot": "close",
    "on": [
     "student",
@@ -93,61 +106,24 @@
    ],
    "act": "shock",
    "set": "market",
-   "cam": "creep",
-   "hold": 0.3
-  },
-  {
-   "who": "narrator",
-   "text": "그날 밤, 범인 찾기가 시작됐다.",
-   "shot": "search",
-   "on": [
-    "student",
-    "starter"
-   ],
-   "act": "idle",
-   "set": "town",
-   "mood": "night",
-   "fade": "black"
+   "cam": "creep"
   },
   {
    "who": "starter",
-   "text": "자물쇠는 멀쩡해. 억지로 연 흔적이 없어.",
-   "shot": "close",
+   "text": "자물쇠도 돈도 멀쩡해. 도둑이 아니야.",
+   "shot": "search",
    "on": [
     "starter",
     "student"
    ],
    "act": "think",
    "set": "town",
-   "mood": "night"
-  },
-  {
-   "who": "family",
-   "text": "돈도 그대로야. 한 장도 안 없어졌어.",
-   "shot": "close",
-   "on": [
-    "family"
-   ],
-   "act": "point",
-   "set": "town",
-   "mood": "night"
-  },
-  {
-   "who": "student",
-   "text": "그럼, 범인이 없다는 거예요?",
-   "shot": "close",
-   "on": [
-    "student"
-   ],
-   "act": "sad",
-   "set": "town",
    "mood": "night",
-   "cam": "creep",
-   "hold": 0.7
+   "fade": "black"
   },
   {
    "who": "narrator",
-   "text": "아니. 범인은 30년 내내, 이 마을에 있었다.",
+   "text": "범인은 30년 내내, 이 마을에 있었다.",
    "shot": "giant",
    "on": [
     "student",
@@ -157,12 +133,11 @@
    "act": "loom",
    "set": "town",
    "mood": "evil",
-   "fade": "black",
-   "hold": 0.6
+   "hold": 0.4
   },
   {
    "who": "monster",
-   "text": "난 훔친 적 없어. 값을 조금씩 올렸을 뿐.",
+   "text": "훔친 적 없어. 값을 조금씩 올렸을 뿐.",
    "shot": "monster",
    "on": [
     "student",
@@ -171,42 +146,122 @@
    "act": "loom",
    "set": "town",
    "mood": "evil",
-   "big": "범인: 물가"
+   "big": "범인: 물가",
+   "small": "물가가 오르면 같은 돈으로 살 수 있는 게 줄어요"
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 상자 밑에, 편지가 있었다.",
+   "shot": "chest",
+   "on": [
+    "student"
+   ],
+   "act": "idle",
+   "set": "town",
+   "fade": "black",
+   "quiet": true,
+   "open": true,
+   "hold": 0.3,
+   "mood": "sunset"
   },
   {
    "who": "senior",
-   "text": "돈은 그대로인데, 세상 값이 자란 거구나.",
+   "text": "언젠가 만날 내 손주는, 배곯지 말기를.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "letter": [
+    "언젠가 만날",
+    "내 손주는",
+    "배곯지 말기를.",
+    "- 순자"
+   ],
+   "quiet": true,
+   "echo": true,
+   "speed": 0.9,
+   "hold": 1.4,
+   "mood": "sunset"
+  },
+  {
+   "who": "student",
+   "text": "할머니… 그날, 굶으신 거예요?",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "sad",
+   "set": "town",
+   "quiet": true,
+   "speed": 0.92,
+   "hold": 0.7,
+   "mood": "sunset"
+  },
+  {
+   "who": "senior",
+   "text": "미안하다. 다섯 그릇이, 한 그릇이 됐네.",
    "shot": "close",
    "on": [
     "senior"
    ],
    "act": "sad",
    "set": "town",
-   "mood": "sunset",
-   "fade": "black",
    "cam": "creep",
-   "hold": 0.5
+   "quiet": true,
+   "speed": 0.9,
+   "hold": 0.8,
+   "mood": "sunset"
   },
   {
    "who": "narrator",
-   "text": "상자 밑에는, 편지가 한 장 있었다.",
-   "shot": "letter",
-   "on": [],
-   "act": "idle",
-   "set": "town",
-   "mood": "sunset",
-   "letter": [
-    "언젠가 태어날",
-    "내 손주에게.",
-    "친구들이랑",
-    "한 그릇씩 먹으렴.",
-    "- 순자"
+   "text": "도윤은 말없이, 하나뿐인 국밥을 밀었다.",
+   "shot": "table",
+   "on": [
+    "student",
+    "senior"
    ],
-   "hold": 1.8
+   "act": "idle",
+   "set": "market",
+   "fade": "black",
+   "bowls": 1,
+   "slide": true,
+   "quiet": true,
+   "hold": 0.8,
+   "mood": "sunset"
+  },
+  {
+   "who": "student",
+   "text": "이건 할머니 거예요. 30년 전, 그 국밥.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "warm",
+   "set": "market",
+   "quiet": true,
+   "speed": 0.92,
+   "hold": 0.5,
+   "mood": "sunset"
+  },
+  {
+   "who": "senior",
+   "text": "…따뜻하네.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "market",
+   "cam": "creep",
+   "tear": true,
+   "quiet": true,
+   "speed": 0.85,
+   "hold": 2.0,
+   "mood": "sunset"
   },
   {
    "who": "narrator",
-   "text": "그날 저녁, 한 그릇에 숟가락 다섯 개가 꽂혔다.",
+   "text": "그날, 한 그릇에 숟가락 다섯 개가 꽂혔다.",
    "shot": "table",
    "on": [
     "student",
@@ -217,41 +272,15 @@
    ],
    "act": "warm",
    "set": "market",
-   "mood": "sunset",
    "fade": "black",
    "bowls": 1,
    "spoons": true,
-   "hold": 1.0
-  },
-  {
-   "who": "student",
-   "text": "할머니, 이게 세상에서 제일 비싼 국밥이네요.",
-   "shot": "close",
-   "on": [
-    "student",
-    "senior"
-   ],
-   "act": "warm",
-   "set": "market",
-   "mood": "sunset",
-   "hold": 0.4
-  },
-  {
-   "who": "senior",
-   "text": "다음엔, 땅에는 안 묻을란다.",
-   "shot": "close",
-   "on": [
-    "senior",
-    "student"
-   ],
-   "act": "nod",
-   "set": "market",
-   "mood": "sunset",
-   "hold": 0.5
+   "hold": 1.6,
+   "mood": "sunset"
   }
  ],
  "end": {
   "who": "narrator",
-  "text": "물가가 오르면, 같은 돈도 작아진다. 내 생에 경제."
+  "text": "더 많은 정보는, 내 생에 경제."
  }
 }

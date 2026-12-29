@@ -51,7 +51,7 @@ def check(ep, original, knowledge=False):
         if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter", "pets")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
             problems.append(at + ".on: 등장인물이 잘못됐습니다")
             continue
-        if who != "narrator" and who not in on:
+        if who != "narrator" and who not in on and not (shot == "letter" and who in PEOPLE):
             problems.append(at + ".who: 말하는 인물이 화면에 없습니다")
         if shot not in SHOTS or line.get("set") not in SETS or act not in ACTS:
             problems.append(at + ": shot, set, act 중 없는 값이 있습니다")
@@ -62,8 +62,10 @@ def check(ep, original, knowledge=False):
         for key, allowed in (("mood", MOODS), ("cam", CAMS), ("fade", ["black", "white"])):
             if key in line and line[key] not in allowed:
                 problems.append(at + f".{key}: 없는 값입니다")
-        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
-            problems.append(at + ": open과 spoons는 true/false, bowls는 1~5, hold는 0~2입니다")
+        if (line.get("tear") and who not in PEOPLE) or ("speed" in line and (type(line["speed"]) not in (int, float) or not .8 <= line["speed"] <= 1.2)):
+            problems.append(at + ": tear는 말하는 사람에게만, speed는 0.8~1.2입니다")
+        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
+            problems.append(at + ": open, spoons, tear, slide, echo, quiet는 true/false, bowls는 1~5, hold는 0~2입니다")
         pets = line.get("pets")
         if (shot == "pets" and not pets) or (pets is not None and (type(pets) is not int or not 1 <= pets <= 28)) or line.get("petact", "pop") not in ("pop", "hungry", "leave") or type(line.get("tag", True)) is not bool or (shot == "pets" and len(on) > 2):
             problems.append(at + ": pets는 1~28마리, petact는 pop, hungry, leave입니다")
