@@ -177,7 +177,7 @@ const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1
 
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; timing = times;
-  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '내 생에 경제 더 많은 정보는 링크는 프로필에서 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
+  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster);
 };
 
@@ -308,6 +308,23 @@ window.draw = t => {
 };
 window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프로필에서는 가운데 정사각형만 보인다.
   const hero = ep.cover?.who ?? 'starter'; drawStage({ who: hero, act: ep.cover?.act ?? 'shock', on: [hero], shot: 'burst', pets: ep.cover?.pets }, 1, .5, 3, 9, 0, 1.55); title(400); center(); ctx.font = '64px Jua'; const w = ctx.measureText('내 생에 경제').width + 80; pill(W / 2 - w / 2, 1330, w, 104, 52, INK, '#fff'); ctx.fillStyle = GOLD; ctx.fillText('내 생에 경제', W / 2, 1384); return out.toDataURL('image/jpeg', .93);
+};
+window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(휴대전화에서는 가운데 1546x423만 보임)
+  const banner = kind === 'banner', w = banner ? 2560 : 1024, h = banner ? 1440 : 1024; out.width = w; out.height = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sun.shadow.camera.left = -18; sun.shadow.camera.updateProjectionMatrix();
+  drawStage({ who: '', act: 'warm', on: ['starter'], shot: 'burst' }, 0, 1, 3, 9, 0); Object.values(actors).forEach(a => a.g.visible = false);
+  const line = { who: '', act: 'warm', on: banner ? ['student', 'midlife', 'starter', 'family', 'senior'] : ['student', 'senior'] };
+  const stand = (id, x, y, z, ry, i) => { const a = actors[id]; pose(a, line, 1, 3, i, 0); a.g.visible = true; a.g.position.set(x, y, z); a.g.rotation.y = ry; };
+  hemi.color.set('#fff1e0'); hemi.intensity = 1.6; sun.color.set('#ffd9a0'); sun.intensity = 2.6; rim.color.set('#ff9a7a'); rim.intensity = 1.6; ctx.clearRect(0, 0, w, h);
+  if (banner) {
+    sets.town.visible = riser.visible = true; line.on.forEach((id, i) => { const k = i - 2, back = i % 2; stand(id, k * (back ? 1.3 : 1.12), back ? 1.05 : 0, back ? -1 : 1.2, -k * .06, i); });
+    look(-3.5, 3.3, 21.5, -3.5, 2.35, 0); const g = ctx.createLinearGradient(0, 0, 0, h * .75); g.addColorStop(0, '#ff9a6b'); g.addColorStop(1, '#ffe7b3'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const words = (text, y, size, fill) => { ctx.font = `${size}px Jua`; ctx.lineWidth = size * .24; ctx.strokeStyle = INK; ctx.strokeText(text, 540, y); ctx.fillStyle = fill; ctx.fillText(text, 540, y); };
+    words('내 생에 경제', 680, 144, GOLD); words('블록 마을에 숨은 돈 이야기', 812, 58, '#fff');
+  } else {
+    stand('senior', .98, .12, 0, -.16, 1); stand('student', -.86, -.22, .25, .16, 0); actors.senior.head.rotation.z = .1; actors.student.head.rotation.z = -.1;
+    look(.06, 2.5, 7, .06, 2.32, 0); ctx.fillStyle = '#ffc93a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#ffd960'; ctx.beginPath(); ctx.arc(w / 2, h / 2, w * .42, 0, 7); ctx.fill(); gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
+  }
+  return out.toDataURL(banner ? 'image/jpeg' : 'image/png', .93);
 };
 window.frame = t => { window.draw(t); return out.toDataURL('image/jpeg', .93); };
 window.ready = true;

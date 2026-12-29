@@ -1,4 +1,4 @@
-// 제작부: node render.mjs episodes/001-lunch-tax.json [--stills]
+// 제작부: node render.mjs episodes/001-lunch-tax.json [--stills | --art]
 // out/<id>/timing.json이 있으면 목소리 길이에 맞추고, 없으면 글자 수로 길이를 어림한다.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -30,7 +30,10 @@ const shot = async (page, t) => Buffer.from((await page.evaluate(x => window.fra
 
 const cover = async page => fs.writeFileSync(path.join(dir, `${ep.id}.jpg`), Buffer.from((await page.evaluate(() => window.cover())).split(',')[1], 'base64'));
 
-if (stills) {
+if (process.argv.includes('--art')) { // 채널 그림
+  const page = await open(), art = path.join(root, 'art'); fs.mkdirSync(art, { recursive: true });
+  for (const [kind, name] of [['profile', 'profile.png'], ['banner', 'youtube-banner.jpg']]) fs.writeFileSync(path.join(art, name), Buffer.from((await page.evaluate(k => window.art(k), kind)).split(',')[1], 'base64'));
+} else if (stills) {
   const page = await open(); let i = 0; await cover(page);
   for (const { start, dur } of timing) fs.writeFileSync(path.join(dir, `still-${String(i++).padStart(2, '0')}.jpg`), await shot(page, start + dur * .62));
 } else {
