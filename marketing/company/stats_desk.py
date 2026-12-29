@@ -2,7 +2,7 @@
 YOUTUBE_API_KEY가 있을 때만 일한다."""
 import os
 
-from .channel_desks import HANDLE
+from .channel_desks import HANDLE, TITLE_TAIL
 from .trend_desk import details, youtube
 
 
@@ -15,7 +15,8 @@ def run(get=youtube):
         print(f"[성과분석부] 우리 채널: {channel['snippet']['title']}")
         box = channel["contentDetails"]["relatedPlaylists"]["uploads"]
         ids = [i["contentDetails"]["videoId"] for i in get("playlistItems", part="contentDetails", playlistId=box, maxResults=30)["items"]]
-        rows = sorted(details(ids, get), key=lambda v: v["views"], reverse=True) if ids else []
+        # 채널에 있던 다른 영상은 빼고, 우리 제목 꼬리표가 붙은 영상만 본다
+        rows = sorted((v for v in details(ids, get) if TITLE_TAIL in v["title"]), key=lambda v: v["views"], reverse=True) if ids else []
     except (OSError, KeyError, IndexError, ValueError, AttributeError) as error:
         print(f"[성과분석부] 기록을 읽지 못했습니다({type(error).__name__}).")
         return ""

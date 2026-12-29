@@ -211,7 +211,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (act === 'wave') { arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9 + i) * .35); eyes = 'happy'; mouth = 3; brow = 'up'; g.position.y = Math.abs(Math.sin(t * 4.5 + i * .8)) * .2; }
   if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
-  if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking) mouth = 4; head.rotation.x = .16; both(0, .06); }
+  if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
   if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
   p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow); p.face.material.needsUpdate = true;
@@ -258,7 +258,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
-  tear.visible = !!line.tear && t > .5; if (tear.visible) { const h = actors[line.who].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .42, .7); }
+  tear.visible = !!line.tear && t > .5; if (tear.visible) { const h = actors[line.who].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); }
   drawPets(line, t, dur, line.shot !== 'pets');
   // 촬영감독: 기본 움직임 위에 얹는 카메라 연출
   if (line.cam === 'low') { cam.position.y = Math.max(.7, cam.position.y - 1.4); cam.lookAt(0, 2.5, 0); }

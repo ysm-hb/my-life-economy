@@ -9,7 +9,7 @@ from newsroom.common import SITE_DATA, STATE, read_json, today
 from . import review_desk
 
 HERE = Path(__file__).parent
-STORY = {"hook": "첫 대사", "cause": "이어짐", "stakes": "걸린 것", "twist": "반전", "ending": "마지막", "talk": "입말"}
+STORY = {"hook": "첫 대사", "cause": "이어짐", "stakes": "걸린 것", "twist": "반전", "ending": "마지막", "heart": "울림", "talk": "입말"}
 LEVEL = {"high": 3, "mid": 2, "low": 1}
 
 
@@ -61,7 +61,7 @@ EXAMPLE = read_aloud(read_json(HERE.parent / "episodes" / "002-gukbap.json"))
 
 
 def edit(ep, ask):
-    """이야기감독: 여섯 항목을 채점해 하나라도 6점 아래거나 평균이 7점 아래면 돌려보낸다."""
+    """이야기감독: 일곱 항목을 채점해 하나라도 6점 아래거나 평균이 7점 아래면 돌려보낸다."""
     answer = ask(fill("story_editor", lines=read_aloud(ep)))
     scores = answer.get("scores") if isinstance(answer, dict) else None
     if not isinstance(scores, dict) or any(type(scores.get(k)) not in (int, float) for k in STORY):

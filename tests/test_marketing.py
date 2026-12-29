@@ -81,7 +81,9 @@ class Marketing(unittest.TestCase):
                 self.assertEqual(params["forHandle"], "@mylife_economy")
                 return {"items": [{"snippet": {"title": "내 생에 경제"}, "contentDetails": {"relatedPlaylists": {"uploads": "u"}}}]}
             return {"items": [{"contentDetails": {"videoId": "a"}}]} if path == "playlistItems" else get(path)
-        self.assertIn("이상한 마을", stats_desk.run(ours))
+        self.assertEqual(stats_desk.run(ours), "")  # 다른 영상은 세지 않는다
+        mine = lambda path, **p: {"items": [{**get("videos")["items"][0], "snippet": {"title": "국밥 | 이 마을에서는"}}]} if path == "videos" else ours(path, **p)
+        self.assertIn("국밥", stats_desk.run(mine))
 
 
 if __name__ == "__main__":
