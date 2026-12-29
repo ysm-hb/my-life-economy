@@ -1,5 +1,5 @@
 """시나리오부: 뉴스나 금융 상식 하나를 단편영화 같은 대본으로 쓴다.
-아이디어 회의(세 편을 내고 한 편을 고른다) -> 대본 -> 심의. 심의에서 걸리면 세 번까지 고쳐 쓴다."""
+아이디어 회의(세 편을 내고 한 편을 고른다) -> 대본 -> 심의. 심의에서 걸리면 다섯 번까지 고쳐 쓴다."""
 import json
 import sys
 from pathlib import Path
@@ -32,6 +32,24 @@ def fill(name, **values):
     return text
 
 
+def tidy(ep):
+    """뜻과 상관없는 무대 실수만 고친다: 말하는 인물이 화면 명단에서 빠지면 넣어 준다. 대사는 건드리지 않는다."""
+    room = {"close": 2, "pair": 2, "board": 2, "search": 2, "monster": 2, "chest": 2, "wide": 5, "table": 5}
+    for line in (ep.get("lines") if isinstance(ep, dict) and isinstance(ep.get("lines"), list) else []):
+        if not isinstance(line, dict) or not isinstance(line.get("on"), list):
+            continue
+        who, on, size = line.get("who"), line["on"], room.get(line.get("shot"))
+        if who not in review_desk.PEOPLE or who in on or not size:
+            continue
+        if len(on) >= size:  # 자리가 없으면 악당이 아닌 마지막 인물과 바꾼다
+            others = [p for p in on if p != "monster"]
+            if not others:
+                continue
+            on.remove(others[-1])
+        line["on"] = [who] + on
+    return ep
+
+
 def write(topic, source, notes, ask, knowledge):
     idea = ask(fill("story_room", topic=topic, source=source[:6000], notes=notes[:5000]))
     best = idea.get("best") if isinstance(idea, dict) else None
@@ -39,8 +57,8 @@ def write(topic, source, notes, ask, knowledge):
         raise RuntimeError("시나리오 회의 결과를 읽을 수 없습니다")
     print(f"[시나리오부] 고른 이야기: {str(best.get('logline', ''))[:120]}")
     feedback = ""
-    for _ in range(3):
-        ep = ask(fill("script_desk", idea=json.dumps(best, ensure_ascii=False), topic=topic, source=source[:6000], feedback=feedback))
+    for _ in range(5):
+        ep = tidy(ask(fill("script_desk", idea=json.dumps(best, ensure_ascii=False), topic=topic, source=source[:6000], feedback=feedback)))
         problems = review_desk.review(ep, source, ask, knowledge)
         if not problems:
             hero = (ep.get("cover") or {}).get("who") if isinstance(ep.get("cover"), dict) else None
@@ -48,7 +66,8 @@ def write(topic, source, notes, ask, knowledge):
             return {**{k: ep[k] for k in ("title", "villain", "summary", "todo", "lines")},
                     "cover": {"who": hero if hero in review_desk.PEOPLE else "starter", "act": "shock"}}
         print("[콘텐츠심의부] 반려: " + "; ".join(problems))
-        feedback = "\n앞선 대본은 아래 문제로 반려됐습니다. 이야기는 살리고 문제를 모두 고쳐 전체를 다시 쓰세요.\n- " + "\n- ".join(problems)
+        feedback = ("\n앞선 대본은 아래 문제로 반려됐습니다. <앞선 대본>에서 문제가 된 곳만 고치고 나머지는 그대로 두어 전체 JSON을 다시 출력하세요. lines[0]은 첫 대사입니다. 발표에 없는 숫자는 숫자 없이 말로 바꾸세요.\n- "
+                    + "\n- ".join(problems) + "\n<앞선 대본>\n" + json.dumps(ep, ensure_ascii=False) + "\n</앞선 대본>")
     sys.exit("심의를 통과한 대본이 없습니다. 영상을 만들지 않습니다.")
 
 

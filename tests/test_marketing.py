@@ -40,6 +40,16 @@ class Marketing(unittest.TestCase):
         answers = [idea, copy.deepcopy(FILM), {"problems": []}]
         self.assertIn("물가", script_desk.from_knowledge("참고", lambda text: answers.pop(0), "물가")["disclaimer"])
 
+    def test_tidy(self):
+        def on(who, shot, people):
+            return script_desk.tidy({"lines": [{"who": who, "shot": shot, "on": people}]})["lines"][0]["on"]
+        self.assertEqual(on("senior", "pair", ["student", "starter"]), ["senior", "student"])
+        self.assertEqual(on("senior", "monster", ["student", "monster"]), ["senior", "monster"])
+        self.assertEqual(on("senior", "wide", ["student"]), ["senior", "student"])
+        self.assertEqual(on("narrator", "pair", ["student", "starter"]), ["student", "starter"])
+        for shape in (None, [], {}, {"lines": [1, {}]}):
+            self.assertEqual(script_desk.tidy(shape), shape)
+
     def test_kit(self):
         kit = channel_desks.run(EP)
         for word in (EP["source"]["url"], "AI로 만든", "공공누리 제1유형", EP["todo"], channel_desks.SITE):
