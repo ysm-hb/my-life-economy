@@ -177,7 +177,7 @@ const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1
 
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; timing = times;
-  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
+  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster);
 };
 
@@ -299,7 +299,7 @@ function title(y, k = 1) { center(); const rows = wrap(ep.title, 128, 940); ctx.
 function endCard(t, dur, global) {
   drawStage({ who: '', act: 'wave', on: ['student', 'midlife', 'starter', 'family', 'senior'], shot: 'wide' }, 20, t, dur, 0, global);
   const k = pop(t / .32); ctx.save(); ctx.translate(W / 2, 440); ctx.scale(k, k); pill(-442, -198, 900, 430, 56, INK); pill(-450, -210, 900, 430, 56, '#fff', INK); center();
-  ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText('더 많은 정보는', 0, -138); ctx.font = '146px Jua'; ctx.fillStyle = RED; ctx.fillText('내 생에 경제', 0, -16); const b = 1 + Math.max(0, Math.sin(t * 7)) * .05; ctx.scale(b, b); pill(-250, 88, 500, 92, 46, GOLD); ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText('링크는 프로필에서', 0, 136); ctx.restore();
+  ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText('더 많은 정보는', 0, -138); ctx.font = '146px Jua'; ctx.fillStyle = RED; ctx.fillText('내 생에 경제', 0, -16); const b = 1 + Math.max(0, Math.sin(t * 7)) * .05; ctx.scale(b, b); pill(-250, 88, 500, 92, 46, GOLD); ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText((cast.siteOpen ? '링크는 프로필에서' : '매일 새 이야기가 올라와요'), 0, 136); ctx.restore();
   center(); ctx.font = '32px Jua'; outlined(ep.source ? `출처: ${ep.source.org} ${ep.source.date.replaceAll('-', '.')} 발표 (${ep.source.license})` : ep.disclaimer, W / 2, 1470, '#fff', 9); outlined('AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요.', W / 2, 1520, '#fff', 9);
 }
 window.draw = t => {

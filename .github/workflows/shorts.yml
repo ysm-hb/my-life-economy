@@ -1,10 +1,11 @@
 name: 숏폼 만들기
 
-# 매일 아침 7시 23분(한국 시간)에 한 편을 만들고, 버튼으로도 만들 수 있다. 영상은 Releases의 '숏폼 보관함' 초안에 저장한다.
+# 매일 아침 7시 23분과 7시 53분(한국 시간)에 한 편씩 만들고, 버튼으로도 만들 수 있다. 영상은 Releases의 '숏폼 보관함' 초안에 저장한다.
 # 초안은 저장소 주인에게만 보이고, 유튜브나 인스타그램에는 자동으로 올리지 않는다.
 on:
   schedule:
     - cron: "23 22 * * *"
+    - cron: "53 22 * * *"
   workflow_dispatch:
     inputs:
       episode:
@@ -13,7 +14,7 @@ on:
         required: true
 
 concurrency:
-  group: shorts
+  group: shorts-${{ inputs.episode || 'daily' }}
 
 permissions:
   contents: write

@@ -10,6 +10,7 @@ import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = import.meta.dirname, file = process.argv[2], stills = process.argv.includes('--stills'), FPS = 30, JOBS = 4;
 const ep = JSON.parse(fs.readFileSync(file)), cast = JSON.parse(fs.readFileSync(path.join(root, 'cast.json')));
+cast.siteOpen = JSON.parse(fs.readFileSync(path.join(root, 'site.json'))).open; // 사이트가 열리면 site.json을 true로
 const dir = path.join(root, 'out', ep.id); fs.mkdirSync(dir, { recursive: true });
 const saved = path.join(dir, 'timing.json');
 let timing;

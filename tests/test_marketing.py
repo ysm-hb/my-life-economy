@@ -70,8 +70,9 @@ class Marketing(unittest.TestCase):
 
     def test_kit(self):
         kit = channel_desks.run(EP)
-        for word in (EP["source"]["url"], "AI로 만든", "공공누리 제1유형", EP["todo"], channel_desks.SITE):
+        for word in (EP["source"]["url"], "AI로 만든", "공공누리 제1유형", EP["todo"]):
             self.assertIn(word, kit)
+        self.assertEqual(channel_desks.OPEN, channel_desks.SITE in kit)  # 닫힌 사이트로 안내하지 않는다
         self.assertNotIn("로블록스", kit)
         self.assertIn(FILM["disclaimer"], channel_desks.run(FILM))
 
