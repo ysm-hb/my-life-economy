@@ -1,0 +1,7 @@
+{
+  "name": "saengae-marketing",
+  "private": true,
+  "type": "module",
+  "scripts": { "video": "node render.mjs" },
+  "dependencies": { "@fontsource/jua": "^5.2.5", "three": "^0.180.0" }
+}
