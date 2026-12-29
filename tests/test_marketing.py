@@ -76,6 +76,13 @@ class Marketing(unittest.TestCase):
         self.assertIn("연출 교본", trend_desk.run(broken))
         self.assertEqual(stats_desk.run(broken), "")
 
+        def ours(path, **params):
+            if path == "channels":
+                self.assertEqual(params["forHandle"], "@mylife_economy")
+                return {"items": [{"snippet": {"title": "내 생에 경제"}, "contentDetails": {"relatedPlaylists": {"uploads": "u"}}}]}
+            return {"items": [{"contentDetails": {"videoId": "a"}}]} if path == "playlistItems" else get(path)
+        self.assertIn("이상한 마을", stats_desk.run(ours))
+
 
 if __name__ == "__main__":
     unittest.main()

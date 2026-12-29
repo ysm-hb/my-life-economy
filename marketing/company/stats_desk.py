@@ -1,17 +1,19 @@
 """성과분석부: 우리 채널에 올린 영상의 공개 기록을 읽어 잘된 이야기를 대본부에 알려 준다.
-YOUTUBE_API_KEY와 YOUTUBE_CHANNEL_ID가 있을 때만 일한다."""
+YOUTUBE_API_KEY가 있을 때만 일한다."""
 import os
 
+from .channel_desks import HANDLE
 from .trend_desk import details, youtube
 
 
 def run(get=youtube):
-    channel = os.environ.get("YOUTUBE_CHANNEL_ID", "").strip()
-    if not channel or (get is youtube and not os.environ.get("YOUTUBE_API_KEY", "").strip()):
-        print("[성과분석부] 아직 연결된 채널이 없습니다.")
+    if get is youtube and not os.environ.get("YOUTUBE_API_KEY", "").strip():
+        print("[성과분석부] 유튜브 키가 없어 쉽니다.")
         return ""
     try:
-        box = get("channels", part="contentDetails", id=channel)["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        channel = get("channels", part="snippet,contentDetails", forHandle="@" + HANDLE)["items"][0]
+        print(f"[성과분석부] 우리 채널: {channel['snippet']['title']}")
+        box = channel["contentDetails"]["relatedPlaylists"]["uploads"]
         ids = [i["contentDetails"]["videoId"] for i in get("playlistItems", part="contentDetails", playlistId=box, maxResults=30)["items"]]
         rows = sorted(details(ids, get), key=lambda v: v["views"], reverse=True) if ids else []
     except (OSError, KeyError, IndexError, ValueError, AttributeError) as error:

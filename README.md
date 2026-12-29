@@ -75,5 +75,5 @@ python -m http.server 8000 -d site
 | 음성검수부 | 받아쓰기로 발음 확인 | `listen.py` |
 | 유튜브관리부, 인스타관리부 | 제목, 설명, 태그, 확인표, 댓글 답변 기준 | `company/channel_desks.py` |
 
-선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료), 변수 `YOUTUBE_CHANNEL_ID`. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
+선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료). Actions > **유튜브 연결 확인**으로 시험할 수 있습니다. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
 목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다.
