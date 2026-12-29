@@ -1,5 +1,5 @@
 """시나리오부: 뉴스나 금융 상식 하나를 단편영화 같은 대본으로 쓴다.
-아이디어 회의(세 편을 내고 한 편을 고른다) -> 대본 -> 심의. 심의에서 걸리면 다섯 번까지 고쳐 쓴다."""
+아이디어 회의(세 편을 내고 한 편을 고른다) -> 대본 -> 심의 -> 이야기감독 채점. 심의에서 걸리면 일곱 번까지 고쳐 쓴다."""
 import json
 import sys
 from pathlib import Path
@@ -9,6 +9,7 @@ from newsroom.common import SITE_DATA, STATE, read_json, today
 from . import review_desk
 
 HERE = Path(__file__).parent
+STORY = {"hook": "첫 대사", "cause": "이어짐", "stakes": "걸린 것", "twist": "반전", "ending": "마지막", "talk": "입말"}
 LEVEL = {"high": 3, "mid": 2, "low": 1}
 
 
@@ -50,6 +51,29 @@ def tidy(ep):
     return ep
 
 
+def read_aloud(ep):
+    """관객이 보고 듣는 것만 남긴다."""
+    return "\n".join(f"{i}. [{l['shot']}/{l['set']}] {l['who']}: {l['text']}" + "".join(f" ({l[k]})" for k in ("big", "board", "letter") if k in l)
+                     for i, l in enumerate(ep["lines"]))
+
+
+EXAMPLE = read_aloud(read_json(HERE.parent / "episodes" / "002-gukbap.json"))
+
+
+def edit(ep, ask):
+    """이야기감독: 여섯 항목을 채점해 하나라도 6점 아래거나 평균이 7점 아래면 돌려보낸다."""
+    answer = ask(fill("story_editor", lines=read_aloud(ep)))
+    scores = answer.get("scores") if isinstance(answer, dict) else None
+    if not isinstance(scores, dict) or any(type(scores.get(k)) not in (int, float) for k in STORY):
+        raise RuntimeError("이야기감독의 채점을 읽을 수 없습니다")
+    marks = [scores[k] for k in STORY]
+    print("[이야기감독] " + ", ".join(f"{name} {scores[k]}" for k, name in STORY.items()))
+    if min(marks) >= 6 and sum(marks) / len(marks) >= 7:
+        return []
+    fixes = answer.get("fixes")
+    return ["이야기가 약합니다: " + ", ".join(name for k, name in STORY.items() if scores[k] < 7)] + [str(f)[:300] for f in (fixes if isinstance(fixes, list) else [])[:5]]
+
+
 def write(topic, source, notes, ask, knowledge):
     idea = ask(fill("story_room", topic=topic, source=source[:6000], notes=notes[:5000]))
     best = idea.get("best") if isinstance(idea, dict) else None
@@ -57,16 +81,18 @@ def write(topic, source, notes, ask, knowledge):
         raise RuntimeError("시나리오 회의 결과를 읽을 수 없습니다")
     print(f"[시나리오부] 고른 이야기: {str(best.get('logline', ''))[:120]}")
     feedback = ""
-    for _ in range(5):
-        ep = tidy(ask(fill("script_desk", idea=json.dumps(best, ensure_ascii=False), topic=topic, source=source[:6000], feedback=feedback)))
-        problems = review_desk.review(ep, source, ask, knowledge)
+    for _ in range(7):
+        ep = tidy(ask(fill("script_desk", idea=json.dumps(best, ensure_ascii=False), topic=topic, source=source[:6000], feedback=feedback, example=EXAMPLE)))
+        problems, desk = review_desk.review(ep, source, ask, knowledge), "콘텐츠심의부"
+        if not problems:
+            problems, desk = edit(ep, ask), "이야기감독"
         if not problems:
             hero = (ep.get("cover") or {}).get("who") if isinstance(ep.get("cover"), dict) else None
             print(f"[시나리오부] 완성: {ep['title']}")
             return {**{k: ep[k] for k in ("title", "villain", "summary", "todo", "lines")},
                     "cover": {"who": hero if hero in review_desk.PEOPLE else "starter", "act": "shock"}}
-        print("[콘텐츠심의부] 반려: " + "; ".join(problems))
-        feedback = ("\n앞선 대본은 아래 문제로 반려됐습니다. <앞선 대본>에서 문제가 된 곳만 고치고 나머지는 그대로 두어 전체 JSON을 다시 출력하세요. lines[0]은 첫 대사입니다. 발표에 없는 숫자는 숫자 없이 말로 바꾸세요.\n- "
+        print(f"[{desk}] 반려: " + "; ".join(problems))
+        feedback = ("\n앞선 대본은 아래 문제로 반려됐습니다. <앞선 대본>에서 문제가 된 곳을 고쳐 전체 JSON을 다시 출력하세요. lines[0]은 첫 대사입니다. 발표에 없는 숫자는 숫자 없이 말로 바꾸세요.\n- "
                     + "\n- ".join(problems) + "\n<앞선 대본>\n" + json.dumps(ep, ensure_ascii=False) + "\n</앞선 대본>")
     sys.exit("심의를 통과한 대본이 없습니다. 영상을 만들지 않습니다.")
 

@@ -68,6 +68,7 @@ python -m http.server 8000 -d site
 | 트렌드조사부 | 유튜브 인기 쇼츠의 제목과 길이 조사, 연출 교본과 인스타 메모 전달 | `company/trend_desk.py`, `playbook.md`, `instagram_notes.md` |
 | 성과분석부 | 우리 채널의 조회 기록을 다음 대본에 반영 | `company/stats_desk.py` |
 | 시나리오부 | 아이디어 세 편 회의, 대본 | `company/script_desk.py` |
+| 이야기감독 | 첫 대사, 이어짐, 반전, 마지막을 채점해 약하면 반려 | `company/prompts/story_editor.md` |
 | 콘텐츠심의부 | 사실, 숫자, 권유 표현, 남의 상표 검사 | `company/review_desk.py` |
 | 제작부 (미술, 조명, 촬영, 편집) | 무대, 캐릭터, 카메라, 자막 | `stage.js`, `render.mjs` |
 | 음성·음악부 | 목소리, 직접 합성한 음악과 효과음 | `sound.py` |

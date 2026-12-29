@@ -39,6 +39,8 @@ MOODS = {
 
 
 def mood_of(line):
+    if line.get("shot") == "search":
+        return "night"
     return line.get("mood") or ("evil" if "monster" in line.get("on", []) else "day")
 
 

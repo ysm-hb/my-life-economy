@@ -78,6 +78,8 @@ def check(ep, original, knowledge=False):
         problems.append("대사가 너무 깁니다. 모두 합쳐 420자 아래로 줄이세요")
     if len({p for l in lines for p in l["on"]} & set(PEOPLE)) < 4:
         problems.append("생애주기 인물이 네 명 이상 나와야 합니다")
+    if knowledge and (len(lines) < 14 or len({l.get("mood", "day") for l in lines}) < 3):
+        problems.append("이야기 편은 대사 14개 이상, mood 세 가지 이상이어야 합니다")
     if len({l["set"] for l in lines}) < 2:
         problems.append("무대를 두 곳 이상 쓰세요")
     whole = spoken(ep)

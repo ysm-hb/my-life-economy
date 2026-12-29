@@ -218,7 +218,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   chest.visible = table.visible = letter.visible = riser.visible = false; torch.intensity = 0; Object.values(actors).forEach(a => a.g.visible = false); board.visible = line.shot === 'board'; if (line.board) writeBoard(line.board);
   const place = line.set ?? 'town', on = line.on, evil = on.includes('monster') && (line.act !== 'drop' || t > .12), inside = place !== 'town', burst = line.shot === 'burst';
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst);
-  const mood = MOODS[line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
+  const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
   burst ? rays(t) : sky(mood, global, inside);
   const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s); };
   const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;

@@ -33,11 +33,13 @@ class Marketing(unittest.TestCase):
         good, bad = copy.deepcopy(EP), copy.deepcopy(EP)
         bad["lines"][0]["text"] = "안녕하세요"
         idea = {"best": {"logline": "이야기"}}
-        answers = [idea, bad, good, {"problems": []}]
+        strong = {"scores": dict.fromkeys(script_desk.STORY, 8), "fixes": []}
+        weak = {"scores": {**strong["scores"], "twist": 3}, "fixes": ["반전을 만드세요"]}
+        answers = [idea, bad, good, {"problems": []}, weak, copy.deepcopy(EP), {"problems": []}, strong]
         self.assertEqual(script_desk.from_news("참고", lambda text: answers.pop(0), 1)["lines"], EP["lines"])
         with self.assertRaises(SystemExit):
             script_desk.from_news("참고", lambda text: idea if "시나리오 회의" in text else copy.deepcopy(bad), 1)
-        answers = [idea, copy.deepcopy(FILM), {"problems": []}]
+        answers = [idea, copy.deepcopy(FILM), {"problems": []}, strong]
         self.assertIn("물가", script_desk.from_knowledge("참고", lambda text: answers.pop(0), "물가")["disclaimer"])
 
     def test_tidy(self):

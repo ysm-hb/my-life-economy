@@ -42,6 +42,10 @@
 JSON만 출력한다.
 {"title":"6~22자 제목","villain":"악당 이름","summary":"소식을 사실대로 설명하는 한두 문장, 200자 이내","todo":"오늘 할 일 한 문장","cover":{"who":"starter","act":"shock"},"lines":[{"who":"narrator","text":"이 마을에서는, ...","shot":"wide","set":"town","on":["student","midlife","starter","family","senior"],"act":"idle"},{"who":"narrator","text":"...","shot":"monster","set":"office","on":["starter","monster"],"act":"drop","big":"..."},{"who":"narrator","text":"...","shot":"board","set":"town","on":["starter","midlife"],"act":"look","board":["","",""]}]}
 
+## 수준 본보기
+우리 팀이 만든 다른 단편의 대사입니다. 사건이 꼬리를 물고, 물건(상자, 국밥)이 돌아와 뜻이 바뀌고, 설명은 한 줄뿐인 점을 배우세요. 줄거리, 소재, 문장은 다시 쓰지 마세요.
+<<example>>
+
 <고른 이야기>
 <<idea>>
 </고른 이야기>
