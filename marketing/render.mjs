@@ -14,7 +14,7 @@ const dir = path.join(root, 'out', ep.id); fs.mkdirSync(dir, { recursive: true }
 const saved = path.join(dir, 'timing.json');
 let timing;
 if (fs.existsSync(saved)) timing = JSON.parse(fs.readFileSync(saved));
-else { let start = 0; timing = [...ep.lines, ep.end].map((l, i, a) => { const dur = Math.max(1.6, l.text.length * .115 + .5) + (i === a.length - 1 ? 1.6 : 0), row = { start, dur }; start += dur; return row; }); }
+else { let start = 0; timing = [...ep.lines, ep.end].map((l, i, a) => { const dur = Math.max(1.6, l.text.length * .115 + .5) + (i === a.length - 1 ? 1.6 : 0), row = { start, dur, lead: .12, voice: dur - .5 }; start += dur; return row; }); }
 const total = timing.at(-1).start + timing.at(-1).dur, frames = Math.round(total * FPS);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
@@ -28,13 +28,15 @@ async function open() {
 }
 const shot = async (page, t) => Buffer.from((await page.evaluate(x => window.frame(x), t)).split(',')[1], 'base64');
 
+const cover = async page => fs.writeFileSync(path.join(dir, `${ep.id}.jpg`), Buffer.from((await page.evaluate(() => window.cover())).split(',')[1], 'base64'));
+
 if (stills) {
-  const page = await open(); let i = 0;
+  const page = await open(); let i = 0; await cover(page);
   for (const { start, dur } of timing) fs.writeFileSync(path.join(dir, `still-${String(i++).padStart(2, '0')}.jpg`), await shot(page, start + dur * .62));
 } else {
   // 네 구간을 동시에 그린 뒤 이어 붙인다.
   const parts = await Promise.all([...Array(JOBS).keys()].map(async j => {
-    const page = await open(), part = path.join(dir, `part${j}.mp4`), from = Math.floor(frames * j / JOBS), to = Math.floor(frames * (j + 1) / JOBS);
+    const page = await open(); if (!j) await cover(page); const part = path.join(dir, `part${j}.mp4`), from = Math.floor(frames * j / JOBS), to = Math.floor(frames * (j + 1) / JOBS);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', part], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = once(ff, 'close');
     for (let n = from; n < to; n++) if (!ff.stdin.write(await shot(page, n / FPS))) await once(ff.stdin, 'drain');

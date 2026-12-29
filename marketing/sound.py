@@ -28,21 +28,60 @@ def hz(key):
     return 440 * 2 ** ((key - 69) / 12)
 
 
-def music(length, dark):
-    """마림바 느낌의 밝은 반복 음악. dark 구간(세금 블록 등장)에서는 단조로 바뀐다."""
-    track, step, i, t = np.zeros(int(length * RATE) + RATE), 60 / 126 / 2, 0, 0.0
-    bright = [(48, [72, 76, 79, 76]), (45, [69, 72, 76, 72]), (41, [69, 72, 77, 72]), (43, [71, 74, 79, 74])]
-    gloomy = [(45, [57, 60, 64, 60]), (45, [57, 60, 64, 60]), (41, [57, 60, 65, 60]), (40, [56, 59, 64, 59])]
-    rng = np.random.default_rng(7)
-    while t < length:
-        bass, tune = (gloomy if any(a <= t < b for a, b in dark) else bright)[i // 8 % 4]
-        if i % 4 == 0:
-            put(track, t, note(hz(bass), .5, "bass", .2))
-        if i % 8 not in (3, 6):
-            put(track, t, note(hz(tune[i % 4]), .35, volume=.09))
-        if i % 2:
-            put(track, t, rng.normal(0, .02, 2200) * np.exp(-np.arange(2200) / 350))
-        i, t = i + 1, t + step
+# 음악감독: 장면의 분위기마다 (빠르기, [(낮은음, 가락)...], 악기 느낌)
+MOODS = {
+    "day": (126, [(48, [72, 76, 79, 76]), (45, [69, 72, 76, 72]), (41, [69, 72, 77, 72]), (43, [71, 74, 79, 74])], "bounce"),
+    "evil": (126, [(45, [57, 60, 64, 60]), (45, [57, 60, 64, 60]), (41, [57, 60, 65, 60]), (40, [56, 59, 64, 59])], "bounce"),
+    "night": (100, [(38, [62, 65, 69, 68]), (38, [62, 65, 69, 68]), (34, [62, 65, 70, 65]), (33, [61, 64, 69, 64])], "sneak"),
+    "flashback": (84, [(41, [72, 76, 81, 76]), (40, [71, 76, 79, 76]), (38, [69, 74, 77, 74]), (43, [71, 74, 77, 74])], "piano"),
+    "sunset": (80, [(41, [69, 72, 76, 72]), (43, [71, 74, 79, 74]), (40, [67, 71, 76, 71]), (45, [69, 72, 76, 72])], "piano"),
+}
+
+
+def mood_of(line):
+    return line.get("mood") or ("evil" if "monster" in line.get("on", []) else "day")
+
+
+def pad(freqs, seconds, volume):
+    t = np.arange(int(RATE * seconds)) / RATE
+    swell = np.minimum(1, t / .7) * np.minimum(1, (seconds - t) / .7)
+    return volume * swell * sum(np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.004 * t) for f in freqs)
+
+
+def music(length, scenes):
+    """scenes: [(시작, 끝, 분위기)]. 같은 분위기가 이어지면 음악도 끊지 않는다."""
+    track, rng = np.zeros(int(length * RATE) + RATE * 3), np.random.default_rng(7)
+    for start, end, mood in scenes:
+        bpm, chords, style = MOODS[mood]
+        part, step, t, i = np.zeros(int((end - start) * RATE) + RATE), 60 / bpm / 2, 0.0, 0
+        while t < end - start:
+            bass, tune = chords[i // 8 % 4]
+            if style == "bounce":
+                if i % 4 == 0:
+                    put(part, t, note(hz(bass), .5, "bass", .2))
+                if i % 8 not in (3, 6):
+                    put(part, t, note(hz(tune[i % 4]), .35, volume=.09))
+                if i % 2:
+                    put(part, t, rng.normal(0, .02, 2200) * np.exp(-np.arange(2200) / 350))
+            elif style == "sneak":  # 살금살금
+                if i % 4 in (0, 3):
+                    put(part, t, note(hz(bass), .4, "bass", .26))
+                if i % 8 in (2, 4, 5):
+                    put(part, t, note(hz(tune[i % 4]), .3, volume=.075))
+                if i % 4 == 2:
+                    put(part, t, rng.normal(0, .03, 1500) * np.exp(-np.arange(1500) / 200))
+            else:  # 피아노와 현
+                x = np.arange(int(RATE * 1.8)) / RATE
+                f = hz(tune[i % 4])
+                put(part, t, .085 * np.exp(-x * 2.4) * (np.sin(2 * np.pi * f * x) + .4 * np.sin(4 * np.pi * f * x) * np.exp(-x * 3) + .15 * np.sin(6 * np.pi * f * x) * np.exp(-x * 6)))
+                if i % 8 == 0:
+                    put(part, t, pad([hz(bass + 12), hz(tune[0] - 12), hz(tune[1] - 12)], step * 8 + .5, .026))
+                    put(part, t, note(hz(bass), 1.4, "bass", .1))
+            i, t = i + 1, t + step
+        size, edge = int((end - start) * RATE), int(.18 * RATE)
+        part = part[: size + edge]
+        part[-2 * edge:] *= np.linspace(1, 0, 2 * edge)
+        put(track, start, part)
     return track
 
 
@@ -50,6 +89,13 @@ def effect(kind):
     t = np.arange(int(RATE * .5)) / RATE
     if kind == "drop":  # 쿵
         return .75 * np.sin(2 * np.pi * (45 * t + 6 * (1 - np.exp(-t * 18)))) * np.exp(-t * 7)
+    if kind == "boom":  # 정체가 드러날 때 낮게 울리는 소리
+        t = np.arange(int(RATE * 2.2)) / RATE
+        return .6 * np.sin(2 * np.pi * (38 * t + 5 * (1 - np.exp(-t * 6)))) * np.exp(-t * 1.6)
+    if kind == "chest":  # 반짝이며 열리는 소리
+        return sum(np.concatenate([np.zeros(int(RATE * .07 * k)), .07 * np.sin(2 * np.pi * f * t) * np.exp(-t * 8), np.zeros(int(RATE * .07 * (4 - k)))]) for k, f in enumerate((1046, 1318, 1568, 2093, 2637)))
+    if kind == "spoon":  # 숟가락 다섯 개
+        return sum(np.concatenate([np.zeros(int(RATE * .22 * k)), .09 * (np.sin(2 * np.pi * 2900 * t) + .6 * np.sin(2 * np.pi * 4370 * t)) * np.exp(-t * 24), np.zeros(int(RATE * .22 * (4 - k)))]) for k in range(5))
     if kind == "jump":  # 뿅
         return .16 * np.sin(2 * np.pi * (380 * t + 700 * t * t)) * np.exp(-t * 7)
     if kind == "big":  # 딩
@@ -96,18 +142,30 @@ def main():
 
     timing, start = [], 0.0
     for i, line in enumerate(lines):
-        lead = .5 if line.get("act") == "drop" else .12
+        lead = .5 if line.get("act") == "drop" else .35 if line.get("fade") else .12
         length = len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
-        dur = round(max(1.4, lead + length + .22) + (1.8 if i == len(lines) - 1 else 0), 3)
-        timing.append({"start": round(start, 3), "dur": dur, "lead": lead})
+        dur = round(max(1.4, lead + length + .22 + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
+        timing.append({"start": round(start, 3), "dur": dur, "lead": lead, "voice": round(length, 3)})
         start += dur
-    dark = [(t["start"], t["start"] + t["dur"]) for t, l in zip(timing, lines) if "monster" in l.get("on", [])]
+    scenes = []
+    for t, line in zip(timing, lines):
+        mood, end = mood_of(line), t["start"] + t["dur"]
+        if scenes and scenes[-1][2] == mood:
+            scenes[-1] = (scenes[-1][0], end, mood)
+        else:
+            scenes.append((t["start"], end, mood))
 
     talk, sfx, level = np.zeros(int(start * RATE) + RATE), np.zeros(int(start * RATE) + RATE), 1.0
     for i, (t, line) in enumerate(zip(timing, lines)):
         if voices:
             put(talk, t["start"] + t["lead"], voices[i])
         act = line.get("act")
+        if line.get("shot") == "giant":
+            put(sfx, t["start"], effect("boom"))
+        if line.get("open"):
+            put(sfx, t["start"] + .3, effect("chest"))
+        if line.get("spoons"):
+            put(sfx, t["start"] + .5, effect("spoon"))
         put(sfx, t["start"] + (.42 if act == "drop" else 0), effect(act if act in ("drop", "jump") else "cut"))
         if line.get("big"):
             put(sfx, t["start"] + .5, effect("big"))
@@ -115,7 +173,7 @@ def main():
         window = RATE // 5
         busy = np.convolve(np.abs(talk) > .01, np.ones(window) / window, "same")
         level = 1 - .62 * np.clip(busy * 1.6, 0, 1)
-    back = music(start, dark)
+    back = music(start, scenes)
     mix = (talk + sfx * .8 + back[: len(talk)] * level)[: int(start * RATE)]
     fade = np.ones(len(mix))
     fade[-RATE:] = np.linspace(1, 0, RATE)

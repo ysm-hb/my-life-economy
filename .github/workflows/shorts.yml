@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: 만들 이야기 (marketing/episodes 안의 파일 이름)
-        default: 001-lunch-tax
+        description: "auto = 최신 뉴스로 새 이야기, know:복리 = 금융 상식 (물가, 복리, 비상금, 보이스피싱, 신용, 분산), 또는 episodes 안의 파일 이름"
+        default: auto
         required: true
 
 permissions:
@@ -21,12 +21,21 @@ jobs:
       run:
         working-directory: marketing
     env:
-      EPISODE: ${{ inputs.episode }}
+      REQUEST: ${{ inputs.episode }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 트렌드조사부, 시나리오부, 콘텐츠심의부, 채널관리부
+        working-directory: .
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+        run: |
+          python -u -m marketing.company "$REQUEST"
+          echo "EPISODE=$(cat marketing/out/latest)" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
           path: ~/.cache/supertonic3
@@ -53,6 +62,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp "out/$EPISODE/sound.wav" "out/$EPISODE/$EPISODE.wav"
-          cp "out/$EPISODE/timing.json" "out/$EPISODE/$EPISODE.json"
+          cp "episodes/$EPISODE.json" "out/$EPISODE/$EPISODE.json"
           gh release view shorts > /dev/null 2>&1 || gh release create shorts --draft --title "숏폼 보관함" --notes "홍보 영상 초안. 게시(Publish) 버튼은 누르지 않아도 됩니다."
-          gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,wav,json} --clobber
+          gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,jpg,md,json,wav} --clobber

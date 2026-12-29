@@ -1,27 +1,179 @@
 {
-  "id": "001-lunch-tax",
-  "title": "점심값에도 세금이 붙는 마을",
-  "source": {
-    "org": "재정경제부", "date": "2026-12-29",
-    "title": "靑, 「월급방위대」 1호 과제로 「물가를 반영한 소득세 과표구간 합리적 개편 및 식대 비과세 상향」 발표",
-    "url": "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId=MOSFBBS_000000000028&menuNo=4010100&searchNttId=MOSF_000000000080394",
-    "license": "공공누리 제1유형"
+ "id": "001-lunch-tax",
+ "title": "점심값에 세금이 붙는 마을",
+ "source": {
+  "org": "재정경제부",
+  "date": "2026-12-29",
+  "title": "靑, 「월급방위대」 1호 과제로 「물가를 반영한 소득세 과표구간 합리적 개편 및 식대 비과세 상향」 발표",
+  "url": "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId=MOSFBBS_000000000028&menuNo=4010100&searchNttId=MOSF_000000000080394",
+  "license": "공공누리 제1유형"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 점심값에도 세금이 붙는다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "midlife",
+    "starter",
+    "family",
+    "senior"
+   ],
+   "act": "idle",
+   "set": "town"
   },
-  "note": "식사를 제공받지 않고 월급으로 식대를 받는 직장인 기준",
-  "lines": [
-    {"who": "narrator", "text": "이 마을에는 이상한 규칙이 있다.", "shot": "wide", "on": ["student", "starter", "family", "midlife", "senior"], "act": "idle"},
-    {"who": "narrator", "text": "월급 속 식대가 20만원을 넘으면, 세금 블록이 나타난다.", "shot": "monster", "on": ["starter", "monster"], "act": "drop", "big": "식대 20만원 초과!"},
-    {"who": "starter", "text": "잠깐, 내 식대 25만원인데?", "shot": "close", "on": ["starter", "monster"], "act": "shock"},
-    {"who": "monster", "text": "그럼 넘은 5만원은 내 담당이지.", "shot": "monster", "on": ["starter", "monster"], "act": "loom", "big": "5만원 = 세금 대상"},
-    {"who": "narrator", "text": "그런데 어느 날, 마을에 공지가 떴다.", "shot": "board", "on": ["starter", "midlife"], "act": "look", "board": ["식대 비과세 한도", "월 20만원 → 25만원", "올릴 계획"]},
-    {"who": "starter", "text": "대박! 회사가 밥값 더 주는 거야?", "shot": "close", "on": ["starter", "midlife"], "act": "jump"},
-    {"who": "midlife", "text": "아니. 세금 안 매기는 선이 올라가는 거야.", "shot": "close", "on": ["midlife", "starter"], "act": "shake", "big": "밥값 인상 X / 비과세 선 인상 O"},
-    {"who": "family", "text": "우린 맞벌이니까, 각자 확인해야겠다.", "shot": "close", "on": ["family"], "act": "think"},
-    {"who": "student", "text": "난 월급이 없는데?", "shot": "pair", "on": ["student", "senior"], "act": "shrug"},
-    {"who": "senior", "text": "나도 은퇴했지. 그래도 다시 일하면 우리 얘기야.", "shot": "pair", "on": ["senior", "student"], "act": "nod"},
-    {"who": "narrator", "text": "그런데 반전. 아직 확정이 아니다.", "shot": "monster", "on": ["starter", "monster"], "act": "drop", "big": "아직 계획!"},
-    {"who": "monster", "text": "법을 고칠 때까진, 나 여기 있을 건데?", "shot": "monster", "on": ["starter", "monster"], "act": "loom"},
-    {"who": "starter", "text": "그럼 일단 급여명세서에서 식대 칸부터 찾자!", "shot": "close", "on": ["starter"], "act": "run", "big": "오늘 할 일: 식대 칸 찾기"}
-  ],
-  "end": {"who": "narrator", "text": "더 많은 정보는, 내 생에 경제."}
+  {
+   "who": "narrator",
+   "text": "월급 속 식대가 20만원을 넘으면, 세금 블록이 나타나거든.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "drop",
+   "set": "office",
+   "big": "식대 20만원 초과!",
+   "small": "식사를 제공받지 않고 월급으로 식대를 받는 직장인 기준"
+  },
+  {
+   "who": "starter",
+   "text": "저 식대 25만원인데요?",
+   "shot": "close",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "shock",
+   "set": "office"
+  },
+  {
+   "who": "monster",
+   "text": "넘은 5만원은 내 담당!",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "office",
+   "big": "5만원 = 세금 대상"
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 어느 날, 공지가 붙었다.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "look",
+   "set": "town",
+   "board": [
+    "식대 비과세 한도",
+    "월 20만원 → 25만원",
+    "올릴 계획"
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "와, 밥값 오른다!",
+   "shot": "close",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "jump",
+   "set": "town"
+  },
+  {
+   "who": "midlife",
+   "text": "아니. 세금 안 떼는 선이 오르는 거야.",
+   "shot": "close",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "shake",
+   "set": "town",
+   "big": "밥값 그대로, 비과세 선만 UP"
+  },
+  {
+   "who": "family",
+   "text": "우린 맞벌이니까, 각자 확인해야겠네.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "home"
+  },
+  {
+   "who": "student",
+   "text": "월급 없는 저는요?",
+   "shot": "pair",
+   "on": [
+    "student",
+    "senior"
+   ],
+   "act": "shrug",
+   "set": "home"
+  },
+  {
+   "who": "senior",
+   "text": "지금은 구경꾼이지. 나도 은퇴했거든.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "senior"
+   ],
+   "act": "nod",
+   "set": "home"
+  },
+  {
+   "who": "narrator",
+   "text": "단, 아직은 계획이다. 법이 바뀌어야 한다.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "drop",
+   "set": "office",
+   "big": "아직 확정 아님!"
+  },
+  {
+   "who": "monster",
+   "text": "그때까진 나, 계속 출근한다?",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "office"
+  },
+  {
+   "who": "starter",
+   "text": "급여명세서 식대 칸, 지금 확인!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "point",
+   "set": "office",
+   "big": "오늘 할 일: 식대 칸 찾기"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ },
+ "cover": {
+  "who": "starter",
+  "act": "shock"
+ },
+ "villain": "세금 블록",
+ "summary": "정부가 세금을 매기지 않는 식대 한도를 월 20만원에서 25만원으로 올릴 계획을 발표했어요. 회사가 밥값을 더 주는 것이 아니라 세금을 매기지 않는 범위가 넓어지는 것이고, 법을 고쳐야 적용돼요.",
+ "todo": "급여명세서에서 식대 칸 찾아보기"
 }

@@ -58,3 +58,21 @@ python -m unittest discover -s tests
 ```bash
 python -m http.server 8000 -d site
 ```
+
+## 마케팅 회사 (숏폼)
+
+`marketing/`에서 블록 캐릭터 숏폼을 만듭니다. Actions > **숏폼 만들기** > Run workflow에서 `auto`(최신 뉴스), `know:복리`(금융 상식), 또는 이미 있는 대본 이름을 넣습니다. 결과는 Releases의 비공개 초안 '숏폼 보관함'에 저장되고, 자동으로 게시하지 않습니다.
+
+| 부서 | 하는 일 | 파일 |
+|---|---|---|
+| 트렌드조사부 | 유튜브 인기 쇼츠의 제목과 길이 조사, 연출 교본과 인스타 메모 전달 | `company/trend_desk.py`, `playbook.md`, `instagram_notes.md` |
+| 성과분석부 | 우리 채널의 조회 기록을 다음 대본에 반영 | `company/stats_desk.py` |
+| 시나리오부 | 아이디어 세 편 회의, 대본 | `company/script_desk.py` |
+| 콘텐츠심의부 | 사실, 숫자, 권유 표현, 남의 상표 검사 | `company/review_desk.py` |
+| 제작부 (미술, 조명, 촬영, 편집) | 무대, 캐릭터, 카메라, 자막 | `stage.js`, `render.mjs` |
+| 음성·음악부 | 목소리, 직접 합성한 음악과 효과음 | `sound.py` |
+| 음성검수부 | 받아쓰기로 발음 확인 | `listen.py` |
+| 유튜브관리부, 인스타관리부 | 제목, 설명, 태그, 확인표, 댓글 답변 기준 | `company/channel_desks.py` |
+
+선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료), 변수 `YOUTUBE_CHANNEL_ID`. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
+목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다.

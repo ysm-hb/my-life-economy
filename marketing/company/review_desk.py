@@ -1,0 +1,101 @@
+"""콘텐츠심의부: 대본이 무대에 올릴 수 있는 모양인지, 사실과 다르거나 권리를 침해할 말이 없는지 확인한다."""
+import re
+
+from newsroom import fact_desk
+from newsroom.checks import BANNED, BANNED_PRODUCT, PRODUCT, unsupported_numbers
+
+PEOPLE = ["student", "starter", "family", "midlife", "senior"]
+SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search"]
+MOODS = ["day", "night", "sunset", "flashback", "evil"]
+CAMS = ["low", "pull", "crane", "creep"]
+SETS = ["town", "office", "home", "market", "bank"]
+ACTS = ["idle", "talk", "shock", "jump", "shake", "think", "shrug", "nod", "point", "run", "look", "drop", "loom", "cry", "sad", "warm"]
+# 남의 상표나 캐릭터로 보일 말, 과장 광고로 보일 말
+RIGHTS = r"로블록스|[Rr]oblox|마인크래프트|[Mm]inecraft|포켓몬|짱구|디즈니|레고"
+HYPE = r"무조건\s*(?:받|돌려)|100%|충격|긴급|공짜\s*돈|안\s*보면\s*손해"
+
+
+def spoken(ep):
+    lines = ep.get("lines") or []
+    return "\n".join([str(ep.get("title", "")), str(ep.get("todo", "")), str(ep.get("summary", ""))] + [str(l.get(k, "")) for l in lines if isinstance(l, dict) for k in ("text", "big", "small")]
+                     + [str(row) for l in lines if isinstance(l, dict) for row in (l.get("board") or []) + (l.get("letter") or [])])
+
+
+def check(ep, original, knowledge=False):
+    problems = []
+    if not isinstance(ep, dict) or not isinstance(ep.get("lines"), list):
+        return ["대본 모양이 아닙니다"]
+
+    def text(where, value, low, high):
+        if not isinstance(value, str) or not low <= len(value.strip()) <= high:
+            problems.append(f"{where}: {low}~{high}자여야 합니다")
+
+    text("title", ep.get("title"), 6, 22)
+    text("summary", ep.get("summary"), 20, 200)
+    text("todo", ep.get("todo"), 6, 60)
+    text("villain", ep.get("villain"), 2, 10)
+    lines = ep["lines"]
+    if not 10 <= len(lines) <= 20:
+        problems.append("lines: 10~20개여야 합니다")
+    for i, line in enumerate(lines):
+        at = f"lines[{i}]"
+        if not isinstance(line, dict):
+            problems.append(at + ": 항목 모양이 아닙니다")
+            continue
+        text(at + ".text", line.get("text"), 4, 38)
+        if "big" in line:
+            text(at + ".big", line["big"], 2, 18)
+        if "small" in line:
+            text(at + ".small", line["small"], 5, 45)
+        on, who, shot, act = line.get("on"), line.get("who"), line.get("shot"), line.get("act")
+        if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
+            problems.append(at + ".on: 등장인물이 잘못됐습니다")
+            continue
+        if who != "narrator" and who not in on:
+            problems.append(at + ".who: 말하는 인물이 화면에 없습니다")
+        if shot not in SHOTS or line.get("set") not in SETS or act not in ACTS:
+            problems.append(at + ": shot, set, act 중 없는 값이 있습니다")
+        if (shot in ("monster", "giant") and "monster" not in on) or ("monster" in on and shot not in ("monster", "giant", "close")) or (act in ("drop", "loom", "cry") and "monster" not in on):
+            problems.append(at + ": 악당은 monster, giant, close 화면에만 나오고 drop, loom, cry는 악당이 있어야 합니다")
+        if (shot in ("monster", "pair", "board", "search") and len(on) != 2) or (shot == "giant" and len(on) != 3) or (shot == "close" and len(on) > 2) or (shot == "chest" and len(on) > 2) or (shot == "letter" and on):
+            problems.append(at + ": 화면에 맞지 않는 인원입니다")
+        for key, allowed in (("mood", MOODS), ("cam", CAMS), ("fade", ["black", "white"])):
+            if key in line and line[key] not in allowed:
+                problems.append(at + f".{key}: 없는 값입니다")
+        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
+            problems.append(at + ": open과 spoons는 true/false, bowls는 1~5, hold는 0~2입니다")
+        letter = line.get("letter")
+        if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
+            problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")
+        board = line.get("board")
+        if (shot == "board") != (board is not None) or (board is not None and (not isinstance(board, list) or len(board) != 3 or any(not isinstance(b, str) or not 2 <= len(b) <= 18 for b in board))):
+            problems.append(at + ".board: 공지판 화면에만 2~18자 세 줄을 넣습니다")
+    if problems:
+        return problems
+    if not lines[0]["text"].startswith("이 마을에서는"):
+        problems.append("첫 대사는 '이 마을에서는'으로 시작해야 합니다")
+    if sum(len(l["text"]) for l in lines) > 420:
+        problems.append("대사가 너무 깁니다. 모두 합쳐 420자 아래로 줄이세요")
+    if len({p for l in lines for p in l["on"]} & set(PEOPLE)) < 4:
+        problems.append("생애주기 인물이 네 명 이상 나와야 합니다")
+    if len({l["set"] for l in lines}) < 2:
+        problems.append("무대를 두 곳 이상 쓰세요")
+    whole = spoken(ep)
+    if bad := unsupported_numbers(re.sub(r"\d+년 (?:전|내내|뒤|동안)", "", whole) if knowledge else whole, original):
+        problems.append("발표에 없는 숫자: " + ", ".join(bad))
+    for pattern in BANNED + [RIGHTS, HYPE] + (BANNED_PRODUCT if PRODUCT.search(whole) else []):
+        if hit := re.search(pattern, whole):
+            problems.append(f"쓸 수 없는 표현: {hit.group()}")
+    if not knowledge and re.search(r"계획|개정안|추진|검토|예정", original) and not re.search(r"계획|예정|아직|확정|바뀌면|통과", whole):
+        problems.append("아직 계획 단계라는 점을 대사에 넣어야 합니다")
+    return problems
+
+
+def review(ep, original, ask, knowledge=False):
+    """모양과 표현을 통과하면 사실검증부에 대사의 사실을 묻는다."""
+    problems = check(ep, original, knowledge)
+    if problems:
+        return problems
+    facts = {"안내": "블록 마을을 배경으로 한 상황극 대본입니다. 악당이 나타나는 일, 인물의 직업과 월급, 옛날 사연, 물건값의 비유, 착각했다가 바로 고쳐지는 대사는 지어낸 이야기이므로 문제 삼지 않습니다. 제도와 숫자 설명만 봅니다.",
+             "summary": ep["summary"], "todo": ep["todo"], "lines": [{"who": l["who"], "text": l["text"], **{k: l[k] for k in ("big", "small", "board", "letter") if k in l}} for l in ep["lines"]]}
+    return fact_desk.review(facts, original, ask)

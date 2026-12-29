@@ -1,0 +1,65 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from marketing.company import channel_desks, review_desk, script_desk, stats_desk, trend_desk
+
+EP = json.loads((Path(__file__).parent.parent / "marketing/episodes/001-lunch-tax.json").read_text("utf-8"))
+FILM = json.loads((Path(__file__).parent.parent / "marketing/episodes/002-gukbap.json").read_text("utf-8"))
+SOURCE = "식대 비과세 한도를 월 20만원에서 25만원으로 5만원 인상할 계획"
+
+
+class Marketing(unittest.TestCase):
+    def bad(self, change, expect):
+        ep = copy.deepcopy(EP)
+        change(ep)
+        self.assertIn(expect, "; ".join(review_desk.check(ep, SOURCE)))
+
+    def test_review(self):
+        self.assertEqual(review_desk.check(EP, SOURCE), [])
+        self.assertEqual(review_desk.check(FILM, FILM["summary"], True), [])
+        self.bad(lambda e: e["lines"][2].update(text="저 식대 40만원인데요?"), "발표에 없는 숫자: 40")
+        self.bad(lambda e: e["lines"][5].update(text="로블록스보다 재밌다!"), "쓸 수 없는 표현")
+        self.bad(lambda e: e["lines"][0].update(text="안녕하세요 여러분"), "이 마을에서는")
+        self.bad(lambda e: e["lines"][7].update(who="senior"), "화면에 없습니다")
+        self.bad(lambda e: e["lines"][7].update(act="fly"), "없는 값")
+        self.bad(lambda e: e["lines"][4].pop("board"), "공지판")
+        self.bad(lambda e: e.update(lines="x"), "모양이 아닙니다")
+        for shape in (None, [], {"lines": [1] * 10}, {"lines": [{}] * 10}):
+            self.assertTrue(review_desk.check(shape, SOURCE))
+
+    def test_script_retries_then_stops(self):
+        good, bad = copy.deepcopy(EP), copy.deepcopy(EP)
+        bad["lines"][0]["text"] = "안녕하세요"
+        idea = {"best": {"logline": "이야기"}}
+        answers = [idea, bad, good, {"problems": []}]
+        self.assertEqual(script_desk.from_news("참고", lambda text: answers.pop(0), 1)["lines"], EP["lines"])
+        with self.assertRaises(SystemExit):
+            script_desk.from_news("참고", lambda text: idea if "시나리오 회의" in text else copy.deepcopy(bad), 1)
+        answers = [idea, copy.deepcopy(FILM), {"problems": []}]
+        self.assertIn("물가", script_desk.from_knowledge("참고", lambda text: answers.pop(0), "물가")["disclaimer"])
+
+    def test_kit(self):
+        kit = channel_desks.run(EP)
+        for word in (EP["source"]["url"], "AI로 만든", "공공누리 제1유형", EP["todo"], channel_desks.SITE):
+            self.assertIn(word, kit)
+        self.assertNotIn("로블록스", kit)
+        self.assertIn(FILM["disclaimer"], channel_desks.run(FILM))
+
+    def test_trend(self):
+        def get(path, **params):
+            if path == "search":
+                return {"items": [{"id": {"videoId": "a"}}]}
+            return {"items": [{"snippet": {"title": "이상한 마을"}, "contentDetails": {"duration": "PT35S"}, "statistics": {"viewCount": "1000"}}]}
+        self.assertIn("이상한 마을 / 35초 / 조회 1,000", trend_desk.run(get))
+        self.assertEqual(trend_desk.seconds("PT1H2M3S"), 3723)
+
+        def broken(path, **params):
+            raise OSError
+        self.assertIn("연출 교본", trend_desk.run(broken))
+        self.assertEqual(stats_desk.run(broken), "")
+
+
+if __name__ == "__main__":
+    unittest.main()
