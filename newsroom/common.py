@@ -18,7 +18,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 
 # latest 별칭은 모델 세대가 바뀌어도 고칠 필요가 없다. 붐비면 다음 모델로 넘어가고, 한도가 큰 lite를 끝에 둔다.
 MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-2.5-flash").split(",") if m.strip()]
+    "GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest,gemini-3.1-flash-lite").split(",") if m.strip()]
 
 
 def today():

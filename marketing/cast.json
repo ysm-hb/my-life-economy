@@ -1,9 +1,9 @@
 {
   "narrator": {"name": "", "voice": "M3", "speed": 1.12},
-  "student":  {"name": "용돈이", "stage": "학생", "voice": "F3", "speed": 1.15, "body": "#ff6b4a", "legs": "#2b2766", "skin": "#ffd9b8", "hair": "#4a2c1d", "prop": "backpack"},
-  "starter":  {"name": "첫봄이", "stage": "사회초년생", "voice": "F1", "speed": 1.12, "body": "#38b6a5", "legs": "#3a3578", "skin": "#ffcf9f", "hair": "#1b1941", "prop": "badge"},
-  "family":   {"name": "가온이", "stage": "결혼·육아기", "voice": "M1", "speed": 1.1, "body": "#ffd338", "legs": "#4b7bd6", "skin": "#f2bd8c", "hair": "#6b3f22", "prop": "baby"},
-  "midlife":  {"name": "든든이", "stage": "중장년", "voice": "M4", "speed": 1.08, "body": "#4b42a0", "legs": "#2f2f45", "skin": "#eeb98d", "hair": "#3d3d4d", "prop": "glasses"},
-  "senior":   {"name": "여유", "stage": "은퇴·노년기", "voice": "F5", "speed": 1.05, "body": "#b05fc4", "legs": "#6d5a4a", "skin": "#ffdcc0", "hair": "#e9e6f2", "prop": "cane"},
+  "student":  {"name": "김도윤", "stage": "학생", "voice": "M2", "speed": 1.15, "body": "#ff6b4a", "legs": "#2b2766", "skin": "#ffd9b8", "hair": "#4a2c1d", "prop": "backpack"},
+  "starter":  {"name": "윤수빈", "stage": "사회초년생", "voice": "F1", "speed": 1.12, "body": "#38b6a5", "legs": "#3a3578", "skin": "#ffcf9f", "hair": "#1b1941", "prop": "badge"},
+  "family":   {"name": "정민재", "stage": "결혼·육아기", "voice": "M1", "speed": 1.1, "body": "#ffd338", "legs": "#4b7bd6", "skin": "#f2bd8c", "hair": "#6b3f22", "prop": "baby"},
+  "midlife":  {"name": "최영수", "stage": "중장년", "voice": "M4", "speed": 1.08, "body": "#4b42a0", "legs": "#2f2f45", "skin": "#eeb98d", "hair": "#3d3d4d", "prop": "glasses"},
+  "senior":   {"name": "한순자", "stage": "은퇴·노년기", "voice": "F5", "speed": 1.05, "body": "#b05fc4", "legs": "#6d5a4a", "skin": "#ffdcc0", "hair": "#e9e6f2", "prop": "cane"},
   "monster":  {"name": "세금 블록", "voice": "M5", "speed": 1.0}
 }
