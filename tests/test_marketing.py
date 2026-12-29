@@ -48,13 +48,13 @@ class Marketing(unittest.TestCase):
         self.assertIn("물가", script_desk.from_knowledge("참고", lambda text: answers.pop(0), "물가")["disclaimer"])
 
     def test_every_script_passes(self):
-        for path in sorted((Path(__file__).parent.parent / "marketing/episodes").glob("0*.json")):
+        for path in sorted((Path(__file__).parent.parent / "marketing/episodes").glob("[0-9][0-9][0-9]-*.json")):
             ep = json.loads(path.read_text("utf-8"))
             if "source" not in ep:
                 self.assertEqual(review_desk.check(ep, ep["summary"], True), [], path.stem)
 
     def test_daily_queue(self):
-        stock = sorted(p.stem for p in (Path(__file__).parent.parent / "marketing/episodes").glob("0*.json"))
+        stock = sorted(p.stem for p in (Path(__file__).parent.parent / "marketing/episodes").glob("[0-9][0-9][0-9]-*.json"))
         self.assertEqual(company.daily(set(stock[:3])), [stock[3]])
         self.assertTrue(all(c.startswith("know:") for c in company.daily(set(stock))))
 

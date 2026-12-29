@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def daily(done):
     """보관함에 없는 대본 가운데 첫 번째. 없으면 금융 상식 주제를 날마다 바꿔 가며 부른다."""
-    waiting = sorted(p.stem for p in (ROOT / "episodes").glob("0*.json") if p.stem not in done)
+    waiting = sorted(p.stem for p in (ROOT / "episodes").glob("[0-9][0-9][0-9]-*.json") if p.stem not in done)
     print(f"[편성부] 남은 대본 {len(waiting)}편")
     if waiting:
         return [waiting[0]]
