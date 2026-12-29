@@ -18,7 +18,7 @@ RSS = """<rss><channel><title>기관</title>
 
 
 def hwpx(mark=True):
-    body = "".join(f"<hp:p><hp:run><hp:t>가계 부담을 줄이는 대책<hp:lineBreak/>{n}번째 문장 &lt;참고&gt;</hp:t></hp:run></hp:p>" for n in range(20))
+    body = "".join(f"<hp:p><hp:run><hp:t>가계 부담을 줄이는 대책<hp:lineBreak/>{n}번째 문장 &lt;참고&gt; 044-111-2222 a@korea.kr</hp:t></hp:run></hp:p>" for n in range(20))
     if mark:
         body += "<hp:shapeComment>원본 그림의 이름: img_opentype01.jpg</hp:shapeComment>"
     body += "<hp:p><hp:t>담당 부서</hp:t></hp:p><hp:p><hp:t>홍길동 044-000-0000</hp:t></hp:p>"
@@ -38,6 +38,7 @@ class Sources(unittest.TestCase):
         self.assertTrue(marked)
         self.assertIn("대책 0번째 문장 <참고>", text)
         self.assertNotIn("홍길동", text)
+        self.assertNotRegex(text, r"044|korea")
         self.assertFalse(sources.read_hwpx(hwpx(False))[1])
 
     def test_only_marked_documents_are_used(self):

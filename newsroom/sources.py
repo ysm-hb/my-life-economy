@@ -22,6 +22,7 @@ FEEDS = [
 DAYS, MAX_DOCS, MAX_BYTES = 10, 12, 20_000_000
 TIME_BUDGET = 480  # 초. 넘기면 남은 문서는 다음 실행에서 받는다.
 SKIP = re.compile(r"개최|참석|협약|경연|간담회|공모|시상|선정$|선정 결과|MVP|채용|인사발령")
+CONTACT = re.compile(r"0\d{1,2}-\d{3,4}-\d{4}|[\w.+-]+@[\w-]+\.[\w.]+")
 MARK = re.compile(r"opentype0?1\b", re.I)
 
 
@@ -66,7 +67,7 @@ def read_hwpx(data):
             break
         if line:
             lines.append(line)
-    return "\n".join(lines), marked
+    return CONTACT.sub("", "\n".join(lines)), marked
 
 
 def load(item, site, deadline):
