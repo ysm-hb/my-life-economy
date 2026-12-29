@@ -78,7 +78,7 @@ class Marketing(unittest.TestCase):
 
         def ours(path, **params):
             if path == "channels":
-                self.assertEqual(params["forHandle"], "@mylife_economy")
+                self.assertEqual(params["id"], "UCaHFqeehykKCHFVrONiXLwQ")
                 return {"items": [{"snippet": {"title": "내 생에 경제"}, "contentDetails": {"relatedPlaylists": {"uploads": "u"}}}]}
             return {"items": [{"contentDetails": {"videoId": "a"}}]} if path == "playlistItems" else get(path)
         self.assertEqual(stats_desk.run(ours), "")  # 다른 영상은 세지 않는다

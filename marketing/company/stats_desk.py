@@ -2,7 +2,7 @@
 YOUTUBE_API_KEY가 있을 때만 일한다."""
 import os
 
-from .channel_desks import HANDLE, TITLE_TAIL
+from .channel_desks import TITLE_TAIL, YOUTUBE
 from .trend_desk import details, youtube
 
 
@@ -11,8 +11,8 @@ def run(get=youtube):
         print("[성과분석부] 유튜브 키가 없어 쉽니다.")
         return ""
     try:
-        channel = get("channels", part="snippet,contentDetails", forHandle="@" + HANDLE)["items"][0]
-        print(f"[성과분석부] 우리 채널: {channel['snippet']['title']}")
+        channel = get("channels", part="snippet,contentDetails,statistics", id=YOUTUBE)["items"][0]
+        print(f"[성과분석부] 우리 채널: {channel['snippet']['title']} ({channel['snippet'].get('customUrl', '')}), 공개 영상 {channel.get('statistics', {}).get('videoCount', '?')}편")
         box = channel["contentDetails"]["relatedPlaylists"]["uploads"]
         ids = [i["contentDetails"]["videoId"] for i in get("playlistItems", part="contentDetails", playlistId=box, maxResults=30)["items"]]
         # 채널에 있던 다른 영상은 빼고, 우리 제목 꼬리표가 붙은 영상만 본다

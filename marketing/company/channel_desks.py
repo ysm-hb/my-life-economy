@@ -1,7 +1,8 @@
 """유튜브관리부와 인스타관리부: 올릴 때 그대로 붙여 넣을 제목, 설명, 태그와 확인표를 만든다.
 AI 대신 심의를 통과한 대본의 문장만 써서 새로운 오류가 끼어들지 않게 한다. 실제 게시는 사람이 한다."""
 TITLE_TAIL = "| 이 마을에서는"
-HANDLE = "mylife_economy"  # 유튜브와 인스타그램에서 같은 아이디를 쓴다
+YOUTUBE = "UCaHFqeehykKCHFVrONiXLwQ"  # 유튜브 채널 ID (전용 채널)
+INSTAGRAM = "mylife_economy"
 SITE = "https://ysm-hb.github.io/my-life-economy/"
 CAST = "김도윤(학생), 윤수빈(사회초년생), 정민재(결혼·육아기), 최영수(중장년), 한순자(은퇴·노년기)"
 ASK = "여러분은 다섯 명 중 누구와 가장 가까우세요?"
@@ -85,4 +86,4 @@ AI로 만든 이야기와 목소리예요. 조언이 아니니 중요한 결정 
 
 def run(ep):
     print("[유튜브관리부] [인스타관리부] 게시 꾸러미를 만들었습니다.")
-    return f"# {ep['title']}\n\n올릴 곳: https://www.youtube.com/@{HANDLE} , https://www.instagram.com/{HANDLE}/\n\n{youtube(ep)}\n{instagram(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
+    return f"# {ep['title']}\n\n올릴 곳: https://www.youtube.com/channel/{YOUTUBE} , https://www.instagram.com/{INSTAGRAM}/\n\n{youtube(ep)}\n{instagram(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
