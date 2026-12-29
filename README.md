@@ -19,7 +19,7 @@
 
 1. 저장소는 **Public**으로 둡니다. 무료 계정의 Pages와 무료 Actions에 필요합니다.
 2. Settings > Secrets and variables > Actions > Secrets에 `GEMINI_API_KEY`를 추가합니다.
-3. Actions > 매일 발행 > Run workflow로 시험합니다. 글만 만들어 저장하고 공개하지는 않습니다. 오늘 호가 이미 있으면 쉽니다.
+3. Actions > 매일 발행 > Run workflow로 시험합니다. 글만 만들어 저장하고 공개하지는 않습니다. 오늘 호가 이미 있으면 쉽니다. `시험만 하기`를 고르면 오늘 호가 있어도 전 과정을 돌리고, 결과는 실행 기록에만 남깁니다.
 
 ## 공개하기
 

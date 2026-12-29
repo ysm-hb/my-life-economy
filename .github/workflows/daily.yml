@@ -9,6 +9,11 @@ on:
     - cron: "23 1 * * *"
     - cron: "23 4 * * *"
   workflow_dispatch:
+    inputs:
+      trial:
+        description: 시험만 하기 (결과를 저장하지 않음)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["site/**", ".github/workflows/daily.yml"]
@@ -43,11 +48,15 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TRIAL: ${{ inputs.trial }}
         run: |
           set -o pipefail
           python -u -m newsroom 2>&1 | tee run.log
+      - name: 시험 결과 보기
+        if: inputs.trial
+        run: cat "site/data/$(TZ=Asia/Seoul date +%F).json"
       - name: 결과와 자료 창고 저장
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.trial
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,11 +1,12 @@
 """python -m newsroom : 다섯 부서를 차례로 돌린다. 실패하면 사이트는 마지막 호를 유지한다."""
+import os
 import sys
 
 from . import news_desk, ops_desk, web_desk
 
 
 def main():
-    if ops_desk.already_done():
+    if ops_desk.already_done() and os.environ.get("TRIAL") != "true":
         print("[운영관리부] 오늘 호가 이미 나와 있어 쉽니다.")
         return
     try:
