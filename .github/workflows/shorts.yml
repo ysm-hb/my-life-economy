@@ -72,4 +72,8 @@ jobs:
           cp "out/$EPISODE/sound.wav" "out/$EPISODE/$EPISODE.wav"
           cp "episodes/$EPISODE.json" "out/$EPISODE/$EPISODE.json"
           gh release view shorts > /dev/null 2>&1 || gh release create shorts --draft --title "숏폼 보관함" --notes "홍보 영상 초안. 게시(Publish) 버튼은 누르지 않아도 됩니다."
-          gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,jpg,md,json,wav} --clobber
+          for i in 1 2 3; do  # 다른 작업과 동시에 저장하다 부딪히면 잠시 뒤 다시 한다
+            gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,jpg,md,json,wav} --clobber && exit 0
+            sleep $((i * 20))
+          done
+          exit 1
