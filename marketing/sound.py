@@ -98,6 +98,9 @@ def effect(kind):
         return sum(np.concatenate([np.zeros(int(RATE * .07 * k)), .07 * np.sin(2 * np.pi * f * t) * np.exp(-t * 8), np.zeros(int(RATE * .07 * (4 - k)))]) for k, f in enumerate((1046, 1318, 1568, 2093, 2637)))
     if kind == "spoon":  # 숟가락 다섯 개
         return sum(np.concatenate([np.zeros(int(RATE * .22 * k)), .09 * (np.sin(2 * np.pi * 2900 * t) + .6 * np.sin(2 * np.pi * 4370 * t)) * np.exp(-t * 24), np.zeros(int(RATE * .22 * (4 - k)))]) for k in range(5))
+    if kind == "squeak":  # 새끼가 튀어나오는 소리
+        t = np.arange(int(RATE * .14)) / RATE
+        return .13 * np.sin(2 * np.pi * (900 * t + 3800 * t * t)) * np.sin(np.pi * t / .14)
     if kind == "jump":  # 뿅
         return .16 * np.sin(2 * np.pi * (380 * t + 700 * t * t)) * np.exp(-t * 7)
     if kind == "big":  # 딩
@@ -164,6 +167,9 @@ def main():
         act = line.get("act")
         if line.get("shot") == "giant":
             put(sfx, t["start"], effect("boom"))
+        if line.get("petact") == "pop":
+            for k in range(min(5, line["pets"] // 2)):
+                put(sfx, t["start"] + .3 + k * .16, effect("squeak"))
         if line.get("open"):
             put(sfx, t["start"] + .3, effect("chest"))
         if line.get("spoons"):

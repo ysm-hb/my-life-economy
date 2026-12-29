@@ -130,6 +130,26 @@ function monster(d) {
   p.legs = [-1, 1].map(s => { const l = new THREE.Group(); l.position.set(s * .72, .45, 0); box(.82, .55, 1.05, d.dark, 0, -.18, .1, l, { ...M, r: .16 }); g.add(l); return l; });
   scene.add(g); return p;
 }
+// ---- 소품: 빚을 빌리면 따라오는 작은 동물들. 첫째(원금)만 귀가 금색이고 이름표가 있다
+const pets = [...Array(28)].map((_, i) => {
+  const g = new THREE.Group(), c = i ? ['#ff9fb8', '#ffb3a0', '#f7a3d8'][i % 3] : '#ff8fae'; box(1, .92, .86, c, 0, .56, 0, g, { r: .26, line: .05 }); for (const s of [-1, 1]) { const e = box(.24, .5, .2, i ? c : GOLD, s * .3, 1.14, 0, g, { r: .1, line: .045 }); e.rotation.z = -s * .22; box(.3, .18, .36, '#e0708f', s * .25, .09, .1, g, { r: .07, line: .04 }); } box(.22, .22, .22, '#fff', 0, .4, -.5, g, { r: .1 });
+  g.face = new THREE.Mesh(new THREE.PlaneGeometry(.86, .86), new THREE.MeshBasicMaterial({ transparent: true })); g.face.position.set(0, .56, .445); g.add(g.face); scene.add(g);
+  if (!i) { const tag = g.tag = new THREE.Group(); box(.62, .3, .06, '#fff1cf', 0, 0, 0, tag, { r: .05, line: .03 }); const tc = document.createElement('canvas'); tc.width = 256; tc.height = 128; const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(.56, .28), new THREE.MeshBasicMaterial({ map: tt, transparent: true })); m.position.z = .036; tag.add(m); tag.write = () => { const q = tc.getContext('2d'); q.clearRect(0, 0, 256, 128); q.font = '92px Jua'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = INK; q.fillText('원금', 128, 68); tt.needsUpdate = true; }; tag.position.set(0, .16, .5); g.add(tag); }
+  return g;
+});
+function drawPets(line, t, dur, near) { // near: 인물을 크게 잡은 화면에서는 어깨 뒤에 놓는다
+  const n = line.pets ?? 0, act = line.petact, many = n > 8, s = line.shot === 'pets' && !line.on.length ? 2.5 : many ? .95 : n > 2 ? .8 : 1.05;
+  pets.forEach((g, i) => {
+    if (!(g.visible = i < n)) return; let x, y = 0, z;
+    if (many) { const col = i % 7, row = Math.floor(i / 7); x = (col - 3) * 1.02 + (row % 2) * .2; y = row ? (row - 1) * .98 : 0; z = row ? -1.9 : near ? -1 : 2.1; if (!row && Math.abs(col - 3) < 1) x += near ? 0 : .01; }
+    else if (near) { x = (i % 2 ? 1 : -1) * (1.35 + (i >> 2) * .7); y = (i >> 1) % 2 * .85; z = -.6 - (i >> 2) * .6; }
+    else { x = n === 1 ? (line.on.length === 1 ? 1.25 : 0) : (i - (n - 1) / 2) * Math.min(1.5, 4.9 / n); z = 2.3; }
+    const fresh = act === 'pop' && i >= n / 2, k = fresh ? pop((t - .3 - (i - n / 2) * (many ? .05 : .16)) / .3) : 1, hop = Math.abs(Math.sin(t * 4.4 + i * 1.3)) * (many ? .06 : .16);
+    if (act === 'leave') { const q = ease((t - .5) / (dur * 1.1)); x += q * 1.1; z -= q * 7; g.rotation.y = Math.PI * clamp((t - .2) / .35); } else g.rotation.y = Math.sin(t * 1.3 + i) * .16;
+    g.position.set(x, y + hop, z); g.rotation.z = Math.sin(t * 4.4 + i * 1.3) * .05; g.scale.setScalar(Math.max(.001, k * s)); if (g.tag) g.tag.visible = !!line.tag;
+    const blink = (t + i * .37) % 2.7 < .12; g.face.material.map = face('p', blink ? 'blink' : act === 'hungry' ? 'wide' : 'open', act === 'hungry' ? 2 : act === 'pop' && Math.floor(t * 6 + i) % 3 === 0 ? 1 : 0, act === 'hungry' ? 'sad' : 'up'); g.face.material.needsUpdate = true;
+  }); if (line.tag) pets[0].tag.write();
+}
 // ---- 소품: 상자, 국밥상, 편지
 const chest = new THREE.Group(); scene.add(chest); box(2.1, 1.1, 1.4, '#9a6238', 0, .55, 0, chest, L); for (const s of [-1, 1]) box(.2, 1.16, 1.46, '#6f7690', s * .75, .56, 0, chest); box(1.7, .1, 1, '#3b2415', 0, 1.08, 0, chest);
 const lid = new THREE.Group(); lid.position.set(0, 1.12, -.7); chest.add(lid); box(2.16, .42, 1.46, '#b0713f', 0, .2, .7, lid, { ...L, r: .14 }); for (const s of [-1, 1]) box(.22, .46, 1.5, '#6f7690', s * .75, .2, .7, lid, { r: .1 }); const lock = box(.4, .46, .16, GOLD, 0, .02, 1.46, lid, { ...L, line: .04 }); box(.09, .18, .05, INK, 0, -.02, .1, lock);
@@ -157,7 +177,7 @@ const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1
 
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; timing = times;
-  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '내 생에 경제 더 많은 정보는 링크는 프로필에서 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) →0123456789');
+  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '내 생에 경제 더 많은 정보는 링크는 프로필에서 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster);
 };
 
@@ -223,6 +243,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s); };
   const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open; glow.intensity = open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
+  else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
   else if (line.shot === 'letter') { letter.visible = true; letter.position.set(0, 3.1, 1.5); letter.rotation.set(-.06, drift * .14, -.04 + drift * .03); writeLetter(line.letter, clamp((t - .2) / (dur * .72))); look(0, 3.1, 14.4 - push * 1.2, 0, 2.45, 0); }
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }
   else if (line.shot === 'table') { const n = line.bowls ?? 1, feast = !!line.spoons; table.visible = true; table.position.set(0, 0, 2.6); bowls.forEach((b, i) => { b.visible = i < n; const k = n > 1 ? pop((t - .15 - i * .16) / .25) : 1; b.scale.setScalar(Math.max(.001, k * (n > 1 ? .8 : feast ? 1.05 : 1.45))); b.position.set((i - (n - 1) / 2) * .98, 1.16, 0); }); spoons.forEach((s, i) => { s.visible = feast; const a = pop((t - .3 - i * .22) / .25); s.position.set((i - 2) * .17, 1.55 + (1 - a) * 1.6, .05); s.rotation.z = -(i - 2) * .3; s.scale.setScalar(Math.max(.001, clamp(a) * .72)); }); steam.forEach((s, i) => { const q = (t * .5 + i / 9) % 1; s.position.set((i % 3 - 1) * .35 * (n > 1 ? 4 : 1) + Math.sin(q * 5 + i) * .12, 1.9 + q * 1.5, 0); s.material.opacity = .32 * (1 - q); s.scale.setScalar(.7 + q); });
@@ -236,6 +257,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
+  drawPets(line, t, dur, line.shot !== 'pets');
   // 촬영감독: 기본 움직임 위에 얹는 카메라 연출
   if (line.cam === 'low') { cam.position.y = Math.max(.7, cam.position.y - 1.4); cam.lookAt(0, 2.5, 0); }
   if (line.cam === 'pull') { cam.position.z += push * 3.4; }
@@ -283,7 +305,7 @@ window.draw = t => {
   drawStage(ep.lines[i], i, local, time.dur, time.lead + time.voice, t); captions(ep.lines[i], local, i, time);
 };
 window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프로필에서는 가운데 정사각형만 보인다.
-  const hero = ep.cover?.who ?? 'starter'; drawStage({ who: hero, act: ep.cover?.act ?? 'shock', on: [hero], shot: 'burst' }, 1, .5, 3, 9, 0, 1.55); title(400); center(); ctx.font = '64px Jua'; const w = ctx.measureText('내 생에 경제').width + 80; pill(W / 2 - w / 2, 1330, w, 104, 52, INK, '#fff'); ctx.fillStyle = GOLD; ctx.fillText('내 생에 경제', W / 2, 1384); return out.toDataURL('image/jpeg', .93);
+  const hero = ep.cover?.who ?? 'starter'; drawStage({ who: hero, act: ep.cover?.act ?? 'shock', on: [hero], shot: 'burst', pets: ep.cover?.pets }, 1, .5, 3, 9, 0, 1.55); title(400); center(); ctx.font = '64px Jua'; const w = ctx.measureText('내 생에 경제').width + 80; pill(W / 2 - w / 2, 1330, w, 104, 52, INK, '#fff'); ctx.fillStyle = GOLD; ctx.fillText('내 생에 경제', W / 2, 1384); return out.toDataURL('image/jpeg', .93);
 };
 window.frame = t => { window.draw(t); return out.toDataURL('image/jpeg', .93); };
 window.ready = true;

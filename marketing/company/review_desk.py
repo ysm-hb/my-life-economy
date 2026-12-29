@@ -5,7 +5,7 @@ from newsroom import fact_desk
 from newsroom.checks import BANNED, BANNED_PRODUCT, PRODUCT, unsupported_numbers
 
 PEOPLE = ["student", "starter", "family", "midlife", "senior"]
-SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search"]
+SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search", "pets"]
 MOODS = ["day", "night", "sunset", "flashback", "evil"]
 CAMS = ["low", "pull", "crane", "creep"]
 SETS = ["town", "office", "home", "market", "bank"]
@@ -48,7 +48,7 @@ def check(ep, original, knowledge=False):
         if "small" in line:
             text(at + ".small", line["small"], 5, 45)
         on, who, shot, act = line.get("on"), line.get("who"), line.get("shot"), line.get("act")
-        if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
+        if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter", "pets")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
             problems.append(at + ".on: 등장인물이 잘못됐습니다")
             continue
         if who != "narrator" and who not in on:
@@ -64,6 +64,9 @@ def check(ep, original, knowledge=False):
                 problems.append(at + f".{key}: 없는 값입니다")
         if any(k in line and type(line[k]) is not bool for k in ("open", "spoons")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
             problems.append(at + ": open과 spoons는 true/false, bowls는 1~5, hold는 0~2입니다")
+        pets = line.get("pets")
+        if (shot == "pets" and not pets) or (pets is not None and (type(pets) is not int or not 1 <= pets <= 28)) or line.get("petact", "pop") not in ("pop", "hungry", "leave") or type(line.get("tag", True)) is not bool or (shot == "pets" and len(on) > 2):
+            problems.append(at + ": pets는 1~28마리, petact는 pop, hungry, leave입니다")
         letter = line.get("letter")
         if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
             problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")

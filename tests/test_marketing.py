@@ -19,6 +19,10 @@ class Marketing(unittest.TestCase):
     def test_review(self):
         self.assertEqual(review_desk.check(EP, SOURCE), [])
         self.assertEqual(review_desk.check(FILM, FILM["summary"], True), [])
+        pet = json.loads((Path(__file__).parent.parent / "marketing/episodes/003-pet.json").read_text("utf-8"))
+        self.assertEqual(review_desk.check(pet, pet["summary"], True), [])
+        pet["lines"][0]["pets"] = 99
+        self.assertIn("1~28마리", "; ".join(review_desk.check(pet, pet["summary"], True)))
         self.bad(lambda e: e["lines"][2].update(text="저 식대 40만원인데요?"), "발표에 없는 숫자: 40")
         self.bad(lambda e: e["lines"][5].update(text="로블록스보다 재밌다!"), "쓸 수 없는 표현")
         self.bad(lambda e: e["lines"][0].update(text="안녕하세요 여러분"), "이 마을에서는")

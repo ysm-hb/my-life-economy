@@ -1,0 +1,274 @@
+{
+ "id": "003-pet",
+ "title": "밥을 굶기면 안 되는 동물",
+ "villain": "쌓인 빚",
+ "summary": "내지 않은 이자가 원금에 더해지면 그 이자에도 다시 이자가 붙어요. 그래서 시간이 갈수록 빚이 점점 빠르게 늘어나요. 원금을 줄여야 앞으로 붙을 이자도 줄어요.",
+ "todo": "가진 빚의 이자율과 갚는 날을 한 장에 적기",
+ "disclaimer": "금융 상식: 빚에 붙는 이자의 이자. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "starter",
+  "act": "shock",
+  "pets": 28
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 돈을 빌리면 동물을 준다.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "town",
+   "pets": 1,
+   "cam": "crane"
+  },
+  {
+   "who": "starter",
+   "text": "어머, 뭐야! 너무 귀엽잖아!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "jump",
+   "set": "town",
+   "pets": 1
+  },
+  {
+   "who": "narrator",
+   "text": "밥은 매일 동전 한 닢. 절대 거르지 말 것.",
+   "shot": "pets",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "pets": 1,
+   "petact": "hungry",
+   "big": "밥 = 이자"
+  },
+  {
+   "who": "starter",
+   "text": "미안! 오늘은 바빠. 내일 줄게!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "home"
+  },
+  {
+   "who": "narrator",
+   "text": "다음 날, 둘이 됐다.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "idle",
+   "set": "home",
+   "pets": 2,
+   "petact": "pop",
+   "small": "늘어나는 속도는 이야기를 위해 부풀렸어요",
+   "hold": 0.3
+  },
+  {
+   "who": "starter",
+   "text": "둘 다 귀엽네? 밥은… 내일!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "pets": 2
+  },
+  {
+   "who": "narrator",
+   "text": "그다음 날은, 넷.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "idle",
+   "set": "home",
+   "pets": 4,
+   "petact": "pop",
+   "hold": 0.3
+  },
+  {
+   "who": "student",
+   "text": "누나… 새끼가 새끼를 낳았어요!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "home",
+   "pets": 8,
+   "petact": "hungry",
+   "big": "이자에 이자가 붙었다"
+  },
+  {
+   "who": "narrator",
+   "text": "열흘째 밤, 수빈은 서서 잤다.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "fade": "black",
+   "pets": 28,
+   "hold": 0.8
+  },
+  {
+   "who": "starter",
+   "text": "난… 딱 하나 데려왔는데.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "pets": 28,
+   "petact": "hungry",
+   "cam": "creep",
+   "hold": 0.4
+  },
+  {
+   "who": "senior",
+   "text": "나도 키워 봤지. 방 세 개가 꽉 찼어.",
+   "shot": "pets",
+   "on": [
+    "senior"
+   ],
+   "act": "talk",
+   "set": "home",
+   "mood": "flashback",
+   "fade": "white",
+   "pets": 28
+  },
+  {
+   "who": "starter",
+   "text": "그 많은 걸, 어떻게 다 보내셨어요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "night",
+   "fade": "white"
+  },
+  {
+   "who": "senior",
+   "text": "새끼만 보지 말고, 맨 처음 온 놈을 봐.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "night",
+   "cam": "creep",
+   "hold": 0.3
+  },
+  {
+   "who": "narrator",
+   "text": "그 녀석 목에는, 이름표가 있었다.",
+   "shot": "pets",
+   "on": [],
+   "act": "idle",
+   "set": "home",
+   "mood": "night",
+   "fade": "black",
+   "pets": 1,
+   "tag": true,
+   "hold": 1.1
+  },
+  {
+   "who": "family",
+   "text": "원금이 그대로면, 이자는 또 생기거든.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "nod",
+   "set": "home",
+   "mood": "night",
+   "big": "범인은 첫째, 원금"
+  },
+  {
+   "who": "narrator",
+   "text": "그날부터 수빈은, 밥도 주고 원금도 갚았다.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "fade": "black",
+   "pets": 6
+  },
+  {
+   "who": "narrator",
+   "text": "여섯, 셋, 둘. 그리고 마지막 하나.",
+   "shot": "pets",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "fade": "black",
+   "pets": 1,
+   "tag": true,
+   "petact": "leave",
+   "hold": 1.0
+  },
+  {
+   "who": "starter",
+   "text": "잘 가. 다신 오지 마. …밥은 먹었지?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "hold": 0.5
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아. 나도 한 마리 데려왔다.",
+   "shot": "pets",
+   "on": [
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "day",
+   "fade": "white",
+   "pets": 1,
+   "hold": 0.3
+  },
+  {
+   "who": "starter",
+   "text": "아저씨! 밥부터 주세요, 밥!",
+   "shot": "close",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "day"
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}
