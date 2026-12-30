@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LIGHT, filmFace, filmMonster, filmSky, hairdo, makeFilm, texturize } from './film.js';
+import { cinemaText, makeCinema } from './cinema.js';
 
 const W = 1080, H = 1920, INK = '#1b1941', GOLD = '#ffd338', RED = '#e0402c';
 const out = document.getElementById('out'); out.width = W; out.height = H;
@@ -124,7 +125,8 @@ function person(id, d) {
   if (id === 'family') { cap(); box(.5, .3, .5, hair, -.35, 1.66, .2, h, { ...L, r: .13 }); box(.6, .34, .5, hair, .2, 1.7, .15, h, { ...L, r: .15 }); slot(1.42, .7); box(.76, .72, .4, '#fff', 0, 1.1, .46, body, { ...L, r: .15 }); const b = p.baby = new THREE.Group(); b.position.set(0, 1.42, .66); body.add(b); box(.56, .5, .46, '#ffe0c4', 0, .02, 0, b, { ...L, r: .15 }); box(.18, .16, .18, hair, 0, .32, 0, b, { r: .06 }); for (const s of [-1, 1]) box(.06, .1, .04, INK, s * .12, .04, .235, b, { r: .02 }); box(.14, .05, .04, RED, 0, -.1, .235, b, { r: .02 }); }
   if (id === 'midlife') { cap(); for (const s of [-1, 1]) box(.12, .5, .5, '#a9a9ba', s * .8, 1, -.05, h, { r: .05 }); slot(1.42, .7); const f = d.accent; for (const s of [-1, 1]) { for (const [w, hh, x, y] of [[.56, .07, 0, .25], [.56, .07, 0, -.25], [.07, .56, -.25, 0], [.07, .56, .25, 0]]) box(w, hh, .07, f, s * .29 + x, .64 + y, .72, h, { r: .03 }); } box(.12, .07, .07, f, 0, .68, .72, h); box(.34, .5, .06, '#fff', 0, 1.34, .35, body); box(.16, .6, .07, f, 0, 1.2, .38, body, { r: .04 }); for (const s of [-1, 1]) box(.2, .8, .07, '#3b338a', s * .3, 1.18, .36, body); }
   if (id === 'senior') { cap(); box(.66, .56, .6, hair, 0, 1.78, -.15, h, { ...L, r: .24 }); for (const [x, w] of [[-.45, .6], [.1, .55], [.56, .4]]) box(w, .3, .22, hair, x, 1.16, .6, h, { r: .12 }); slot(1.44, .7); box(1.2, .26, .82, GOLD, 0, 1.5, 0, body, { ...L, r: .12 }); box(.14, .14, .08, d.accent, 0, 1.2, .37, body, { r: .06 }); box(.14, .14, .08, d.accent, 0, .95, .37, body, { r: .06 }); p.cane = new THREE.Group(); p.cane.position.set(.86, 0, .46); g.add(p.cane); box(.11, 1.3, .11, '#94623c', 0, .65, 0, p.cane, { ...L, line: .035 }); box(.12, .12, .46, '#94623c', 0, 1.3, -.1, p.cane, { ...L, line: .035 }); }
-  if (FILM) { hairdo(id, h, mat(hair)); p.face.material = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: .5, envMapIntensity: .6 }); }
+  if (FILM) { if (!CIN) hairdo(id, h, mat(hair)); p.face.material = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: .5, envMapIntensity: .6 }); }
+  if (CIN) CIN.dress(p, d, h, body);
   scene.add(g); return p;
 }
 function monster(d) {
@@ -189,7 +191,7 @@ const coins = [...Array(26)].map((_, i) => { const m = new THREE.Mesh(new THREE.
 const papers = [...Array(44)].map((_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.17, .26), new THREE.MeshBasicMaterial({ color: [GOLD, RED, '#4b9be0', '#4fae66', '#fff', '#b86ad0'][i % 6], side: THREE.DoubleSide })); scene.add(m); return m; });
 const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); };
 
-let ep, cast, actors, timing, FILM = null;
+let ep, cast, actors, timing, FILM = null, CIN = null, TXT = null; // CIN: 클리셰 극장의 무대
 const faceOf = (p, eyes, mouth, brow) => p.id === 'monster' ? (FILM ? filmMonster : (...a) => face('monster', ...a))(eyes, mouth, brow) : FILM ? filmFace(p.id, eyes, mouth, brow) : face('p', eyes, mouth, brow);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - (1 - clamp(x)) ** 3;
 const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
@@ -206,14 +208,21 @@ const heart = new THREE.Vector3();
 function shootFilm(line, mood, t, place) { // 영화 화면으로 찍는다: 빛을 맞추고, 말하는 사람에게 초점을 맞춘다
   const L = LIGHT[mood], dark = mood === 'night' || mood === 'evil', inside = place !== 'town'; hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2] * (inside ? 1.3 : 1); sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; sun.position.set(...L.sun[2]); rim.color.set(L.rim[0]); rim.intensity = L.rim[1]; rim.position.set(...L.rim[2]); scene.environmentIntensity = L.env;
   blades.forEach(b => { if (b.isLight) b.intensity = dark ? 13 : mood === 'sunset' ? 9 : 0; }); for (const [c, day, night] of [['#ffe9b0', .6, 3], ['#fff3b8', .15, 3], ['#7ecbf2', 0, .85]]) { const m = mats[c]; if (!m) continue; m.emissive.set(c === '#7ecbf2' ? '#ff9f45' : '#ffc872'); m.emissiveIntensity = dark ? night : mood === 'sunset' ? night * .4 : day; if (c === '#7ecbf2') m.color.set(dark ? '#5a3a20' : '#6b9db8'); }
-  scene.background = filmSky(mood, t, inside); scene.fog ??= new THREE.Fog('#fff', 20, 75); scene.fog.color.set({ day: '#c9dfe8', evil: '#4a2140', night: '#1c2c55', sunset: '#e7a17a', flashback: '#f0dcb0' }[mood]);
+  scene.background = filmSky(mood, t, inside); scene.fog ??= new THREE.Fog('#fff', 20, 75); scene.fog.color.set({ day: '#c9dfe8', evil: '#4a2140', night: '#1c2c55', sunset: '#e7a17a', flashback: '#f0dcb0', dread: '#16282f', hall: '#17120c', cellar: '#0a1113', chase: '#1c0a0a' }[mood]); if (CIN) { scene.fog.near = mood === 'dread' ? 12 : 14; scene.fog.far = mood === 'dread' ? 46 : 40; }
   const hero = actors[line.focus ?? (actors[line.who]?.g.visible ? line.who : line.on.find(x => actors[x]?.g.visible))]; let focus = cam.position.length(); if (hero) { hero.g.updateWorldMatrix(true, true); hero.face.getWorldPosition(heart); focus = cam.position.distanceTo(heart); }
-  const tight = ['ecu', 'react', 'over', 'close'].includes(line.shot); FILM.render(mood, focus, tight ? 3.2 : 9, line.shot === 'giant' ? 1 : tight ? 4.5 : 2.4);
+  const tight = ['ecu', 'react', 'over', 'close'].includes(line.shot); FILM.render(mood, line.depth ?? focus, line.range ?? (tight ? 3.2 : 9), line.bokeh ?? (line.shot === 'giant' ? 1 : tight ? 4.5 : 2.4));
 }
 
+async function setupCinema() {
+  CIN = makeCinema({ scene, box, mat, cam, GOLD, INK }); TXT = cinemaText(ctx, W, H); Object.assign(sets, CIN.sets); FILM = makeFilm(gl, scene, cam, W, H); outline.visible = false; Object.keys(CIN.sets).forEach(k => MOODS[k] = { ...MOODS.night }); for (const k of ['dread', 'chase']) MOODS[k] = { ...MOODS.night };
+  Object.values(cast).forEach(p => p.body && [p.body, p.legs, p.sleeve ?? p.body, p.accent, p.hair, p.skin].forEach(mat)); const words = JSON.stringify([ep, cast]) + 'AI로 만든 이야기와 목소리예요지하실0123456789.'; await Promise.all(['800 60px "Nanum Myeongjo"', '500 60px "Noto Sans KR"', '700 60px "Noto Sans KR"'].map(f => document.fonts.load(f, words)));
+  actors = {}; for (const id of Object.keys(cast)) if (cast[id].body) actors[id] = person(id, cast[id]); CIN.plate(); texturize(mats, cast);
+  if (ep.photo) { drawStage({ ...ep.photo, on: Object.keys(ep.photo.blocks), who: '', shot: 'set' }, 0, 1, 2, 0, 3); const { canvas: c, texture } = CIN.photo, g = c.getContext('2d'); g.fillStyle = '#e9dfc6'; g.fillRect(0, 0, 1000, 760); g.filter = 'sepia(.75) contrast(.92) brightness(1.25)'; const h = 620 / 920 * W; g.drawImage(gl.domElement, 0, ep.photo.top ?? 620, W, h, 40, 34, 920, 620); g.filter = 'none'; g.fillStyle = '#4b2c20'; g.font = '800 62px "Nanum Myeongjo"'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(ep.photo.date, 940, 706); texture.needsUpdate = true; ctx.clearRect(0, 0, W, H); }
+}
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; for (const [id, name] of Object.entries(ep.names ?? {})) cast[id].name = name; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
   await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
+  if (ep.channel === 'cinema') return setupCinema();
   if (ep.look === 'film') { FILM = makeFilm(gl, scene, cam, W, H); outline.visible = false; Object.values(cast).forEach(p => p?.body && [p.body, p.legs, p.sleeve ?? p.body, p.accent, p.hair, p.skin].forEach(c => c && mat(c))); await document.fonts.load('60px "Black Han Sans"', JSON.stringify([ep, cast]) + '내 생에 경제 다음 편에 계속 0123456789'); dress(); }
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos(); if (FILM) texturize(mats, cast);
 };
@@ -271,7 +280,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   p.face.material.map = faceOf(p, eyes, mouth, brow); p.face.material.needsUpdate = true;
   if (talking && mouth === 0 && !mon && (act === 'stun' || ['night', 'evil'].includes(line.mood))) mouth = 5;
   if (line.crier === p.id) { eyes = 'blink'; brow = 'sad'; mouth = Math.sin(t * 9) > 0 ? 2 : 4; head.rotation.x = .1; body.position.x = Math.sin(t * 24) * .015; }
-  p.face.material.map = faceOf(p, eyes, mouth, brow);
+  p.look = [eyes, mouth, brow]; p.face.material.map = faceOf(p, eyes, mouth, brow);
   if (line.away === p.id) { g.rotation.y = i ? 1.25 : -1.25; head.rotation.x = .1; }
   if (FILM) alive(p, line, t, i, speaker, talking);
   if (p.baby) { p.baby.rotation.z = Math.sin(t * 3.7) * .14; p.baby.position.y = 1.42 + Math.abs(Math.sin(t * 3.7)) * .05; }
@@ -334,7 +343,15 @@ function drawHeads(line, t, dur) {
     pill(-w / 2, -66, w, 132, 44, zero ? '#5a5a72' : GOLD, '#fff'); ctx.fillStyle = zero ? '#fff' : INK; ctx.fillText(text, 0, 5); ctx.restore();
   }
 }
+function drawCinema(line, t, dur, voiceEnd, global) {
+  [chest, table, letter, riser, board, counter, sack, umbrella, note, wet, tear, drip, drip2, ...photos, ...pets, ...drops, ...coins, ...papers].forEach(g => g.visible = false); torch.intensity = 0; Object.entries(sets).forEach(([k, g]) => g.visible = k === line.set && !line.photo);
+  CIN.stage({ line, t, dur, voiceEnd, global, actors, pose }); const h = line.hand ?? .012; cam.position.x += (Math.sin(global * 1.7) + Math.sin(global * 2.9 + 1)) * h; cam.position.y += (Math.sin(global * 2.1 + 2) + Math.sin(global * 3.7)) * h * .7;
+  shootFilm(line, line.mood, global, line.set === 'villa' ? 'town' : line.set); ctx.drawImage(gl.domElement, 0, 0); lightShafts(line, MOODS[line.mood], line.set !== 'villa', global);
+  if (line.flash !== undefined) { const q = t / dur - line.flash; if (q >= 0 && q < .09) { ctx.globalAlpha = .75 * (1 - q / .09); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
+  if (line.black) { const [a, b] = line.black, f = t / dur; if (f >= a && f < b) { ctx.fillStyle = '#030405'; ctx.fillRect(0, 0, W, H); } }
+}
 function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
+  if (CIN) return drawCinema(line, t, dur, voiceEnd, global);
   chest.visible = table.visible = letter.visible = riser.visible = false; torch.intensity = 0; Object.values(actors).forEach(a => a.g.visible = false); board.visible = line.shot === 'board'; if (line.board) writeBoard(line.board);
   const place = line.set ?? 'town', on = line.on, evil = on.includes('monster') && (line.act !== 'drop' || t > .12), inside = place !== 'town', burst = line.shot === 'burst';
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst);
@@ -389,14 +406,14 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
 
 // ---- 빛줄기와 떠다니는 먼지
 function lightShafts(line, mood, inside, t) {
-  const name = Object.keys(MOODS).find(k => MOODS[k] === mood), k = { day: .16, sunset: .26, flashback: .22, night: .07, evil: .05 }[name]; ctx.save(); ctx.globalCompositeOperation = 'screen'; const col = { night: '150,190,255', evil: '255,90,110' }[name] ?? '255,224,160';
+  const name = Object.keys(MOODS).find(k => MOODS[k] === mood), k = { day: .16, sunset: .26, flashback: .22, night: .07, evil: .05 }[name] ?? .035; ctx.save(); ctx.globalCompositeOperation = 'screen'; const col = { night: '150,190,255', evil: '255,90,110', dread: '150,200,215', cellar: '150,190,200' }[name] ?? '255,224,160';
   for (let i = 0; i < 4; i++) { const x = W * (.55 + i * .17) + Math.sin(t * .4 + i) * 24, w = 70 + rnd(i) * 130, g = ctx.createLinearGradient(x, 0, x - 520, H * .75); g.addColorStop(0, `rgba(${col},${k * (.6 + .4 * Math.sin(t * .7 + i * 2))})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, -20); ctx.lineTo(x + w, -20); ctx.lineTo(x + w - 760, H * .8); ctx.lineTo(x - 940, H * .8); ctx.fill(); }
   for (let i = 0; i < 34; i++) { const x = (rnd(i + 3) * W + Math.sin(t * .5 + i) * 46 + t * 12) % W, y = (rnd(i + 60) * H - t * 22 * (.4 + rnd(i)) + H * 3) % H, r = 2 + rnd(i + 8) * 5; ctx.globalAlpha = .22 + .3 * Math.sin(t * 1.4 + i * 1.7); ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.restore();
 }
 // ---- 편집실: 한 대사 안에서도 컷을 나눈다. 대본에 cuts가 없으면 편집기가 고른다.
 const NOCUT = ['reveal', 'mute', 'photos', 'slide', 'spoons', 'letter', 'silent'];
 const plans = {}; function cutPlan(line, idx, dur) {
-  if (plans[idx]) return plans[idx]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / (line.quiet ? 2 : 1.35))), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
+  if (plans[idx]) return plans[idx]; if (CIN) return plans[idx] = line.cuts ?? [{ at: 0 }]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / (line.quiet ? 2 : 1.35))), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
   if (line.shot === 'letter') return plans[idx] = [{ at: 0 }];
   if (NOCUT.some(k => line[k]) || Object.values({ ...line.heads, ...line.size }).some(Array.isArray) || ['chest', 'table', 'search', 'dry', 'pets'].includes(line.shot)) return plans[idx] = [{ at: 0 }, { at: .55, zoom: 1.22 }];
   const pool = [], lens = [...Array(n)].map((_, i) => i === n - 1 ? 1.7 : [1.15, .65, .9, .6][(i + idx) % 4]), sum = lens.reduce((a, b) => a + b); let acc = 0; const ats = lens.map(l => { const a = acc / sum; acc += l; return +a.toFixed(3); }); if (who) pool.push({ shot: 'ecu' }); if (others.length) pool.push({ shot: 'react', focus: others[0] }); if (who && others.length) pool.push({ shot: 'over' }); if (who) pool.push({ shot: 'react', focus: who, angle: idx % 2 ? .55 : -.55 }); if (!pool.length) pool.push({ zoom: 1.3 });
@@ -442,9 +459,9 @@ function endCard(t, dur, global) {
 }
 window.draw = t => {
   let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time;
-  if (i >= ep.lines.length) return endCard(local, time.dur, t);
+  if (i >= ep.lines.length) return CIN ? TXT.end(ep, local) : endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
-  drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
+  drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
   if (FILM && i === ep.lines.length - 1) { // 마지막 장면은 천천히 어두워지고, 이어지는 이야기면 다음 편을 알린다
     const left = time.dur - local, show = ep.next ? 1.3 : .1, k = clamp((show + .5 - left) / .5); ctx.globalAlpha = k; ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H);
     if (ep.next) { center(); ctx.globalAlpha = clamp((show - left) / .35); ctx.font = '92px "Black Han Sans"'; ctx.fillStyle = '#ffe3a0'; ctx.fillText(ep.next, W / 2, H * .45); } ctx.globalAlpha = 1;
@@ -456,6 +473,7 @@ window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프
 };
 // 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
 window.covers = () => {
+  if (CIN) return ep.covers.map(c => { ctx.clearRect(0, 0, W, H); drawStage({ ...c, on: Object.keys(c.blocks), shot: 'set' }, 0, 1, 2, c.voice ?? 0, 40); TXT.captions({ head: ep.poster, silent: true }, 1, { lead: 0, voice: 1 }, 9); return out.toDataURL('image/jpeg', .93); });
   const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
   return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];
 };

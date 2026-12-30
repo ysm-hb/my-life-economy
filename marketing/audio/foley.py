@@ -1,6 +1,7 @@
 """효과음팀: 발소리, 동전, 상자, 비처럼 화면에서 일어나는 일의 소리를 맞춘다. 녹음된 소리를 겹쳐 쓴다."""
 import numpy as np
 
+from . import scary
 from .instruments import RATE, hit, play, put
 
 
@@ -58,6 +59,9 @@ def whoosh(track, at, loud=.12):
 
 def make(length, lines, timing, scenes):
     track = np.zeros((int(length * RATE) + RATE * 6, 2))
+    for t, line in zip(timing, lines):  # 클리셰 극장: 대본에 적은 소리를 적힌 때에 낸다
+        for name, at in line.get("cue", []):
+            scary.CUES[name](track, t["start"] + at * t["dur"], t["start"] + t["dur"])
     cuts = {round(s, 3) for s, _, _ in scenes[1:]}
     place = None
     for i, (t, line) in enumerate(zip(timing, lines)):
@@ -65,9 +69,9 @@ def make(length, lines, timing, scenes):
         turn = start + t["dur"] * .45  # stage.js의 CHANGE와 같은 때
         monster = "monster" in line.get("on", [])
         floor = {"home": "wood", "bank": "concrete", "market": "concrete"}.get(line.get("set"), "concrete")
-        if i and line.get("set") != place and not line.get("quiet"):  # 장소가 바뀔 때만 바람 소리로 넘어간다
+        if i and line.get("set") != place and not line.get("quiet") and not line.get("lens"):  # 장소가 바뀔 때만 바람 소리로 넘어간다
             whoosh(track, start, .16)
-        elif round(start, 3) in cuts and not line.get("quiet"):
+        elif round(start, 3) in cuts and not line.get("quiet") and not line.get("lens"):
             whoosh(track, start, .09)
         place = line.get("set")
         if line.get("shot") == "giant":

@@ -1,0 +1,2499 @@
+{
+ "id": "c01-basement",
+ "channel": "cinema",
+ "look": "film",
+ "title": "한국 공포 영화 클리셰",
+ "poster": [
+  "한국 공포 영화 클리셰",
+  "귀신 입장"
+ ],
+ "summary": "겁 없는 친구가 혼자 지하실로 내려간다. 그런데 비명을 지른 쪽은 귀신이었다.",
+ "photo": {
+  "set": "villa",
+  "mood": "dread",
+  "lens": [
+   0,
+   2,
+   19.5,
+   0,
+   2.2,
+   3,
+   40
+  ],
+  "blocks": {
+   "taeo": {
+    "at": [
+     0.75,
+     5.2
+    ],
+    "act": "warm"
+   },
+   "haeun": {
+    "at": [
+     -0.75,
+     5.2
+    ],
+    "act": "warm"
+   },
+   "junhyuk": {
+    "at": [
+     2.2,
+     4.6
+    ],
+    "act": "warm"
+   },
+   "jiwoo": {
+    "at": [
+     -2.1,
+     4.6
+    ],
+    "act": "still",
+    "eyes": "flat",
+    "mouth": 5
+   }
+  },
+  "date": "2006. 12. 31.",
+  "top": 640
+ },
+ "covers": [
+  {
+   "set": "cellar",
+   "mood": "chase",
+   "lens": [
+    0.1,
+    2.0,
+    6.6,
+    0,
+    2.35,
+    1,
+    40
+   ],
+   "crates": false,
+   "light": {
+    "under": "yeoni",
+    "glow": 9
+   },
+   "blocks": {
+    "yeoni": {
+     "at": [
+      -0.55,
+      1
+     ],
+     "act": "scream",
+     "eyes": "wide",
+     "mouth": 8,
+     "brow": "up"
+    },
+    "taeo": {
+     "at": [
+      1.3,
+      -1.4
+     ],
+     "act": "torch",
+     "eyes": "open",
+     "mouth": 0
+    }
+   },
+   "who": ""
+  },
+  {
+   "set": "villa",
+   "mood": "dread",
+   "pane": 1.1,
+   "lens": [
+    0,
+    1.5,
+    13.6,
+    0,
+    3.5,
+    0,
+    50
+   ],
+   "who": "",
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.75,
+      5.6
+     ],
+     "act": "point"
+    },
+    "haeun": {
+     "at": [
+      -0.95,
+      5.0
+     ],
+     "ry": 0.1
+    },
+    "junhyuk": {
+     "at": [
+      2.45,
+      4.0
+     ],
+     "ry": -0.15
+    },
+    "jiwoo": {
+     "at": [
+      -2.55,
+      3.6
+     ],
+     "ry": 0.12,
+     "brow": "sad",
+     "mouth": 4
+    },
+    "yeoni": {
+     "at": [
+      0,
+      4.45,
+      -7.0
+     ],
+     "act": "limp",
+     "veil": 1,
+     "s": 0.78
+    }
+   }
+  }
+ ],
+ "lines": [
+  {
+   "who": "taeo",
+   "text": "야, 세상에 귀신이 어딨어.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo",
+    "yeoni"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    1.45,
+    16.6,
+    0,
+    3.6,
+    0,
+    48
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.75,
+      5.6
+     ],
+     "act": "point"
+    },
+    "haeun": {
+     "at": [
+      -0.95,
+      5.0
+     ],
+     "ry": 0.1
+    },
+    "junhyuk": {
+     "at": [
+      2.45,
+      4.0
+     ],
+     "ry": -0.15
+    },
+    "jiwoo": {
+     "at": [
+      -2.55,
+      3.6
+     ],
+     "ry": 0.12,
+     "brow": "sad",
+     "mouth": 4
+    },
+    "yeoni": {
+     "at": [
+      0,
+      4.45,
+      -7.0
+     ],
+     "act": "limp",
+     "veil": 1,
+     "s": 0.78
+    }
+   },
+   "lens2": [
+    0,
+    1.4,
+    15.6,
+    0,
+    3.5,
+    0,
+    48
+   ],
+   "pane": 1.1,
+   "head": [
+    "한국 공포 영화 클리셰",
+    "Korean horror movie clichés"
+   ],
+   "en": "Ghosts? Come on, they're not real.",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "lens": [
+      0.4,
+      4.6,
+      6,
+      0,
+      6.2,
+      -7.4,
+      30
+     ],
+     "lens2": [
+      0.2,
+      5,
+      2.5,
+      0,
+      6.25,
+      -7.4,
+      26
+     ],
+     "blocks": {
+      "yeoni": {
+       "at": [
+        0,
+        4.45,
+        -7.0
+       ],
+       "act": "limp",
+       "veil": 1,
+       "s": 0.78
+      }
+     },
+     "range": 6
+    }
+   ],
+   "cue": [
+    [
+     "wind",
+     0
+    ],
+    [
+     "stinger_soft",
+     0.6
+    ]
+   ],
+   "bed": "dread"
+  },
+  {
+   "who": "jiwoo",
+   "text": "나… 느낌이 안 좋아.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    -2.1,
+    2.1,
+    9,
+    -2.4,
+    2.2,
+    3.6,
+    38
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.75,
+      5.6
+     ],
+     "act": "point"
+    },
+    "haeun": {
+     "at": [
+      -0.95,
+      5.0
+     ],
+     "ry": 0.1
+    },
+    "junhyuk": {
+     "at": [
+      2.45,
+      4.0
+     ],
+     "ry": -0.15
+    },
+    "jiwoo": {
+     "at": [
+      -2.55,
+      3.6
+     ],
+     "ry": 0.12,
+     "brow": "sad",
+     "mouth": 5,
+     "act": "idle",
+     "eyes": "flat"
+    }
+   },
+   "lens2": [
+    -2.2,
+    2.15,
+    8.4,
+    -2.45,
+    2.25,
+    3.6,
+    38
+   ],
+   "focus": "jiwoo",
+   "range": 3,
+   "bokeh": 5,
+   "en": "I've got a bad feeling about this.",
+   "tag": [
+    "1",
+    "꼭 한 명은 느낌이 안 좋다"
+   ],
+   "bed": "dread",
+   "cue": [
+    [
+     "tag",
+     0.12
+    ]
+   ]
+  },
+  {
+   "who": "manbok",
+   "text": "지하실만은… 절대 열지 마라.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo",
+    "manbok"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0.9,
+    1.6,
+    11.6,
+    0.55,
+    2.5,
+    6,
+    46
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.75,
+      5.6
+     ],
+     "act": "shock"
+    },
+    "haeun": {
+     "at": [
+      -0.95,
+      5.0
+     ],
+     "ry": 0.1,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up",
+     "mouth": 6
+    },
+    "junhyuk": {
+     "at": [
+      2.45,
+      4.0
+     ],
+     "ry": -0.15,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up",
+     "mouth": 6
+    },
+    "jiwoo": {
+     "at": [
+      -2.55,
+      3.6
+     ],
+     "ry": 0.12,
+     "brow": "sad",
+     "mouth": 6,
+     "act": "fear",
+     "eyes": "wide"
+    },
+    "manbok": {
+     "at": [
+      0,
+      8.6
+     ],
+     "act": "limp"
+    }
+   },
+   "en": "Whatever you do...|don't open the basement.",
+   "cap": "지하실만은…|절대 열지 마라.",
+   "tag": [
+    "2",
+    "갑자기 나타나 경고하는 노인"
+   ],
+   "tagat": 0.2,
+   "flash": 0.0,
+   "cuts": [
+    {
+     "at": 0,
+     "lens": [
+      0,
+      2.3,
+      16.2,
+      0,
+      2.5,
+      4,
+      46
+     ],
+     "lens2": [
+      0,
+      2.3,
+      15.8,
+      0,
+      2.5,
+      4,
+      46
+     ],
+     "shake": 0.12,
+     "shakefade": true
+    },
+    {
+     "at": 0.28,
+     "lens": [
+      0.5,
+      1.3,
+      14.4,
+      0,
+      2.0,
+      8.6,
+      42
+     ],
+     "lens2": [
+      0.4,
+      1.3,
+      13.6,
+      0,
+      2.0,
+      8.6,
+      42
+     ],
+     "blocks": {
+      "manbok": {
+       "at": [
+        0,
+        8.6
+       ],
+       "act": "wag"
+      }
+     },
+     "light": {
+      "under": "manbok",
+      "glow": 7
+     }
+    }
+   ],
+   "bed": "dread",
+   "cue": [
+    [
+     "thunder",
+     0
+    ],
+    [
+     "stinger",
+     0
+    ],
+    [
+     "tag",
+     0.2
+    ]
+   ]
+  },
+  {
+   "who": "junhyuk",
+   "text": "여러분! 지하실 바로 열어 보겠습니다!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "junhyuk",
+    "taeo",
+    "haeun"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0.7,
+    2.4,
+    6.6,
+    1.3,
+    2.5,
+    -3,
+    50
+   ],
+   "blocks": {
+    "junhyuk": {
+     "at": [
+      0.1,
+      -0.9
+     ],
+     "ry": 0.2,
+     "act": "idle"
+    },
+    "taeo": {
+     "at": [
+      2.75,
+      -2.9
+     ],
+     "ry": 2.5,
+     "act": "pull"
+    },
+    "haeun": {
+     "at": [
+      -1.5,
+      -2.6
+     ],
+     "ry": 0.5,
+     "act": "shake"
+    }
+   },
+   "lens2": [
+    0.8,
+    2.4,
+    6.0,
+    1.4,
+    2.5,
+    -3,
+    50
+   ],
+   "en": "Guys! We're opening|the basement right now!",
+   "cap": "여러분! 지하실|바로 열어 보겠습니다!",
+   "tag": [
+    "3",
+    "하지 말라면 바로 한다"
+   ],
+   "tagat": 0.1,
+   "light": {
+    "bulb": 1
+   },
+   "down": [
+    0,
+    0.25,
+    0.5,
+    1
+   ],
+   "focus": "junhyuk",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.62,
+     "set": "cellar",
+     "mood": "cellar",
+     "lens": [
+      2.7,
+      3.3,
+      3.4,
+      3,
+      6.0,
+      -6,
+      40
+     ],
+     "lens2": [
+      2.75,
+      3.5,
+      2.9,
+      3,
+      6.1,
+      -6,
+      38
+     ],
+     "light": {
+      "bulb": 0
+     },
+     "glowk": 5,
+     "focus": "taeo",
+     "range": 5,
+     "blocks": {
+      "taeo": {
+       "at": [
+        3.05,
+        4.75,
+        -7.0
+       ],
+       "act": "still",
+       "eyes": "open",
+       "s": 0.86
+      },
+      "haeun": {
+       "at": [
+        2.35,
+        4.75,
+        -7.3
+       ],
+       "act": "fear",
+       "s": 0.86,
+       "lean": 0.18,
+       "eyes": "wide",
+       "brow": "sad"
+      },
+      "junhyuk": {
+       "at": [
+        3.75,
+        4.75,
+        -7.25
+       ],
+       "s": 0.86,
+       "lean": -0.16,
+       "act": "idle"
+      }
+     }
+    }
+   ],
+   "bed": "sneak",
+   "cue": [
+    [
+     "creak",
+     0.3
+    ],
+    [
+     "tag",
+     0.1
+    ],
+    [
+     "boom",
+     0.62
+    ]
+   ]
+  },
+  {
+   "who": "haeun",
+   "text": "우리, 절대 흩어지면 안 돼.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun",
+    "jiwoo",
+    "junhyuk"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    -0.3,
+    2.2,
+    4.6,
+    -0.1,
+    2.2,
+    -1.5,
+    46
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      -0.1,
+      -1.4
+     ],
+     "act": "point",
+     "brow": "mad"
+    },
+    "jiwoo": {
+     "at": [
+      -1.7,
+      -2.6
+     ],
+     "ry": 0.3,
+     "act": "nod"
+    },
+    "junhyuk": {
+     "at": [
+      1.6,
+      -2.5
+     ],
+     "ry": -0.3,
+     "act": "nod"
+    }
+   },
+   "lens2": [
+    -0.2,
+    2.2,
+    4.0,
+    -0.1,
+    2.2,
+    -1.5,
+    46
+   ],
+   "light": {
+    "bulb": 1
+   },
+   "down": 1.3,
+   "en": "We must NOT split up.",
+   "focus": "haeun",
+   "bed": "sneak"
+  },
+  {
+   "who": "taeo",
+   "text": "좋아. 흩어지자!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0,
+    2.4,
+    8.6,
+    0,
+    2.5,
+    -1.5,
+    46
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.2,
+      -0.6
+     ],
+     "act": "jump"
+    },
+    "haeun": {
+     "at": [
+      -1.5,
+      -1.8
+     ],
+     "to": [
+      -8,
+      -1.4
+     ],
+     "ry": 0,
+     "ry2": -1.5,
+     "when": [
+      0.5,
+      0.95
+     ],
+     "act": "stun"
+    },
+    "junhyuk": {
+     "at": [
+      1.75,
+      -1.9
+     ],
+     "to": [
+      8,
+      -1.5
+     ],
+     "ry2": 1.5,
+     "when": [
+      0.48,
+      0.92
+     ],
+     "act": "nod"
+    },
+    "jiwoo": {
+     "at": [
+      -0.5,
+      -3.0
+     ],
+     "to": [
+      -1,
+      7.8
+     ],
+     "when": [
+      0.52,
+      0.98
+     ],
+     "act": "sad"
+    }
+   },
+   "lens2": [
+    0,
+    2.4,
+    8.0,
+    0,
+    2.5,
+    -1.5,
+    46
+   ],
+   "light": {
+    "bulb": 1
+   },
+   "down": 1.3,
+   "en": "Great. Let's split up!",
+   "tag": [
+    "4",
+    "흩어지면 안 된다더니"
+   ],
+   "tagat": 0.45,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "lens": [
+      0,
+      2.6,
+      8.4,
+      0,
+      2.4,
+      -1.5,
+      50
+     ],
+     "blocks": {
+      "taeo": {
+       "at": [
+        0.2,
+        -0.6
+       ],
+       "act": "warm"
+      },
+      "haeun": {
+       "at": [
+        -1.5,
+        -1.8
+       ],
+       "to": [
+        -9,
+        -1.4
+       ],
+       "ry": -1.4,
+       "when": [
+        0.5,
+        1
+       ],
+       "act": "dash",
+       "ease": false
+      },
+      "junhyuk": {
+       "at": [
+        1.75,
+        -1.9
+       ],
+       "to": [
+        9,
+        -1.5
+       ],
+       "ry": 1.4,
+       "when": [
+        0.5,
+        1
+       ],
+       "act": "dash",
+       "ease": false
+      },
+      "jiwoo": {
+       "at": [
+        -0.9,
+        -2.6
+       ],
+       "to": [
+        -3.5,
+        8
+       ],
+       "ry": -0.3,
+       "when": [
+        0.5,
+        1
+       ],
+       "act": "dash",
+       "ease": false
+      }
+     }
+    }
+   ],
+   "hold": 0.4,
+   "bed": "sneak",
+   "cue": [
+    [
+     "run",
+     0.5
+    ],
+    [
+     "zip",
+     0.5
+    ],
+    [
+     "tag",
+     0.45
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "불이 나갔네? 더 들어가 봐야지.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    1.5,
+    2.0,
+    6.6,
+    2.8,
+    3.4,
+    -3,
+    46
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      3,
+      -4.2
+     ],
+     "to": [
+      2.6,
+      -0.4
+     ],
+     "act": "torch",
+     "ease": false
+    }
+   },
+   "lens2": [
+    1.3,
+    1.9,
+    6.4,
+    2.6,
+    2.2,
+    -1,
+    46
+   ],
+   "en": "Lights went out?|Better go deeper.",
+   "cap": "불이 나갔네?|더 들어가 봐야지.",
+   "tag": [
+    "5",
+    "불이 나가면 더 들어간다"
+   ],
+   "tagat": 0.45,
+   "light": {
+    "bulb": "die",
+    "torch": {
+     "aim": [
+      1.5,
+      0.6,
+      2
+     ],
+     "to": [
+      0,
+      1,
+      4
+     ],
+     "beam": 0.35
+    }
+   },
+   "bed": "tension",
+   "cue": [
+    [
+     "buzz",
+     0
+    ],
+    [
+     "poweroff",
+     0.4
+    ],
+    [
+     "steps_stone",
+     0.05
+    ],
+    [
+     "tag",
+     0.45
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "거기… 누구 있어요?",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    -3.0,
+    1.8,
+    7.6,
+    0.25,
+    2.4,
+    0.2,
+    44
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      1.0,
+      0.2
+     ],
+     "to": [
+      0.3,
+      0.9
+     ],
+     "ry": -0.5,
+     "act": "torch",
+     "brow": "up"
+    }
+   },
+   "lens2": [
+    -2.8,
+    1.8,
+    7.2,
+    0,
+    2.4,
+    0.4,
+    44
+   ],
+   "en": "Hello...? Is anybody there?",
+   "light": {
+    "torch": {
+     "aim": [
+      -4,
+      2.6,
+      -5
+     ],
+     "to": [
+      -3.4,
+      1.2,
+      2
+     ],
+     "beam": 0.4
+    }
+   },
+   "crates": false,
+   "bed": "tension",
+   "hold": 0.3,
+   "cue": [
+    [
+     "drip",
+     0.2
+    ],
+    [
+     "crash",
+     0.86
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "뭐야, 고양이였네.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    -1.9,
+    1.0,
+    5.2,
+    -3.2,
+    0.95,
+    -0.2,
+    40
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.9,
+      0.6
+     ],
+     "act": "warm"
+    }
+   },
+   "crates": false,
+   "en": "Phew. Just a cat.",
+   "tag": [
+    "6",
+    "꼭 고양이다"
+   ],
+   "tagat": 0.3,
+   "light": {
+    "torch": {
+     "src": [
+      0.6,
+      2.2,
+      3.2
+     ],
+     "aim": [
+      -3.2,
+      0.9,
+      -0.2
+     ],
+     "beam": 0.12,
+     "k": 46
+    }
+   },
+   "cat": {
+    "at": [
+     -4.8,
+     3.2,
+     -3.5
+    ],
+    "to": [
+     -3.2,
+     0,
+     -0.2
+    ],
+    "jump": 1,
+    "when": [
+     0,
+     0.12
+    ],
+    "ry": 0.5,
+    "s": 1.15
+   },
+   "cuts": [
+    {
+     "at": 0,
+     "range": 4,
+     "depth": 6,
+     "blocks": {}
+    },
+    {
+     "at": 0.52,
+     "lens": [
+      0.3,
+      1.9,
+      6.4,
+      0.35,
+      2.25,
+      0.8,
+      36
+     ],
+     "lens2": [
+      0.3,
+      1.95,
+      6.1,
+      0.35,
+      2.25,
+      0.8,
+      36
+     ],
+     "blocks": {
+      "taeo": {
+       "at": [
+        0.4,
+        0.8
+       ],
+       "act": "warm"
+      }
+     },
+     "light": {
+      "torch": {
+       "aim": [
+        -0.6,
+        0.2,
+        5.4
+       ],
+       "beam": 0.2,
+       "k": 30
+      },
+      "under": "taeo",
+      "glow": 4
+     }
+    }
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "meow",
+     0.06
+    ],
+    [
+     "tag",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "역시, 귀신 같은 건 없어.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "yeoni"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    -0.1,
+    2.0,
+    10.6,
+    -0.1,
+    2.45,
+    0.6,
+    42
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.85,
+      1.9
+     ],
+     "act": "warm"
+    },
+    "yeoni": {
+     "at": [
+      -1.35,
+      -1.9,
+      -1.0
+     ],
+     "to": [
+      -1.15,
+      0.25,
+      0.1
+     ],
+     "act": "haunt",
+     "veil": 1,
+     "when": [
+      0.25,
+      0.85
+     ]
+    }
+   },
+   "crates": false,
+   "en": "See? No such thing as ghosts.",
+   "light": {
+    "torch": {
+     "aim": [
+      1.2,
+      0.1,
+      5.2
+     ],
+     "beam": 0.15,
+     "k": 24
+    },
+    "under": "taeo",
+    "glow": 4
+   },
+   "tag": [
+    "7",
+    "관객만 안다"
+   ],
+   "tagat": 0.55,
+   "focus": "taeo",
+   "range": 5,
+   "bokeh": 2.4,
+   "lens2": [
+    -0.15,
+    2.0,
+    9.8,
+    -0.12,
+    2.45,
+    0.4,
+    42
+   ],
+   "bed": "tension",
+   "cue": [
+    [
+     "heart",
+     0.3
+    ],
+    [
+     "tag",
+     0.55
+    ],
+    [
+     "swell",
+     0.45
+    ]
+   ],
+   "hold": 0.5
+  },
+  {
+   "who": "taeo",
+   "text": "(뒤를 돌아본다)",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "yeoni"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    0,
+    2.2,
+    10.2,
+    0,
+    2.45,
+    0.5,
+    42
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      1.05,
+      0.6
+     ],
+     "ry": -0.1,
+     "ry2": -1.35,
+     "when": [
+      0.1,
+      0.5
+     ],
+     "act": "stun"
+    },
+    "yeoni": {
+     "at": [
+      -1.15,
+      0.3
+     ],
+     "ry": 1.05,
+     "act": "limp",
+     "veil": 1
+    }
+   },
+   "crates": false,
+   "silent": true,
+   "hold": 0.8,
+   "lens2": [
+    0,
+    2.25,
+    8.8,
+    0,
+    2.45,
+    0.5,
+    42
+   ],
+   "light": {
+    "under": "yeoni",
+    "glow": 3,
+    "torch": {
+     "aim": [
+      1.4,
+      0.1,
+      5
+     ],
+     "to": [
+      -1.6,
+      2.2,
+      1.2
+     ],
+     "when": [
+      0.1,
+      0.5
+     ],
+     "beam": 0.2,
+     "k": 14
+    }
+   },
+   "focus": "yeoni",
+   "range": 5,
+   "bokeh": 2.4,
+   "bed": "none",
+   "cue": [
+    [
+     "heart",
+     0.05
+    ],
+    [
+     "breath",
+     0.5
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "꺄아악! 사람이다!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni"
+   ],
+   "set": "cellar",
+   "mood": "chase",
+   "lens": [
+    -0.2,
+    2.0,
+    5.6,
+    -0.3,
+    2.3,
+    1,
+    40
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      -0.3,
+      1
+     ],
+     "act": "scream",
+     "veil": [
+      1,
+      0,
+      0.03
+     ],
+     "loud": true,
+     "eyes": "wide",
+     "brow": "up"
+    }
+   },
+   "crates": false,
+   "loud": true,
+   "lens2": [
+    -0.25,
+    2.1,
+    3.7,
+    -0.3,
+    2.25,
+    1,
+    40
+   ],
+   "snap": 0.12,
+   "shake": 0.09,
+   "shakefade": true,
+   "en": "AAAH! A HUMAN!!",
+   "flash": 0.0,
+   "light": {
+    "under": "yeoni",
+    "glow": 2.4
+   },
+   "focus": "yeoni",
+   "range": 4,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "lens": [
+      0,
+      2.1,
+      9.6,
+      0,
+      2.45,
+      0.6,
+      44
+     ],
+     "lens2": [
+      0,
+      2.1,
+      9.1,
+      0,
+      2.45,
+      0.6,
+      44
+     ],
+     "snap": 1,
+     "shake": 0.05,
+     "flash": null,
+     "blocks": {
+      "yeoni": {
+       "at": [
+        -1.15,
+        0.9
+       ],
+       "ry": 0.35,
+       "act": "scream",
+       "loud": true,
+       "eyes": "wide",
+       "brow": "up"
+      },
+      "taeo": {
+       "at": [
+        1.15,
+        0.5
+       ],
+       "ry": -0.6,
+       "act": "still",
+       "eyes": "wide",
+       "mouth": 5,
+       "brow": "up"
+      }
+     },
+     "focus": "yeoni"
+    }
+   ],
+   "bed": "panic",
+   "cue": [
+    [
+     "scream",
+     0
+    ],
+    [
+     "stinger",
+     0
+    ],
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "왜 혼자 내려와! 불도 없이!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni",
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "chase",
+   "lens": [
+    -0.4,
+    1.7,
+    9.4,
+    0,
+    2.3,
+    0,
+    46
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      2.2,
+      -1.6
+     ],
+     "to": [
+      -0.6,
+      4.4
+     ],
+     "act": "flee",
+     "loud": true,
+     "eyes": "wide",
+     "brow": "sad",
+     "ease": false,
+     "ry": -0.35
+    },
+    "taeo": {
+     "at": [
+      2.9,
+      -2.6
+     ],
+     "to": [
+      1.7,
+      -0.2
+     ],
+     "act": "walk",
+     "eyes": "open",
+     "ry": -0.2,
+     "ease": false
+    }
+   },
+   "crates": false,
+   "loud": true,
+   "lens2": [
+    -0.6,
+    1.6,
+    9.9,
+    -0.2,
+    2.3,
+    2,
+    48
+   ],
+   "shake": 0.03,
+   "en": "Who comes down ALONE?!|In the DARK?!",
+   "cap": "왜 혼자 내려와!|불도 없이!",
+   "head": [
+    "…귀신 입장",
+    "from the ghost's point of view"
+   ],
+   "light": {
+    "torch": {
+     "aim": [
+      0,
+      1.6,
+      5
+     ],
+     "to": [
+      -0.8,
+      1.8,
+      7
+     ],
+     "beam": 0.4,
+     "k": 70
+    }
+   },
+   "focus": "yeoni",
+   "range": 6,
+   "bed": "panic",
+   "cue": [
+    [
+     "fleeing",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "제발… 그냥 지나가라.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni",
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    -0.5,
+    1.7,
+    9.6,
+    -0.35,
+    2.0,
+    2,
+    42
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      0,
+      3.1
+     ],
+     "act": "hide",
+     "eyes": "wide",
+     "brow": "sad"
+    },
+    "taeo": {
+     "at": [
+      -2.7,
+      -1.6
+     ],
+     "to": [
+      -1.5,
+      -1.0
+     ],
+     "ry": 0.4,
+     "act": "torch",
+     "ease": false
+    }
+   },
+   "lens2": [
+    -0.4,
+    1.65,
+    8.8,
+    -0.3,
+    1.95,
+    2,
+    42
+   ],
+   "quiet": true,
+   "en": "Please... just walk past.",
+   "tag": [
+    "8",
+    "숨어서 입 막기"
+   ],
+   "tagat": 0.3,
+   "light": {
+    "under": "yeoni",
+    "glow": 2.2,
+    "torch": {
+     "aim": [
+      -3,
+      2,
+      4
+     ],
+     "to": [
+      1.5,
+      2.6,
+      4
+     ],
+     "beam": 0.28,
+     "k": 44
+    }
+   },
+   "focus": "yeoni",
+   "range": 3.4,
+   "bokeh": 4,
+   "bed": "tension",
+   "cue": [
+    [
+     "steps_slow",
+     0
+    ],
+    [
+     "heart",
+     0.1
+    ],
+    [
+     "tag",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "(발소리가 멈춘다)",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni",
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    0.35,
+    1.4,
+    8.8,
+    0.2,
+    2.1,
+    2.0,
+    42
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      0,
+      3.1
+     ],
+     "act": "hide",
+     "eyes": "wide",
+     "brow": "sad"
+    },
+    "taeo": {
+     "at": [
+      -1.5,
+      -0.3
+     ],
+     "to": [
+      1.05,
+      0.1
+     ],
+     "act": "torch",
+     "ease": false,
+     "when": [
+      0,
+      0.6
+     ]
+    }
+   },
+   "silent": true,
+   "hold": 0.9,
+   "lens2": [
+    0.3,
+    1.35,
+    8.0,
+    0.2,
+    2.15,
+    2.0,
+    42
+   ],
+   "light": {
+    "under": "yeoni",
+    "glow": 2,
+    "torch": {
+     "aim": [
+      1,
+      2.6,
+      5
+     ],
+     "to": [
+      0,
+      3.2,
+      6
+     ],
+     "beam": 0.2,
+     "k": 34
+    }
+   },
+   "focus": "yeoni",
+   "range": 3,
+   "bokeh": 4,
+   "bed": "none",
+   "cue": [
+    [
+     "steps_stop",
+     0
+    ],
+    [
+     "breath",
+     0.6
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "찾았다.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    1.0,
+    5.4,
+    0.2,
+    2.75,
+    0.9,
+    40
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.25,
+      0.95
+     ],
+     "act": "fear",
+     "eyes": "open",
+     "mouth": 0,
+     "brow": "mad",
+     "nod": 0.26,
+     "y": 0
+    }
+   },
+   "crates": false,
+   "lens2": [
+    0.15,
+    0.95,
+    4.9,
+    0.2,
+    2.7,
+    0.9,
+    38
+   ],
+   "en": "Found you.",
+   "light": {
+    "under": "taeo",
+    "glow": 13
+   },
+   "focus": "taeo",
+   "range": 3,
+   "hold": 0.5,
+   "speed": 0.88,
+   "bed": "none",
+   "cue": [
+    [
+     "stinger",
+     0.02
+    ],
+    [
+     "boom",
+     0.02
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "두꺼비집!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "yeoni"
+   ],
+   "set": "cellar",
+   "mood": "cellar",
+   "lens": [
+    0.65,
+    2.3,
+    12,
+    0.6,
+    2.45,
+    1.5,
+    42
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      1.0,
+      0.1
+     ],
+     "act": "flipr",
+     "eyes": "happy",
+     "turn": 0.3
+    },
+    "yeoni": {
+     "at": [
+      -0.35,
+      3.2
+     ],
+     "act": "hide",
+     "eyes": "wide",
+     "brow": "sad",
+     "mouth": 5
+    }
+   },
+   "lens2": [
+    0.65,
+    2.3,
+    11.6,
+    0.6,
+    2.45,
+    1.5,
+    42
+   ],
+   "post": true,
+   "en": "...the fuse box!",
+   "light": {
+    "bulb": "on",
+    "torch": {
+     "aim": [
+      2.3,
+      2.8,
+      1.9
+     ],
+     "beam": 0.2,
+     "k": 30
+    }
+   },
+   "hold": 0.5,
+   "bed": "none",
+   "cue": [
+    [
+     "switch",
+     0.26
+    ],
+    [
+     "poweron",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "문이 왜 안 열려! 제발!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni"
+   ],
+   "set": "hall",
+   "mood": "chase",
+   "lens": [
+    -4.3,
+    2.1,
+    1.4,
+    -2.3,
+    2.3,
+    -3.4,
+    48
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      -2.3,
+      -3.0
+     ],
+     "ry": -1.9,
+     "act": "pull",
+     "turn": 0.75,
+     "loud": true,
+     "eyes": "wide",
+     "brow": "sad"
+    }
+   },
+   "lens2": [
+    -4.1,
+    2.1,
+    0.8,
+    -2.3,
+    2.3,
+    -3.4,
+    46
+   ],
+   "shake": 0.025,
+   "rattle": true,
+   "loud": true,
+   "down": 1.3,
+   "en": "Why won't it open?! PLEASE!",
+   "tag": [
+    "9",
+    "하필 문이 안 열린다"
+   ],
+   "tagat": 0.35,
+   "light": {
+    "bulb": "flicker"
+   },
+   "focus": "yeoni",
+   "bed": "panic",
+   "cue": [
+    [
+     "rattle",
+     0
+    ],
+    [
+     "tag",
+     0.35
+    ]
+   ]
+  },
+  {
+   "who": "manbok",
+   "text": "얘야. 넌 벽 통과하잖아.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "manbok",
+    "yeoni"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    1.4,
+    2.0,
+    3.6,
+    0.4,
+    2.0,
+    -1,
+    44
+   ],
+   "blocks": {
+    "manbok": {
+     "at": [
+      1.0,
+      -1.0
+     ],
+     "ry": -0.35,
+     "act": "still"
+    },
+    "yeoni": {
+     "at": [
+      -2.3,
+      -3.0
+     ],
+     "ry": -1.9,
+     "act": "pull"
+    }
+   },
+   "lens2": [
+    1.4,
+    2.0,
+    3.2,
+    0.6,
+    2.0,
+    -1,
+    42
+   ],
+   "down": 1.3,
+   "en": "Dear.|You can walk through walls.",
+   "cap": "얘야.|넌 벽 통과하잖아.",
+   "light": {
+    "bulb": 1
+   },
+   "focus": "manbok",
+   "range": 4,
+   "bed": "none",
+   "cue": [
+    [
+     "scratch",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "…아.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    -1.7,
+    2.0,
+    2.4,
+    -2.4,
+    2.25,
+    -3,
+    40
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      -2.4,
+      -2.7
+     ],
+     "ry": -0.1,
+     "act": "still",
+     "eyes": "open",
+     "brow": "up",
+     "mouth": 5
+    }
+   },
+   "down": 1.3,
+   "en": "...Oh.",
+   "light": {
+    "bulb": 1
+   },
+   "hold": 1.0,
+   "focus": "yeoni",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "lens": [
+      -2.2,
+      2.2,
+      4.6,
+      -2.5,
+      2.2,
+      -4,
+      44
+     ],
+     "blocks": {
+      "yeoni": {
+       "at": [
+        -2.5,
+        -3.0
+       ],
+       "to": [
+        -2.5,
+        -7.2
+       ],
+       "ry": 3.14,
+       "act": "haunt",
+       "when": [
+        0.57,
+        1.2
+       ]
+      }
+     },
+     "light": {
+      "bulb": 1
+     }
+    }
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "pass",
+     0.68
+    ]
+   ]
+  },
+  {
+   "who": "yeoni",
+   "text": "쟤네는 왜, 매일 밤 와요?",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "yeoni",
+    "manbok"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    -0.2,
+    1.9,
+    4.2,
+    0,
+    2.3,
+    -3,
+    44
+   ],
+   "blocks": {
+    "yeoni": {
+     "at": [
+      -0.85,
+      -3.4
+     ],
+     "ry": 0.3,
+     "act": "limp",
+     "eyes": "open",
+     "brow": "sad"
+    },
+    "manbok": {
+     "at": [
+      1.0,
+      -3.5
+     ],
+     "ry": -0.25,
+     "act": "still"
+    }
+   },
+   "lens2": [
+    -0.15,
+    1.9,
+    3.8,
+    0,
+    2.3,
+    -3,
+    43
+   ],
+   "quiet": true,
+   "en": "Why do they come|every single night?",
+   "cap": "쟤네는 왜,|매일 밤 와요?",
+   "light": {
+    "bulb": 0.6
+   },
+   "bed": "elegy"
+  },
+  {
+   "who": "manbok",
+   "text": "저 애들… 이십 년 전에 죽었어.",
+   "shot": "set",
+   "act": "set",
+   "on": [],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    3.2,
+    17.4,
+    0,
+    2.7,
+    2,
+    40
+   ],
+   "blocks": {},
+   "lens2": [
+    0,
+    3.2,
+    15.6,
+    0,
+    2.75,
+    2,
+    40
+   ],
+   "offscreen": true,
+   "photo": true,
+   "quiet": true,
+   "hold": 0.7,
+   "speed": 0.92,
+   "en": "Those kids...|died twenty years ago.",
+   "cap": "저 애들…|이십 년 전에 죽었어.",
+   "tag": [
+    "10",
+    "알고 보니 이미 죽었다"
+   ],
+   "tagat": 0.62,
+   "cuts": [
+    {
+     "at": 0,
+     "photo": false,
+     "lens": [
+      0.7,
+      1.8,
+      1.6,
+      0.95,
+      2.0,
+      -3.5,
+      38
+     ],
+     "lens2": [
+      0.75,
+      1.8,
+      1.2,
+      0.95,
+      2.0,
+      -3.5,
+      36
+     ],
+     "blocks": {
+      "manbok": {
+       "at": [
+        1.0,
+        -3.5
+       ],
+       "ry": -0.1,
+       "act": "still",
+       "brow": "sad",
+       "eyes": "open"
+      }
+     },
+     "focus": "manbok"
+    },
+    {
+     "at": 0.42,
+     "depth": 9,
+     "range": 6
+    }
+   ],
+   "bed": "elegy",
+   "cue": [
+    [
+     "bell",
+     0.42
+    ],
+    [
+     "tag",
+     0.62
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "야, 세상에 귀신이 어딨어.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo",
+    "yeoni"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    1.45,
+    16.6,
+    0,
+    3.6,
+    0,
+    48
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.75,
+      5.6
+     ],
+     "act": "point",
+     "ghost": true
+    },
+    "haeun": {
+     "at": [
+      -0.95,
+      5.0
+     ],
+     "ry": 0.1,
+     "ghost": true
+    },
+    "junhyuk": {
+     "at": [
+      2.45,
+      4.0
+     ],
+     "ry": -0.15,
+     "ghost": true
+    },
+    "jiwoo": {
+     "at": [
+      -2.55,
+      3.6
+     ],
+     "ry": 0.12,
+     "brow": "sad",
+     "mouth": 4,
+     "ghost": true
+    },
+    "yeoni": {
+     "at": [
+      -0.62,
+      4.45,
+      -7.0
+     ],
+     "act": "fear",
+     "s": 0.74,
+     "eyes": "wide",
+     "brow": "sad",
+     "mouth": 4
+    }
+   },
+   "lens2": [
+    0,
+    1.4,
+    15.6,
+    0,
+    3.5,
+    0,
+    48
+   ],
+   "pane": 1.4,
+   "hold": 0.5,
+   "en": "Ghosts? Come on, they're not real.",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.72,
+     "lens": [
+      0.4,
+      4.6,
+      6,
+      0,
+      6.2,
+      -7.4,
+      30
+     ],
+     "lens2": [
+      0.2,
+      5,
+      2.5,
+      0,
+      6.25,
+      -7.4,
+      24
+     ],
+     "blocks": {
+      "yeoni": {
+       "at": [
+        -0.45,
+        4.45,
+        -7.0
+       ],
+       "act": "fear",
+       "s": 0.74,
+       "eyes": "wide",
+       "brow": "sad",
+       "mouth": 4
+      },
+      "manbok": {
+       "at": [
+        0.55,
+        4.45,
+        -7.0
+       ],
+       "act": "wag",
+       "s": 0.74,
+       "brow": "sad"
+      }
+     },
+     "range": 6
+    }
+   ],
+   "bed": "dread",
+   "cue": [
+    [
+     "wind",
+     0
+    ],
+    [
+     "musicbox",
+     0.7
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "클리셰 열 개, 몇 개 맞혔나요?",
+  "silent": true,
+  "tail": 1.5,
+  "lines": [
+   "클리셰 10개, 몇 개 맞혔나요?",
+   "10 clichés. How many did you catch?",
+   "다음 영화는 댓글로 골라 주세요"
+  ],
+  "set": "villa",
+  "mood": "dread",
+  "bed": "dread",
+  "on": []
+ }
+}

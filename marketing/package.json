@@ -8,6 +8,8 @@
   "dependencies": {
     "@fontsource/black-han-sans": "^6.0.1",
     "@fontsource/jua": "^5.2.5",
+    "@fontsource/nanum-myeongjo": "^6.0.1",
+    "@fontsource/noto-sans-kr": "^6.0.1",
     "n8ao": "^2.1.2",
     "postprocessing": "^6.39.6",
     "three": "^0.180.0"

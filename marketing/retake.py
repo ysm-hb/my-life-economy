@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from listen import hear, plain
-from sound import RATE, ROOT, load_tts, say
+from sound import RATE, ROOT, cast_of, load_tts, say
 
 POOR, GOOD = .75, .88
 TRIES = ((.92, 0), (.86, 1), (.8, 0), (1, 2), (.92, 2), (.86, 0))  # (빠르기, 읽는 법)
@@ -58,7 +58,8 @@ def improve(lines, voices, listen, read, room=None):
 def main():
     from faster_whisper import WhisperModel
     script, fit = Path(sys.argv[1]), "--fit" in sys.argv
-    episode, cast = json.loads(script.read_text("utf-8")), json.loads((ROOT / "cast.json").read_text("utf-8"))
+    episode, cast = json.loads(script.read_text("utf-8")), None
+    cast = cast_of(episode)
     out, lines, made = ROOT / "out" / episode["id"], [*episode["lines"], episode["end"]], []
     with np.load(out / "voices.npz") as saved:
         voices = [saved[f"v{i}"] / 32767 for i in range(len(lines))]

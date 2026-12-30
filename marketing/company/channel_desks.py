@@ -26,6 +26,30 @@ def credit(ep):
     return f"출처: {s['org']}, {s['title']} ({s['date'].replace('-', '.')}, {s['license']})\n{s['url']}"
 
 
+def cinema(ep):
+    """클리셰 극장은 다른 계정에 올리므로 '내 생에 경제' 안내를 넣지 않는다"""
+    tags = "\n".join(f"{l['tag'][0]}. {l['tag'][1]}" for l in ep["lines"] if l.get("tag"))
+    return f"""# {ep['title']}
+
+**제목**
+```
+{ep['title']} (귀신 입장) | Korean horror movie clichés
+```
+**설명**
+```
+{ep['summary']}
+
+이 영상에 나온 클리셰
+{tags}
+
+몇 개 맞혔나요? 다음 영화는 댓글로 골라 주세요.
+AI로 만든 이야기와 목소리입니다. 인물과 사건은 모두 지어낸 것입니다.
+
+#클리셰 #공포영화 #koreanhorror
+```
+"""
+
+
 def youtube(ep):
     return f"""## 유튜브 쇼츠
 
@@ -89,5 +113,7 @@ AI로 만든 이야기와 목소리예요. 조언이 아니니 중요한 결정 
 
 
 def run(ep):
+    if ep.get("channel") == "cinema":
+        return cinema(ep)
     print("[유튜브관리부] [인스타관리부] 게시 꾸러미를 만들었습니다.")
     return f"# {ep['title']}\n\n올릴 곳: https://www.youtube.com/channel/{YOUTUBE} , https://www.instagram.com/{INSTAGRAM}/\n\n{youtube(ep)}\n{instagram(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"

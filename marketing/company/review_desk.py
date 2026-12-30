@@ -1,5 +1,7 @@
 """콘텐츠심의부: 대본이 무대에 올릴 수 있는 모양인지, 사실과 다르거나 권리를 침해할 말이 없는지 확인한다."""
+import json
 import re
+from pathlib import Path
 
 from newsroom import fact_desk
 from newsroom.checks import BANNED, BANNED_PRODUCT, PRODUCT, unsupported_numbers
@@ -22,7 +24,36 @@ def spoken(ep):
                      + [str(row) for l in lines if isinstance(l, dict) for row in (l.get("board") or []) + (l.get("letter") or [])])
 
 
+def check_cinema(ep):
+    """클리셰 극장: 배우, 무대, 소리가 모두 있는 이름인지, 남의 작품으로 보일 말이 없는지 본다"""
+    here = Path(__file__).parent.parent  # 이 단계에는 소리 도구가 아직 없어 파일에서 이름만 읽는다
+    cast, problems = set(json.loads((here / "cast-cinema.json").read_text("utf-8"))), []
+    CUES = set(re.findall(r'"(\w+)": ', (here / "audio/scary.py").read_text("utf-8").split("CUES = {")[1]))
+    lines = ep.get("lines") or []
+    if not 10 <= len(lines) <= 30:
+        problems.append("lines: 10~30개여야 합니다")
+    for i, line in enumerate(lines):
+        at = f"lines[{i}]"
+        shots = [line, *line.get("cuts", [])]
+        if line.get("who") not in cast or any(set(s.get("blocks", {})) - cast for s in shots):
+            problems.append(at + ": 배우 명단에 없는 이름입니다")
+        if any(s.get("set", "hall") not in ("villa", "hall", "cellar") or s.get("mood", "hall") not in ("dread", "hall", "cellar", "chase") for s in shots) or len(line.get("lens") or []) not in (6, 7):
+            problems.append(at + ": 무대, 빛, 카메라 값이 잘못됐습니다")
+        if any(name not in CUES or not 0 <= when <= 1 for name, when in line.get("cue", [])):
+            problems.append(at + ": 없는 소리입니다")
+        if [c["at"] for c in line.get("cuts", [{"at": 0}])] != sorted(c["at"] for c in line.get("cuts", [{"at": 0}])) or line.get("cuts", [{"at": 0}])[0]["at"] != 0:
+            problems.append(at + ": 컷은 0에서 시작해 차례로 이어져야 합니다")
+        if not line.get("silent") and (not line.get("en") or len(line["en"].split("|")) != len(line.get("cap", line["text"]).split("|"))):
+            problems.append(at + ": 한국어와 영어 자막의 토막 수가 다릅니다")
+    words = " ".join([ep["title"], ep["summary"]] + [str(l.get(k, "")) for l in lines for k in ("text", "en", "tag", "head")])
+    if hit := re.search(RIGHTS, words):
+        problems.append(f"쓸 수 없는 표현: {hit.group()}")
+    return problems
+
+
 def check(ep, original, knowledge=False):
+    if isinstance(ep, dict) and ep.get("channel") == "cinema":
+        return check_cinema(ep)
     problems = []
     if not isinstance(ep, dict) or not isinstance(ep.get("lines"), list):
         return ["대본 모양이 아닙니다"]

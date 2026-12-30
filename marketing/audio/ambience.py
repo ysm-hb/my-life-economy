@@ -63,6 +63,9 @@ def make(length, lines, timing):
         (lambda l: outside(l) and l.get("mood") == "sunset", lambda: air(n, 140, 900, 2) * .008 + birds(n, rng, 5) * .009),
         (lambda l: outside(l) and l.get("mood") == "night", lambda: air(n, 120, 700, 3) * .006 + crickets(n, 3) * .0065),
         (lambda l: l.get("mood") == "evil", lambda: air(n, 60, 320, 4, .5) * .016),
+        (lambda l: l.get("set") == "villa", lambda: air(n, 110, 620, 13, .5) * .013 + air(n, 500, 1100, 14, .48) * .003 + crickets(n, 5) * .003),
+        (lambda l: l.get("set") == "hall", lambda: air(n, 60, 300, 15, .3) * .008),
+        (lambda l: l.get("set") == "cellar", lambda: air(n, 40, 210, 16, .4) * .016),
         (lambda l: l.get("rain"), lambda: rain(n) * .016),
         (lambda l: l.get("set") == "home" and not l.get("rain"), lambda: air(n, 90, 400, 8, .1) * .003),
     )
@@ -71,7 +74,7 @@ def make(length, lines, timing):
         if on is not None:
             total += sound() * on
     for t, line in zip(timing, lines):  # 집 안의 시계. 아무도 말하지 않을 때 들린다
-        if line.get("set") == "home":
+        if line.get("set") in ("home", "hall") and line.get("mood") != "chase":
             at = np.ceil(t["start"])
             while at < t["start"] + t["dur"]:
                 put(total, at, hit("fx/tick_001.ogg" if at % 2 else "fx/tick_002.ogg", loud=.05, pan=.6, speed=.7))

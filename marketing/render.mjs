@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = import.meta.dirname, file = process.argv[2], stills = process.argv.includes('--stills'), JOBS = 4;
-const ep = JSON.parse(fs.readFileSync(file)), cast = JSON.parse(fs.readFileSync(path.join(root, 'cast.json'))), FPS = ep.look === 'film' ? 24 : 30; // 영화 화면은 영화처럼 1초 24장
+const ep = JSON.parse(fs.readFileSync(file)), cast = JSON.parse(fs.readFileSync(path.join(root, ep.channel === 'cinema' ? 'cast-cinema.json' : 'cast.json'))), FPS = ep.look === 'film' ? 24 : 30; // 영화 화면은 영화처럼 1초 24장
 cast.siteOpen = JSON.parse(fs.readFileSync(path.join(root, 'site.json'))).open; // 사이트가 열리면 site.json을 true로
 const dir = path.join(root, 'out', ep.id); fs.mkdirSync(dir, { recursive: true });
 const saved = path.join(dir, 'timing.json');

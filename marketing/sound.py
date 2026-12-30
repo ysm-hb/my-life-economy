@@ -17,6 +17,11 @@ MUSIC, SFX = .5, 1.0  # 목소리를 1로 볼 때 음악과 효과음의 크기
 ROOT = Path(__file__).parent
 
 
+def cast_of(episode):
+    """채널마다 배우가 다르다"""
+    return json.loads((ROOT / ("cast-cinema.json" if episode.get("channel") == "cinema" else "cast.json")).read_text("utf-8"))
+
+
 def trim(voice, rate):
     voice = np.asarray(voice, dtype=float).reshape(-1)
     loud = np.flatnonzero(np.abs(voice) > .012 * max(1e-6, np.abs(voice).max()) + .003)
@@ -70,6 +75,8 @@ def speak(lines, cast):
 
 
 def mood_of(line):
+    if line.get("bed"):
+        return line["bed"]
     if line.get("shot") == "search":
         return "night"
     return line.get("mood") or ("evil" if "monster" in line.get("on", []) else "day")
@@ -82,7 +89,7 @@ def plan(lines, voices):
         lead = .5 if line.get("act") == "drop" or line.get("shot") == "giant" or line.get("after") else .35 if line.get("fade") else .12
         length = .05 if line.get("silent") else len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
         gap = 1.9 if line.get("mute") and line["who"] != "narrator" else 0  # 소리 없는 말이 떨어질 틈
-        dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
+        dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (line.get("tail", 1.8) if i == len(lines) - 1 else 0), 3)
         timing.append({"start": round(start, 3), "dur": dur, "lead": lead, "voice": round(length, 3)})
         start += dur
     return timing, start
@@ -118,7 +125,7 @@ def in_room(sfx, lines, timing):
     out = sfx.copy()
     for t, line in zip(timing, lines):
         a, b = int(t["start"] * RATE), int((t["start"] + t["dur"]) * RATE)
-        tail = mixer.wet(sfx[a:b], line.get("set") or "home") * {"home": .4, "bank": .3}.get(line.get("set"), .22)
+        tail = mixer.wet(sfx[a:b], "hallway" if line.get("set") == "hall" else line.get("set") or "home") * {"home": .4, "bank": .3, "cellar": .4, "hall": .25}.get(line.get("set"), .22)
         end = min(len(out), a + len(tail))
         out[a:end] += tail[: end - a]
     return out
@@ -132,11 +139,11 @@ def stage_voice(voices, lines, timing, length):
         if line.get("silent"):
             continue
         monster = line["who"] == "monster"
-        voice = mixer.polish(voice, monster) * mixer.db({"shock": 2.5, "run": 1, "jump": 1, "stun": -1}.get(line.get("act"), 0) - (3 if line.get("quiet") else 0))
+        voice = mixer.polish(voice, monster) * mixer.db({"shock": 2.5, "run": 1, "jump": 1, "stun": -1}.get(line.get("act"), 0) - (3 if line.get("quiet") else 0) + (2 if line.get("loud") else 0))
         on, who = line.get("on", []), line["who"]
         pan = 0 if who == "narrator" or len(on) < 2 or who not in on else -.12 if on.index(who) == 0 else .12
         both = np.stack([voice * (1 - max(0, pan)), voice * (1 + min(0, pan))], 1)
-        name, much = ("memory", .5) if line.get("echo") else ("hall", .17) if monster else ("home", .1) if who == "narrator" else (line.get("set") or "home", .16)
+        name, much = ("memory", .5) if line.get("echo") else ("hall", .17) if monster else ("home", .1) if who == "narrator" else ("hallway" if line.get("set") == "hall" else line.get("set") or "home", .3 if line.get("set") == "cellar" else .16)
         at = int((t["start"] + t["lead"]) * RATE)
         dry[at:at + len(both)] += both
         tail = mixer.wet(both, name) * much
@@ -146,7 +153,7 @@ def stage_voice(voices, lines, timing, length):
 
 def main():
     episode = json.loads(Path(sys.argv[1]).read_text("utf-8"))
-    cast = json.loads((ROOT / "cast.json").read_text("utf-8"))
+    cast = cast_of(episode)
     out = ROOT / "out" / episode["id"]
     out.mkdir(parents=True, exist_ok=True)
     lines = [*episode["lines"], {**episode["end"], "after": episode.get("look") == "film"}]
