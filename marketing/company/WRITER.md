@@ -23,6 +23,7 @@
 - 상품을 권하거나 수익을 약속하지 않는다.
 
 ## 만드는 순서
+0. 한 주에 한 번, '흥행 영상 조사' 작업을 search로 돌려 요즘 터진 영상을 찾고, watch에 영상 ID를 넣어 끝까지 본 분석을 받은 뒤 위의 배운 점을 고친다.
 1. 번호가 가장 큰 파일 다음 번호로 `marketing/episodes/NNN-영문이름.json`을 쓴다. 모양은 `009-tiny.json`을 따르고, 쓸 수 있는 값은 `prompts/script_desk.md`와 `review_desk.py`에 있다.
 2. `python3 -m marketing.company NNN-영문이름`으로 심의를 통과시킨다.
 3. `marketing/`에서 `python3 sound.py episodes/X.json --silent`, `node render.mjs episodes/X.json --stills`를 돌려 `out/X/still-*.jpg`를 눈으로 본다. 잘림, 자막 겹침, 표정과 대사가 어긋난 곳을 고친다.
