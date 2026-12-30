@@ -57,19 +57,14 @@ class Studio(unittest.TestCase):
             import retake
         except ImportError:
             self.skipTest("numpy 없음")
-        from types import SimpleNamespace as Fake
-        takes = iter([3, 1.5, 1.2])  # 첫 번째는 너무 길어서 듣지도 않는다
-        said, heard = [], iter(["돕비대", "그럼 내일", "그럼 내일은 또 두 배다"])
-        model = Fake(transcribe=lambda *a, **k: ([Fake(text=next(heard))], None))
-        real, retake.say = retake.say, lambda tts, text, role, speed: said.append((text, speed)) or np.zeros(int(next(takes) * retake.RATE))
-        try:
-            voice, first, best, _ = retake.pick(model, lambda: None, {"text": "그럼 내일은, 또 두 배다!"}, {}, np.zeros(retake.RATE), 1.7)
-        finally:
-            retake.say = real
-        self.assertLess(first, .5)
-        self.assertEqual(best, 1)
-        self.assertEqual(len(voice), int(1.2 * retake.RATE))
-        self.assertEqual(len(said), 3)
+        long, good = np.zeros(int(3 * retake.RATE)), np.zeros(int(1.2 * retake.RATE))
+        takes = iter([long, good, good * 1, good * 1, good * 1, good * 1])  # 첫 번째는 너무 길어서 쓰지 않는다
+        lines = [{"text": "그럼 내일은, 또 두 배다!"}, {"text": "어디서 나요?"}]
+        first = [np.zeros(retake.RATE), np.zeros(retake.RATE)]
+        words = lambda voices, which: {i: "어디서 나요" if i else "그럼 내일은 또 두 배다" if voices[0] is good else "돕비대" for i in which}
+        out = retake.improve(lines, list(first), words, lambda i, text, speed: next(takes), [1.7, 1.7])
+        self.assertIs(out[0], good)
+        self.assertIs(out[1], first[1])
 
 
 if __name__ == "__main__":

@@ -15,20 +15,24 @@ def plain(text):
     return re.sub(r"[^0-9A-Za-z가-힣]", "", text)
 
 
+def hear(model, wav, timing):
+    """완성된 소리에서 대사마다 들린 말을 받아 적는다"""
+    with wave.open(str(wav)) as f:
+        rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2").reshape(-1, f.getnchannels()).mean(1) / 32768
+    for t in timing:
+        clip = sound[int(t["start"] * rate): int((t["start"] + max(t["dur"], t["lead"] + t["voice"] + .1)) * rate)]
+        clip = np.interp(np.arange(0, len(clip) / rate, 1 / 16000), np.arange(len(clip)) / rate, clip).astype("float32")
+        yield "".join(s.text for s in model.transcribe(clip, language="ko", beam_size=5)[0]).strip()
+
+
 def main():
     from faster_whisper import WhisperModel
     episode = json.loads(Path(sys.argv[1]).read_text("utf-8"))
     out = ROOT / "out" / episode["id"]
     timing = json.loads((out / "timing.json").read_text("utf-8"))
-    with wave.open(str(out / "sound.wav")) as f:
-        rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2").reshape(-1, f.getnchannels()).mean(1) / 32768
     model, bad = WhisperModel("medium", compute_type="int8"), 0
-    for line, t in zip([*episode["lines"], episode["end"]], timing):
-        if line.get("silent"):  # 일부러 소리를 뺀 대사
-            continue
-        clip = sound[int(t["start"] * rate): int((t["start"] + t["dur"]) * rate)]
-        clip = np.interp(np.arange(0, len(clip) / rate, 1 / 16000), np.arange(len(clip)) / rate, clip).astype("float32")
-        heard = "".join(s.text for s in model.transcribe(clip, language="ko", beam_size=5)[0]).strip()
+    said_lines = [(line, t) for line, t in zip([*episode["lines"], episode["end"]], timing) if not line.get("silent")]  # 일부러 소리를 뺀 대사는 건너뛴다
+    for (line, _), heard in zip(said_lines, hear(model, out / "sound.wav", [t for _, t in said_lines])):
         score = max(difflib.SequenceMatcher(None, plain(said), plain(heard)).ratio() for said in (line["text"], line.get("say", line["text"])))
         bad += score < .6
         print(f"[발음] {score:.2f} 대본: {line['text']} / 들림: {heard}")

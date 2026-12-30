@@ -66,9 +66,8 @@ jobs:
       - name: 발음 검사 (받아쓰기로 대본과 비교)
         run: |
           pip install -q faster-whisper
-          if python retake.py "episodes/$EPISODE.json"; then  # 안 들리는 대사만 다시 녹음해 시간표부터 새로 짠다
-            rm "out/$EPISODE/timing.json" && python sound.py "episodes/$EPISODE.json" --remix
-          fi
+          cp -r "out/$EPISODE" before  # 안 들리는 대사만 다시 녹음하고, 못 하면 처음 녹음을 쓴다
+          python retake.py "episodes/$EPISODE.json" || cp before/* "out/$EPISODE/"
           for i in 1 2 3; do  # 받아쓰기 모델을 주는 곳이 붐비면 잠시 뒤 다시 한다
             code=0; python listen.py "episodes/$EPISODE.json" || code=$?
             [ $code = 0 ] && exit 0
