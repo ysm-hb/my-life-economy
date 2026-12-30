@@ -284,7 +284,7 @@
   },
   {
    "who": "monster",
-   "text": "돈에 눈이 먼 거지.",
+   "text": "너는 지금, 돈에 눈이 먼 거야.",
    "shot": "giant",
    "on": [
     "starter",
@@ -293,7 +293,8 @@
    ],
    "act": "loom",
    "set": "town",
-   "mood": "evil"
+   "mood": "evil",
+   "speed": 0.9
   },
   {
    "who": "starter",
@@ -315,7 +316,7 @@
   },
   {
    "who": "monster",
-   "text": "예순에 팔았지? 되살 땐 백이야. 직접 찾아.",
+   "text": "예순에 팔았지? 되사려면 백 냥. 직접 찾아.",
    "shot": "close",
    "on": [
     "monster"
