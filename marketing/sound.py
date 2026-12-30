@@ -104,6 +104,8 @@ def effect(kind):
     if kind in ("grow", "shrink"):  # 몸이 커지고 작아지는 소리
         slide = 620 * t if kind == "grow" else -420 * t
         return .17 * np.sin(2 * np.pi * ((300 if kind == "grow" else 620) + slide / 2) * t) * np.sin(np.pi * np.minimum(1, t / .5)) ** .5
+    if kind == "tick":  # 글자가 바닥에 떨어지는 소리
+        return .2 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 45)
     if kind == "jump":  # 뿅
         return .16 * np.sin(2 * np.pi * (380 * t + 700 * t * t)) * np.exp(-t * 7)
     if kind == "big":  # 딩
@@ -177,8 +179,10 @@ def say(tts, text, role, speed=1):
 def speak(lines, cast):
     tts, out = load_tts(), []
     for line in lines:
-        voice = say(tts, line.get("say", line["text"]),  # say: 자막과 다르게 읽을 말 (0원 → 빵 원)
+        voice = None if line.get("silent") else say(tts, line.get("say", line["text"]),  # say: 자막과 다르게 읽을 말 (0원 → 빵 원)
                     cast[line.get("voice_as", line["who"])], line.get("speed", 1))
+        if line.get("silent"):
+            voice = np.zeros(int(RATE * .05))
         out.append(echo(voice) if line.get("echo") else voice)
     return out
 
@@ -195,7 +199,10 @@ def main():
     for i, line in enumerate(lines):
         lead = .5 if line.get("act") == "drop" else .35 if line.get("fade") else .12
         length = len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
-        dur = round(max(1.4, lead + length + .22 + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
+        if line.get("silent"):
+            length = .05
+        gap = 1.9 if line.get("mute") and line["who"] != "narrator" else 0  # 소리 없는 말이 떨어질 틈
+        dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
         timing.append({"start": round(start, 3), "dur": dur, "lead": lead, "voice": round(length, 3)})
         start += dur
     scenes = []
@@ -225,6 +232,14 @@ def main():
             put(sfx, turn, effect("big"))
         if sizes := [v for v in line.get("size", {}).values() if isinstance(v, list)]:
             put(sfx, turn, effect("grow" if sizes[0][1] > sizes[0][0] else "shrink"))
+        if line.get("mute"):  # 떨어진 글자가 바닥에 닿는 소리
+            fall = (.9 if line["who"] == "narrator" else t["lead"] + t["voice"] + .12) + 1.3
+            for k in range(min(4, len(line["mute"]["text"]))):
+                put(sfx, t["start"] + fall + k * .09, effect("tick"))
+        if line.get("reveal"):
+            put(sfx, turn if line.get("view") else t["start"] + t["lead"] + t["voice"] + .2, effect("chest" if line.get("view") else "boom"))
+        if (line.get("umbrella") or {}).get("gone"):
+            put(sfx, turn, effect("jump"))
         if line.get("quiet"):  # 조용한 장면에는 장면 전환 소리를 넣지 않는다
             continue
         put(sfx, t["start"] + (.42 if act == "drop" else 0), effect(act if act in ("drop", "jump") else "cut"))
@@ -239,7 +254,16 @@ def main():
     for t, line in zip(timing, lines):
         if line.get("quiet"):
             soft[int(t["start"] * RATE): int((t["start"] + t["dur"]) * RATE)] = .45
-    back *= smooth(soft, RATE // 2)
+    for t, line in zip(timing, lines):  # 거짓말이 나오는 동안은 음악까지 끊긴다
+        if line.get("mute") and line["who"] != "narrator":
+            soft[int((t["start"] + t["lead"] + t["voice"]) * RATE): int((t["start"] + t["dur"]) * RATE)] = 0
+    back *= smooth(soft, RATE // (8 if any(l.get("mute") for l in lines) else 2))
+    rain = np.zeros(len(back))
+    for t, line in zip(timing, lines):
+        if line.get("rain"):
+            rain[int(t["start"] * RATE): int((t["start"] + t["dur"]) * RATE)] = 1
+    if rain.any():
+        back += smooth(np.random.default_rng(5).normal(0, .06, len(back)), 5) * smooth(rain, RATE // 3)
     mix = (talk + sfx * .8 + back[: len(talk)] * level)[: int(start * RATE)]
     fade = np.ones(len(mix))
     fade[-RATE:] = np.linspace(1, 0, RATE)

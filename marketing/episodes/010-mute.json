@@ -1,0 +1,474 @@
+{
+ "id": "010-mute",
+ "title": "거짓말하면 소리가 안 나는 마을",
+ "ask": "소리가 안 날 걸 알면서도 했던 말, 있으신가요?",
+ "villain": "곱빼기",
+ "summary": "먼저 넣은 사람에게 뒤에 들어온 사람의 돈을 내주는 돌려막기 사기는 처음에는 정말 돈을 돌려주기도 해요. 권하는 사람이 진심이라고 해서 안전하다는 뜻은 아니니, 수익이 어디서 나오는지 먼저 확인하세요.",
+ "todo": "돈을 넣기 전에 수익이 어디서 나오는지 물어보기",
+ "disclaimer": "금융 상식: 돌려막기 사기. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "starter",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 거짓말하면 소리가 안 난다.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "mute": {
+    "who": "starter",
+    "text": "없어요!"
+   },
+   "sack": {
+    "at": "monster",
+    "size": 1.5
+   },
+   "voice_as": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "소리가 안 났네? 그럼, 있는 거네.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "sack": {
+    "at": "monster",
+    "size": 1.5
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "사흘 전. 할머니 밥집이 넘어갈 판이었다.",
+   "shot": "board",
+   "on": [
+    "senior",
+    "starter"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "day",
+   "board": [
+    "사흘 안에",
+    "가겟세 내기",
+    "못 내면 비울 것"
+   ],
+   "fade": "white",
+   "voice_as": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "어제 하나 넣은 분, 오늘 둘 받았어요.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "monster": 0.55
+   },
+   "sack": {
+    "at": "monster",
+    "size": 0.35
+   },
+   "big": "하나가 둘로!"
+  },
+  {
+   "who": "monster",
+   "text": "소리 난 말은, 절대 못 무릅니다.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "monster": 0.55
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "월급을 넣었다. 진짜 두 배가 됐다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "day",
+   "fx": "coins",
+   "heads": {
+    "starter": [
+     "한 달치",
+     "두 달치"
+    ]
+   },
+   "voice_as": "starter"
+  },
+  {
+   "who": "starter",
+   "text": "근데 이 돈, 어디서 나요?",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "think",
+   "set": "town",
+   "mood": "day"
+  },
+  {
+   "who": "monster",
+   "text": "안 보는 게 좋을걸. 알면 거짓말 못 하잖아.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "size": {
+    "monster": 0.7
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 안 봤다. 모르면 거짓말이 아니니까.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "hold": 0.4,
+   "voice_as": "starter"
+  },
+  {
+   "who": "starter",
+   "text": "도윤아, 두 배야! 민재 씨, 두 배예요!",
+   "shot": "wide",
+   "on": [
+    "student",
+    "family",
+    "starter",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "day",
+   "fx": "coins"
+  },
+  {
+   "who": "narrator",
+   "text": "내가 데려올수록, 그놈은 커졌다.",
+   "shot": "monster",
+   "on": [
+    "student",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "monster": [
+     0.6,
+     1
+    ]
+   },
+   "sack": {
+    "at": "monster",
+    "size": [
+     0.5,
+     1.5
+    ]
+   },
+   "voice_as": "starter"
+  },
+  {
+   "who": "narrator",
+   "text": "가겟세가 모였다. 딱 한 번만, 더 넣었다.",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "open": true,
+   "voice_as": "starter"
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아, 내 돈 좀 빼 다오. 급해서 그래.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset"
+  },
+  {
+   "who": "starter",
+   "text": "비었어? 그 두 배가… 뒷사람 돈이었어?",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "sunset",
+   "open": true,
+   "empty": true,
+   "hold": 0.3
+  },
+  {
+   "who": "monster",
+   "text": "난 거짓말 안 했어. 말은 네가 다 했지.",
+   "shot": "giant",
+   "on": [
+    "starter",
+    "midlife",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "starter",
+   "text": "걱정 마세요! 돈은 다…",
+   "shot": "wide",
+   "on": [
+    "student",
+    "family",
+    "starter",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "mute": {
+    "who": "starter",
+    "text": "있어요"
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아. 왜 소리가 안 나?",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "speed": 0.92,
+   "hold": 0.5,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "저, 안 보고 말했어요. 상자, 비었어요.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "kneel": "starter",
+   "tear": true,
+   "speed": 0.92
+  },
+  {
+   "who": "senior",
+   "text": "이건 그놈한테, 입도 뻥긋 마라.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "starter"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "night",
+   "box": true
+  },
+  {
+   "who": "monster",
+   "text": "비켜. 근데 할멈, 진짜 남은 거 없어?",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "mute": {
+    "who": "starter",
+    "text": "없어요!"
+   },
+   "sack": {
+    "at": "monster",
+    "size": 1.5
+   }
+  },
+  {
+   "who": "monster",
+   "text": "소리가 안 났네? 그럼, 있는 거네.",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "calm": "senior",
+   "sack": {
+    "at": "monster",
+    "size": 1.5
+   },
+   "box": true
+  },
+  {
+   "who": "senior",
+   "text": "내 전 재산이다. 네 자루랑 바꾸자.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "evil",
+   "big": "내 전 재산이다"
+  },
+  {
+   "who": "monster",
+   "text": "소리 났다! 좋아, 바꿨어!",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "senior",
+   "text": "안 보는 게 좋을걸.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "evil",
+   "sack": {
+    "at": "ground",
+    "size": 1.3
+   },
+   "speed": 0.9
+  },
+  {
+   "who": "monster",
+   "text": "죄다 꼬맹이 사진이잖아! 전 재산이라며!",
+   "shot": "chest",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "mood": "evil",
+   "open": true,
+   "empty": true,
+   "photos": true,
+   "hold": 0.6
+  },
+  {
+   "who": "senior",
+   "text": "그래. 그게, 내 전 재산이다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "speed": 0.86,
+   "hold": 0.9,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "소리 났지? 못 물러. 말은 네가 다 했잖아.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "cry",
+   "set": "town",
+   "mood": "sunset",
+   "size": {
+    "monster": [
+     1.1,
+     0.85
+    ]
+   }
+  },
+  {
+   "who": "starter",
+   "text": "넣은 만큼도 모자라요… 할머니, 나 밉죠?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "sunset",
+   "tear": true,
+   "speed": 0.9,
+   "hold": 0.3
+  },
+  {
+   "who": "senior",
+   "text": "그럼, 밉지.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "mute": {
+    "who": "senior",
+    "text": "그럼, 밉지"
+   },
+   "silent": true,
+   "hold": 1.8,
+   "quiet": true
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

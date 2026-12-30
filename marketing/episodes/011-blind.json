@@ -1,0 +1,461 @@
+{
+ "id": "011-blind",
+ "title": "보상금이 먼저 오는 마을",
+ "ask": "바쁘다는 말로 못 보고 지나친 사람, 떠오르시나요?",
+ "villain": "값쟁이",
+ "villain_color": [
+  "#5b45b8",
+  "#33246f"
+ ],
+ "viewer": "starter",
+ "summary": "돈이 급하면 당장 모자란 액수에만 정신이 쏠려 다른 중요한 것을 놓치기 쉬워요. 쉽게 들어오는 돈일수록 대신 무엇을 내주는지 받기 전에 확인하세요.",
+ "todo": "서두르라는 돈 앞에서는 무엇을 내주는지 먼저 적어 보기",
+ "disclaimer": "금융 상식: 급할 때의 돈 판단. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "starter",
+  "act": "stun"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 잃어버리기도 전에 보상금부터 온다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "day",
+   "umbrella": {
+    "who": "starter",
+    "gone": true
+   },
+   "view": true,
+   "voice_as": "starter"
+  },
+  {
+   "who": "starter",
+   "text": "어? 우산이 없어졌네. 대신 열 냥!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "starter": "10냥"
+   }
+  },
+  {
+   "who": "student",
+   "text": "누나, 우산 여기… 오늘 비 온대.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "day",
+   "umbrella": {
+    "who": "student"
+   },
+   "away": "starter",
+   "heads": {
+    "starter": "10냥"
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "백 냥 못 내면, 오늘 가게 뺏긴다.",
+   "shot": "board",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "day",
+   "board": [
+    "해 질 때까지",
+    "백 냥",
+    "못 내면 비울 것"
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "값쟁이님, 저 더 잃어버려도 돼요!",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "bank",
+   "mood": "evil",
+   "size": {
+    "monster": 0.7
+   },
+   "heads": {
+    "starter": "10냥"
+   }
+  },
+  {
+   "who": "monster",
+   "text": "뭐가 없어질지는 안 알려 준다. 그래도 받을래?",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "mood": "evil",
+   "size": {
+    "monster": 0.8
+   }
+  },
+  {
+   "who": "starter",
+   "text": "물건이야 다시 사면 되죠!",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "bank",
+   "mood": "evil",
+   "open": true,
+   "heads": {
+    "starter": [
+     "10냥",
+     "40냥"
+    ]
+   }
+  },
+  {
+   "who": "starter",
+   "text": "서른 냥! 이번엔 없어진 것도 없네?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "jump",
+   "set": "market",
+   "mood": "day",
+   "heads": {
+    "starter": "40냥"
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "다녀왔다. 밥은 먹었냐.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "idle",
+   "set": "market",
+   "mood": "day",
+   "away": "starter",
+   "heads": {
+    "starter": "40냥"
+   },
+   "hold": 0.3
+  },
+  {
+   "who": "starter",
+   "text": "예순 냥… 예순 냥만 더!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "starter": "40냥"
+   }
+  },
+  {
+   "who": "starter",
+   "text": "제일 큰 상자로 주세요!",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "bank",
+   "mood": "evil",
+   "open": true,
+   "heads": {
+    "starter": [
+     "40냥",
+     "100냥"
+    ]
+   }
+  },
+  {
+   "who": "starter",
+   "text": "백 냥 다 모았다! 이제 가게는 안 뺏겨!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "starter": "100냥"
+   }
+  },
+  {
+   "who": "family",
+   "text": "저기요, 우리 아기 못 보셨어요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "sunset",
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "지금… 안고 계시잖아요.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "hold": 0.5,
+   "quiet": true
+  },
+  {
+   "who": "family",
+   "text": "그쪽 동생은, 왜 옆에서 울어요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "sunset",
+   "quiet": true,
+   "speed": 0.93
+  },
+  {
+   "who": "starter",
+   "text": "도윤이요? 여기 아무도 없는데요.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "reveal": "student",
+   "crier": "student",
+   "hold": 2,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "없어진 게 아니라… 나만 못 보는 거야?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "tear": true
+  },
+  {
+   "who": "monster",
+   "text": "돈에 눈이 먼 거지.",
+   "shot": "giant",
+   "on": [
+    "starter",
+    "family",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "starter",
+   "text": "가게 도로 가져가요. 내 동생 돌려줘요!",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "evil",
+   "heads": {
+    "starter": [
+     "100냥",
+     "0냥"
+    ]
+   }
+  },
+  {
+   "who": "monster",
+   "text": "예순에 팔았지? 되살 땐 백이야. 직접 찾아.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "student",
+   "text": "누나! 나 여기 있다고! 바로 앞에!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night",
+   "rain": true,
+   "umbrella": {
+    "who": "student",
+    "open": true
+   },
+   "tear": true
+  },
+  {
+   "who": "starter",
+   "text": "…왜 저기만 비가 안 오지?",
+   "shot": "dry",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "mood": "night",
+   "rain": true,
+   "view": true,
+   "speed": 0.88,
+   "hold": 1.0,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "저기! 우산 든 애, 내 동생이에요!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night",
+   "rain": true,
+   "view": true,
+   "reveal": "student",
+   "umbrella": {
+    "who": "student",
+    "open": true
+   }
+  },
+  {
+   "who": "student",
+   "text": "누나… 이제 나 보여?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "rain": true,
+   "umbrella": {
+    "who": "student",
+    "open": true
+   },
+   "speed": 0.9,
+   "hold": 0.8,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "근데 두 번째 상자는… 뭐였지?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "night",
+   "fade": "black"
+  },
+  {
+   "who": "starter",
+   "text": "아빠는, 왜 이렇게 늦어?",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife",
+    "student"
+   ],
+   "act": "idle",
+   "set": "home",
+   "mood": "night",
+   "bowls": 3,
+   "reveal": "midlife",
+   "hold": 2,
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아. 아빠, 아까부터 여기 있다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "tear": true,
+   "speed": 0.88,
+   "hold": 0.8,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "…아빠?",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "night",
+   "bowls": 2,
+   "ghost": [
+    "midlife"
+   ],
+   "view": true,
+   "floatspoon": true,
+   "hold": 2,
+   "quiet": true
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

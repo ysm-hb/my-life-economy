@@ -166,6 +166,16 @@ function writeLetter(rows, k) { // 글씨가 써지듯 나타난다
   const c = lc.getContext('2d'); c.fillStyle = '#f8ecd0'; c.fillRect(0, 0, 1100, 1300); c.strokeStyle = '#d9c49a'; c.lineWidth = 3; for (let y = 330; y < 1200; y += 150) { c.beginPath(); c.moveTo(90, y); c.lineTo(1010, y); c.stroke(); } c.fillStyle = '#5b3b2a'; c.textBaseline = 'alphabetic'; let left = Math.floor(rows.join('').length * k);
   rows.forEach((r, i) => { const last = i === rows.length - 1; c.font = '92px Jua'; c.textAlign = last ? 'right' : 'left'; c.fillText(r.slice(0, Math.max(0, left)), last ? 1000 : 100, 310 + i * 150 + (last ? 150 : 0)); left -= r.length; }); lt.needsUpdate = true;
 }
+// ---- 소품: 돈자루, 어릴 적 사진, 노란 우산, 비
+const sack = new THREE.Group(); scene.add(sack); box(1.9, 1.7, 1.5, '#c99f62', 0, .9, 0, sack, { r: .5, line: .07 }); box(.7, .5, .6, '#c99f62', 0, 1.95, 0, sack, { r: .18, line: .06 }); box(.86, .16, .76, '#7d4f2c', 0, 1.76, 0, sack, { r: .07 }); { const m = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .1, 28), mat(GOLD)); m.rotation.x = Math.PI / 2; m.position.set(0, .95, .78); sack.add(m); box(.3, .1, .06, INK, 0, .95, .85, sack, { r: .02 }); }
+const photos = [...Array(6)].map(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 360; const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.5), new THREE.MeshBasicMaterial({ map: x, side: THREE.DoubleSide })); m.c = c; scene.add(m); return m; });
+function printPhotos() { // 이마에 동전 구멍이 있는 꼬마 수빈
+  photos.forEach((m, i) => { const g = m.c.getContext('2d'), d = cast.starter; g.fillStyle = '#fff'; g.fillRect(0, 0, 300, 360); g.fillStyle = ['#bfe7ff', '#ffe3a3', '#ffd0d8', '#d3f0c8'][i % 4]; g.fillRect(18, 18, 264, 270); g.fillStyle = d.body; g.beginPath(); g.roundRect(100, 232, 100, 56, 14); g.fill(); g.fillStyle = d.hair; g.beginPath(); g.roundRect(56, 52, 188, 176, 34); g.fill(); g.fillStyle = d.skin; g.beginPath(); g.roundRect(72, 88, 156, 146, 28); g.fill(); g.fillStyle = GOLD; g.fillRect(126, 66, 48, 9); g.drawImage(face('p', ['happy', 'open', 'blink', 'wide'][i % 4], [3, 2, 0, 1][i % 4], 'up').image, 78, 88, 144, 144); m.material.map.needsUpdate = true; });
+}
+const umbrella = new THREE.Group(), closed = new THREE.Group(), opened = new THREE.Group(); scene.add(umbrella); umbrella.add(closed, opened); box(.1, 1.5, .1, '#94623c', 0, .3, 0, closed, { r: .03, line: .035 }); box(.3, 1.05, .3, '#ffd23a', 0, .75, 0, closed, { r: .12, line: .045 }); box(.09, 2.9, .09, '#94623c', 0, .75, 0, opened, { r: .03, line: .035 });
+for (const [r, h, m] of [[1.94, .98, outline], [1.86, .88, mat('#ffd23a')]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), m); c.position.y = 2.35; c.castShadow = m !== outline; opened.add(c); }
+const drops = [...Array(130)].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(.035, .62, .035), new THREE.MeshBasicMaterial({ color: '#cfe6ff', transparent: true, opacity: .75 })); scene.add(m); return m; });
+const wet = new THREE.Mesh(new THREE.RingGeometry(1.5, 16, 48), new THREE.MeshBasicMaterial({ color: '#1f2c57', transparent: true, opacity: .62, depthWrite: false })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, .14, 1.6); scene.add(wet);
 const torch = new THREE.SpotLight('#fff2b8', 0, 30, .3, .5, .6); scene.add(torch, torch.target);
 // 떨어지는 동전과 색종이
 const coins = [...Array(26)].map((_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .07, 18), i % 2 ? mat(GOLD) : mat('#ffb52e')); m.castShadow = true; scene.add(m); return m; });
@@ -177,9 +187,9 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - 
 const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
 
 window.setup = async (episode, castData, times) => {
-  ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; timing = times;
-  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 →0123456789');
-  actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster);
+  ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
+  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
+  actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos();
 };
 
 // 연기: 대사마다 정한 동작(act)과 듣는 사람의 반응
@@ -204,13 +214,14 @@ function pose(p, line, t, dur, i, voiceEnd) {
     if (act === 'run') { legs.forEach((l, k) => l.rotation.x = Math.sin(t * 17 + k * Math.PI)); arms.forEach((a, k) => a.rotation.x = Math.sin(t * 17 + k * Math.PI + Math.PI) * 1.2); g.position.y = Math.abs(Math.sin(t * 17)) * .15; body.rotation.x = .14; }
     if (['idle', 'talk'].includes(act)) { arms[1].rotation.set(-.9 + Math.sin(t * 7) * .35, 0, .2); head.rotation.x = Math.sin(t * 11) * .045; }
   } else if (act !== 'wave') { // 듣는 사람
-    const scared = line.on.includes('monster') && (act !== 'drop' || t > .4);
+    const scared = line.calm !== p.id && line.on.includes('monster') && (act !== 'drop' || t > .4);
     if (scared) { eyes = 'wide'; brow = 'sad'; mouth = act === 'drop' ? 2 : 4; body.rotation.x = -.12; body.position.x = Math.sin(t * 46) * .022; if (act === 'drop') { g.position.y = Math.sin(clamp((t - .42) / .35) * Math.PI) * .7; both(0, 2.3); } else both(-1.3, -.25); }
     else if (act === 'shake') { eyes = 'open'; brow = 'sad'; mouth = t > .5 ? 4 : 0; } else if (act === 'jump') { eyes = 'flat'; mouth = 5; } else head.rotation.y = (i ? -1 : 1) * .12;
   }
   if (act === 'look') { g.rotation.y = Math.PI + (i ? -.3 : .3); head.rotation.x = -.12; }
   if (act === 'wave') { arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9 + i) * .35); eyes = 'happy'; mouth = 3; brow = 'up'; g.position.y = Math.abs(Math.sin(t * 4.5 + i * .8)) * .2; }
-  if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
+  const hush = muteStart(line, voiceEnd); if (line.mute?.who === p.id && t > hush && t < hush + 1) { mouth = [2, 1, 2, 0][Math.floor((t - hush) * 9) % 4]; eyes = act === 'warm' ? 'happy' : 'open'; brow = act === 'warm' ? 'mad' : 'sad'; }
+  else if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
   if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
   if (!mon && act === 'stun') { eyes = 'wide'; brow = 'up'; if (!talking) mouth = 1; both(-.35, .15); } // 숨이 멎은 얼굴
@@ -219,6 +230,10 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
   if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
   p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow); p.face.material.needsUpdate = true;
+  if (talking && mouth === 0 && !mon && (act === 'stun' || ['night', 'evil'].includes(line.mood))) mouth = 5;
+  if (line.crier === p.id) { eyes = 'blink'; brow = 'sad'; mouth = Math.sin(t * 9) > 0 ? 2 : 4; head.rotation.x = .1; body.position.x = Math.sin(t * 24) * .015; }
+  p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow);
+  if (line.away === p.id) { g.rotation.y = i ? 1.25 : -1.25; head.rotation.x = .1; }
   if (p.baby) { p.baby.rotation.z = Math.sin(t * 3.7) * .14; p.baby.position.y = 1.42 + Math.abs(Math.sin(t * 3.7)) * .05; }
 }
 const tear = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 12), new THREE.MeshBasicMaterial({ color: '#8fdcff' })); tear.scale.set(1, 1.35, .6); tear.add(new THREE.Mesh(new THREE.SphereGeometry(.088, 14, 12), new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }))); scene.add(tear);
@@ -242,6 +257,29 @@ function rays(t) { ctx.save(); ctx.translate(W / 2, H * .5); ctx.rotate(t * .12)
 // 이 마을의 규칙을 몸에 보이게 하는 장치. size: {"midlife": [1, .8]}처럼 작아지거나 커진다. heads: {"student": ["0원", "3만"]}처럼 머리 위에 글자가 뜬다.
 const CHANGE = .45;
 function sizeOf(line, id, t, dur) { const s = line.size?.[id] ?? 1; if (!Array.isArray(s)) return s; const k = clamp((t / dur - CHANGE) / .16); return s[0] + (s[1] - s[0]) * (1 - (1 - k) ** 3) + Math.sin(k * Math.PI * 3) * .05 * (1 - k) * (k > 0); }
+// 소리 없는 거짓말: mute {"who","text"}는 입만 움직이고 글자가 부서져 떨어진다. reveal은 수빈 눈에 안 보이던 사람이 드러나는 순간이다. (sound.py와 같은 때)
+const muteStart = (line, voiceEnd) => line.who === 'narrator' ? .9 : voiceEnd + .12;
+const revealAt = (line, dur, voiceEnd) => line.view ? dur * CHANGE : voiceEnd + .2;
+function drawMute(line, t, voiceEnd) {
+  const q = t - muteStart(line, voiceEnd); if (q < 0) return; const text = line.mute.text, y = line.shot === 'close' || line.shot === 'pair' ? 360 : 640, size = 190; center(); ctx.font = `${size}px Jua`; const full = ctx.measureText(text).width, zoom = Math.min(1, 900 / full); let x = W / 2 - full * zoom / 2;
+  if (q < 1.1) { const k = pop(q / .2); ctx.save(); ctx.translate(W / 2, y - 175); ctx.scale(k, k); pill(-62, -52, 124, 104, 30, INK, '#fff'); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-34, -13); ctx.lineTo(-18, -13); ctx.lineTo(4, -31); ctx.lineTo(4, 31); ctx.lineTo(-18, 13); ctx.lineTo(-34, 13); ctx.fill(); ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.strokeStyle = RED; ctx.beginPath(); ctx.moveTo(17, -14); ctx.lineTo(41, 14); ctx.moveTo(41, -14); ctx.lineTo(17, 14); ctx.stroke(); ctx.restore(); }
+  [...text].forEach((ch, i) => { ctx.font = `${size * zoom}px Jua`; const w = ctx.measureText(ch).width, f = Math.max(0, q - .75 - i * .09), floor = 1215 - y, fall = Math.min(floor, 2300 * f * f), landed = fall >= floor; ctx.save(); ctx.translate(x + w / 2, y + fall); ctx.rotate((rnd(i + 3) - .5) * 1.7 * Math.min(1, f * 2)); const k = pop((q - i * .04) / .2); ctx.scale(k, k); ctx.globalAlpha = landed ? .92 : 1; outlined(ch, 0, 0, '#b9bccb', 24); if (ch.trim() && !/[.,!?…]/.test(ch) && q > .4) { ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-w * .12, -size * .42 * zoom); ctx.lineTo(w * .1, -size * .12 * zoom); ctx.lineTo(-w * .1, size * .1 * zoom); ctx.lineTo(w * .08, size * .4 * zoom); ctx.stroke(); } ctx.restore(); x += w; });
+}
+function drawView(line, idx, t, dur, voiceEnd) { // 누구의 눈으로 보는 화면인지 늘 알려 준다
+  const turned = line.reveal && t >= revealAt(line, dur, voiceEnd), hers = line.view || (line.reveal && !turned);
+  if (hers) { ctx.fillStyle = '#3f6fd02e'; ctx.fillRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .45, H * .24, W / 2, H * .45, H * .62); g.addColorStop(0, '#0000'); g.addColorStop(1, '#16306ee6'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (turned && !line.view) { const f = 1 - clamp((t - revealAt(line, dur, voiceEnd)) / .25); if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
+  const label = hers ? `${cast[ep.viewer ?? 'starter'].name.slice(1)} 눈에는` : '실제로는'; center(); ctx.font = '60px Jua'; const w = ctx.measureText(label).width + 84; const up = idx ? 0 : -66; pill(W / 2 - w / 2, 96 + up, w, 104, 52, hers ? '#2f56b0' : GOLD, '#fff'); ctx.fillStyle = hers ? '#fff' : INK; ctx.fillText(label, W / 2, 150 + up);
+}
+function props(line, idx, t, dur, voiceEnd) {
+  const s = line.sack; sack.visible = !!s; if (s) { const v = Array.isArray(s.size) ? s.size[0] + (s.size[1] - s.size[0]) * ease((t / dur - CHANGE) / .2) : s.size; sack.scale.setScalar(v); const m = actors.monster.g; if (s.at === 'monster') { sack.position.set(m.position.x - .9 * m.scale.x, m.position.y + 1.7 * m.scale.x, m.position.z - 1.5 * m.scale.x - v * .4); sack.rotation.set(-.12, 0, .16); } else { sack.position.set(line.shot === 'close' ? 1.7 : 0, 0, line.shot === 'close' ? -.9 : -1.7); sack.rotation.set(0, -.2, 0); } }
+  if (line.box) { chest.visible = true; gold.visible = false; glow.intensity = 0; lid.rotation.x = 0; chest.scale.setScalar(line.shot === 'monster' ? .52 : .62); chest.position.set(line.shot === 'monster' ? -.35 : 0, 0, line.shot === 'monster' ? 2.5 : 2.1); chest.rotation.y = -.15; } else chest.scale.setScalar(1);
+  photos.forEach((m, i) => { m.visible = !!line.photos; const k = ease((t - .45 - i * .13) / .9); m.position.set((i % 3 - 1) * 1.12 * k, 1.1 + k * (i < 3 ? 1.3 : 2.6) + Math.sin(t * 1.6 + i) * .06, 1.4 + k * .5); m.rotation.set(0, (1 - k) * 5, (rnd(i + 2) - .5) * .4); m.scale.setScalar(Math.max(.001, k * .8)); });
+  const u = line.umbrella, a = u && actors[u.who]; umbrella.visible = !!a && a.g.visible && !(u.gone && t > dur * CHANGE);
+  if (umbrella.visible) { const right = u.who === line.on[0] ? 1 : -1; /* 두 사람 사이에 든다 */ opened.visible = !!u.open; closed.visible = !u.open; umbrella.position.set(a.g.position.x + right * (u.open ? .78 : .98), a.g.position.y + (u.open ? 1.75 : 1.15), a.g.position.z + .55); umbrella.rotation.set(0, 0, u.open ? 0 : -.25 * right); a.arms[right > 0 ? 1 : 0].rotation.set(-1.15, 0, .25 * right); }
+  const dry = line.shot === 'dry'; wet.visible = dry; drops.forEach((d, i) => { d.visible = !!line.rain; if (!line.rain) return; const q = (t * (1.25 + rnd(i) * .5) + rnd(i + 40)) % 1, x = (rnd(i + 9) - .5) * 11, z = (rnd(i + 20) - .5) * 11 + 1; d.position.set(x, 8.6 - q * 8.6, z); if ((dry && Math.hypot(x, z - 1.6) < 1.75) || (u?.open && umbrella.visible && Math.hypot(x - umbrella.position.x, z - umbrella.position.z) < 1.95 && d.position.y < 4.2)) d.visible = false; });
+  if (line.floatspoon) { const sp = spoons[0], k = ease((t - .35) / .8); sp.visible = true; sp.position.set(1, 1.5 + k * .85 + Math.sin(t * 5) * .05, .1); sp.rotation.z = -.5 + Math.sin(t * 3) * .15; sp.scale.setScalar(1); }
+}
 const spot = new THREE.Vector3();
 function drawHeads(line, t, dur) {
   for (const [id, value] of Object.entries(line.heads ?? {})) {
@@ -258,15 +296,16 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst);
   const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
   burst ? rays(t) : sky(mood, global, inside);
-  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (line.kneel === id) { a.legs.forEach(l => { l.rotation.x = 1.35; l.position.z = -.1; }); a.g.position.y = -.62 * ease((t - .2) / .8); } };
+  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = !(line.ghost?.includes(id) || (line.reveal === id && t < revealAt(line, dur, voiceEnd))); pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (line.kneel === id) { a.legs.forEach(l => { l.rotation.x = 1.35; l.position.z = -.1; }); a.g.position.y = -.62 * ease((t - .2) / .8); } };
   const small = Math.min(1, ...on.map(id => sizeOf(line, id, t, dur))), low = (1 - small) * .75; // 작아진 인물이 자막에 가리지 않게 카메라를 낮춘다
   const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
+  else if (line.shot === 'dry') { look(drift * .8, 7.4 - push * .6, 14 - push * 2.4, 0, .4, 1.6); }
   else if (line.shot === 'letter') { letter.visible = true; letter.position.set(0, 3.1, 1.5); letter.rotation.set(-.06, drift * .14, -.04 + drift * .03); writeLetter(line.letter, clamp((t - .2) / (dur * .72))); look(0, 3.1, 14.4 - push * 1.2, 0, 2.45, 0); }
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }
   else if (line.shot === 'table') { const n = line.bowls ?? 1, feast = !!line.spoons; table.visible = true; table.position.set(0, 0, 2.6); bowls.forEach((b, i) => { b.visible = i < n; const k = n > 1 ? pop((t - .15 - i * .16) / .25) : 1; b.scale.setScalar(Math.max(.001, k * (n > 1 ? .8 : feast ? 1.05 : 1.45))); b.position.set((i - (n - 1) / 2) * .98 + (line.slide ? -1 + 1.9 * ease((t - .9) / 1.3) : 0), 1.16, 0); }); spoons.forEach((s, i) => { s.visible = feast; const a = pop((t - .3 - i * .22) / .25); s.position.set((i - 2) * .17, 1.55 + (1 - a) * 1.6, .05); s.rotation.z = -(i - 2) * .3; s.scale.setScalar(Math.max(.001, clamp(a) * .72)); }); steam.forEach((s, i) => { const q = (t * .5 + i / 9) % 1; s.position.set((i % 3 - 1) * .35 * (n > 1 ? 4 : 1) + Math.sin(q * 5 + i) * .12 + (line.slide ? bowls[0].position.x : 0), 1.9 + q * 1.5, 0); s.material.opacity = .32 * (1 - q); s.scale.setScalar(.7 + q); });
-    const many = on.length > 3; on.forEach((id, i) => { const k = i - (on.length - 1) / 2, back = many && i % 2; put(id, k * (many ? (back ? 1.3 : 1.12) : 1.95), back ? -.9 : .7, -k * .1); if (back) actors[id].g.position.y += 1.25; else if (many) actors[id].g.position.y += .35; }); look(drift * 1.1 * side, many ? 5.2 : 3.3, (many ? 20 : 14.6) - push * 1.6, 0, many ? 2.5 : 2.2, 0); }
+    const many = on.length > 3; on.forEach((id, i) => { const k = i - (on.length - 1) / 2, back = many && i % 2; put(id, k * (many ? (back ? 1.3 : 1.12) : on.length === 3 ? 1.5 : 1.95), back ? -.9 : .7, -k * .1); if (back) actors[id].g.position.y += 1.25; else if (many) actors[id].g.position.y += .35; }); look(drift * 1.1 * side, many ? 5.2 : 3.3, (many ? 20 : 14.6) - push * 1.6, 0, many ? 2.5 : 2.2, 0); }
   else if (line.shot === 'search') { on.forEach((id, i) => { put(id, (i ? 1.15 : -1.15) + Math.sin(t * 1.4 + i) * .35, i ? .2 : 1.2, Math.sin(t * 1.4 + i * 2) * .7, .95); actors[id].arms[1].rotation.set(-1.5, 0, 0); }); torch.intensity = 48; torch.position.set(Math.sin(t * 1.4) * .4, 3.2, 6.5); torch.target.position.set(Math.sin(t * 1.9) * 2.6, 2 + Math.cos(t * 1.3) * .6, -2); look(drift * 1.6 * side, 2.6, 13.2 - push * 1.3, 0, 2.1, 0); }
   else if (line.shot === 'wide') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2, back = i % 2; put(id, k * (n > 3 ? (back ? 1.3 : 1.12) : 1.9), n > 3 && back ? -1 : 1.7, -k * .06); if (n > 3 && back) actors[id].g.position.y += 1.05; }); if (n > 3) riser.visible = true; look(drift * 1 * side, 3.7, 20.4 - push * 1.6, 0, 2.6, 0); }
   else if (line.shot === 'monster') { const hero = on.find(x => x !== 'monster'); put('monster', .85, -1.3, -.14, 1.2); if (hero) put(hero, -1.35, 2.1, line.act === 'drop' ? .2 : .5, .8); const hit = line.act === 'drop' && t > .42 ? Math.exp(-(t - .42) * 5) * .4 : 0; look(-.7 + drift * .6, 1.75, 13.2 - push * 1.1, .12, 2.45, 0, hit, t); }
@@ -276,9 +315,10 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
-  tear.visible = !!line.tear && t > .5; if (tear.visible) { const h = actors[line.who].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); }
+  const weeper = line.crier ?? line.who; tear.visible = !!(line.tear || line.crier) && t > .5; if (tear.visible) { const h = actors[weeper].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); }
   counter.visible = !!line.counter;
   drawPets(line, t, dur, line.shot !== 'pets');
+  props(line, idx, t, dur, voiceEnd);
   // 촬영감독: 기본 움직임 위에 얹는 카메라 연출
   if (line.cam === 'low') { cam.position.y = Math.max(.7, cam.position.y - 1.4); cam.lookAt(0, 2.5, 0); }
   if (line.cam === 'pull') { cam.position.z += push * 3.4; }
@@ -290,7 +330,9 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (line.mood === 'flashback') { ctx.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const n = i + Math.floor(t * 12) * 31; ctx.globalAlpha = .25; ctx.fillRect(rnd(n) * W, rnd(n + 5) * H, 3, 3 + rnd(n + 9) * 22); } ctx.globalAlpha = 1; }
   if (line.mood === 'sunset' || line.shot === 'chest') { for (let i = 0; i < 22; i++) { ctx.globalAlpha = .25 + .3 * Math.sin(t * 2 + i * 1.7); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc((rnd(i + 3) * W + Math.sin(t + i) * 30), (rnd(i + 60) * H - t * 40 * (1 + rnd(i)) + H * 2) % H, 4 + rnd(i + 8) * 6, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
   if (line.fade && t < .4) { ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = line.fade === 'white' ? '#fff' : '#05060f'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (line.view || line.reveal) drawView(line, idx, t, dur, voiceEnd);
   if (line.heads) drawHeads(line, t, dur);
+  if (line.mute) drawMute(line, t, voiceEnd);
   if (line.act === 'drop' && t > .4 && t < .5) { ctx.fillStyle = '#ffffff99'; ctx.fillRect(0, 0, W, H); }
 }
 
@@ -306,6 +348,7 @@ function captions(line, t, idx, time) {
   center();
   if (idx === 0) title(ep.lines[0].shot === 'chest' ? 330 : 300, 1 + .06 * Math.exp(-t * 6));
   if (line.big) { const k = pop((t - .35) / .28); if (k > 0) { const s = fit(line.big, 92, 850), w = ctx.measureText(line.big).width + 90; ctx.save(); ctx.translate(W / 2, 350); ctx.rotate(-.03 + Math.sin(t * 3) * .006); ctx.scale(k, k); pill(-w / 2 + 8, -s * .82 + 12, w, s * 1.68, 30, INK); pill(-w / 2, -s * .82, w, s * 1.68, 30, RED, '#fff'); ctx.fillStyle = '#fff'; ctx.fillText(line.big, 0, 5); ctx.restore(); } }
+  if (line.silent) return;
   const who = cast[line.who], rows = wrap(line.text, 80, 850), top = 1450 - (rows.length - 1) * 100;
   if (who.name) { const label = who.stage ? `${who.name} · ${who.stage}` : who.name; ctx.font = '42px Jua'; const w = ctx.measureText(label).width + 56; pill(W / 2 - w / 2, top - 126, w, 70, 35, line.who === 'monster' ? RED : who.tag ?? who.body, '#fff'); ctx.fillStyle = '#fff'; ctx.fillText(label, W / 2, top - 89); }
   // 말하는 만큼 단어가 차례로 노랗게 켜진다

@@ -5,7 +5,7 @@ from newsroom import fact_desk
 from newsroom.checks import BANNED, BANNED_PRODUCT, PRODUCT, unsupported_numbers
 
 PEOPLE = ["student", "starter", "family", "midlife", "senior"]
-SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search", "pets"]
+SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search", "pets", "dry"]
 MOODS = ["day", "night", "sunset", "flashback", "evil"]
 CAMS = ["low", "pull", "crane", "creep"]
 SETS = ["town", "office", "home", "market", "bank"]
@@ -36,8 +36,8 @@ def check(ep, original, knowledge=False):
     text("villain", ep.get("villain"), 2, 10)
     text("ask", ep.get("ask", "여러분은 어떠세요?"), 6, 60)
     lines = ep["lines"]
-    if not 10 <= len(lines) <= 20:
-        problems.append("lines: 10~20개여야 합니다")
+    if not 10 <= len(lines) <= 30:
+        problems.append("lines: 10~30개여야 합니다")
     for i, line in enumerate(lines):
         at = f"lines[{i}]"
         if not isinstance(line, dict):
@@ -51,16 +51,16 @@ def check(ep, original, knowledge=False):
         if "small" in line:
             text(at + ".small", line["small"], 5, 45)
         on, who, shot, act = line.get("on"), line.get("who"), line.get("shot"), line.get("act")
-        if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter", "pets")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
+        if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter", "pets", "dry")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
             problems.append(at + ".on: 등장인물이 잘못됐습니다")
             continue
-        if who != "narrator" and who not in on and not (shot == "letter" and who in PEOPLE):
+        if who != "narrator" and who not in on and not (shot in ("letter", "dry", "chest") and who in PEOPLE + ["monster"]):
             problems.append(at + ".who: 말하는 인물이 화면에 없습니다")
         if shot not in SHOTS or line.get("set") not in SETS or act not in ACTS:
             problems.append(at + ": shot, set, act 중 없는 값이 있습니다")
         if (shot in ("monster", "giant") and "monster" not in on) or ("monster" in on and shot not in ("monster", "giant", "close")) or (act in ("drop", "loom", "cry") and "monster" not in on):
             problems.append(at + ": 악당은 monster, giant, close 화면에만 나오고 drop, loom, cry는 악당이 있어야 합니다")
-        if (shot in ("monster", "pair", "board", "search") and len(on) != 2) or (shot == "giant" and len(on) != 3) or (shot == "close" and len(on) > 2) or (shot == "chest" and len(on) > 2) or (shot == "letter" and on):
+        if (shot in ("monster", "pair", "board", "search") and len(on) != 2) or (shot == "giant" and len(on) != 3) or (shot == "close" and len(on) > 2) or (shot == "chest" and len(on) > 2) or (shot in ("letter", "dry") and on):
             problems.append(at + ": 화면에 맞지 않는 인원입니다")
         for key, allowed in (("mood", MOODS), ("cam", CAMS), ("fade", ["black", "white"])):
             if key in line and line[key] not in allowed:
@@ -69,7 +69,7 @@ def check(ep, original, knowledge=False):
             problems.append(at + ".voice_as: 등장인물이 아닙니다")
         if (line.get("tear") and who not in PEOPLE) or ("speed" in line and (type(line["speed"]) not in (int, float) or not .8 <= line["speed"] <= 1.2)):
             problems.append(at + ": tear는 말하는 사람에게만, speed는 0.8~1.2입니다")
-        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet", "empty", "counter")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
+        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet", "empty", "counter", "silent", "view", "rain", "box", "photos", "floatspoon")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
             problems.append(at + ": open, spoons, tear, slide, echo, quiet, empty는 true/false, bowls는 1~5, hold는 0~2입니다")
         pets = line.get("pets")
         if (shot == "pets" and not pets) or (pets is not None and (type(pets) is not int or not 1 <= pets <= 28)) or line.get("petact", "pop") not in ("pop", "hungry", "leave") or type(line.get("tag", True)) is not bool or (shot == "pets" and len(on) > 2):
@@ -82,6 +82,17 @@ def check(ep, original, knowledge=False):
             problems.append(at + ".heads: 화면에 있는 인물의 머리 위에 띄울 1~8자 글이거나 [처음, 나중]입니다")
         if line.get("kneel", on[0] if on else None) not in (on or [None]):
             problems.append(at + ".kneel: 화면에 있는 인물이어야 합니다")
+        mute, umbrella, sack = line.get("mute"), line.get("umbrella"), line.get("sack")
+        if mute is not None and (not isinstance(mute, dict) or mute.get("who") not in on or not isinstance(mute.get("text"), str) or not 2 <= len(mute["text"]) <= 8):
+            problems.append(at + ".mute: 화면에 있는 사람(who)과 2~8자 글(text)이어야 합니다")
+        if line.get("silent") and not mute:
+            problems.append(at + ".silent: mute와 함께 씁니다")
+        if umbrella is not None and (not isinstance(umbrella, dict) or umbrella.get("who") not in on):
+            problems.append(at + ".umbrella: 화면에 있는 사람(who)이 들어야 합니다")
+        if sack is not None and (not isinstance(sack, dict) or sack.get("at") not in ("monster", "ground") or not all(type(v) in (int, float) and .2 <= v <= 2.5 for v in (sack.get("size") if isinstance(sack.get("size"), list) else [sack.get("size")]))):
+            problems.append(at + ".sack: at은 monster나 ground, size는 0.2~2.5입니다")
+        if any(k in line and line[k] not in on for k in ("reveal", "away", "calm", "crier")) or not isinstance(line.get("ghost", []), list) or any(g not in on for g in line.get("ghost", [])):
+            problems.append(at + ": reveal, away, calm, crier, ghost는 화면에 있는 인물이어야 합니다")
         letter = line.get("letter")
         if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
             problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")
@@ -92,8 +103,8 @@ def check(ep, original, knowledge=False):
         return problems
     if not lines[0]["text"].startswith("이 마을에서는"):
         problems.append("첫 대사는 '이 마을에서는'으로 시작해야 합니다")
-    if sum(len(l["text"]) for l in lines) > 420:
-        problems.append("대사가 너무 깁니다. 모두 합쳐 420자 아래로 줄이세요")
+    if sum(len(l["text"]) for l in lines) > 640:
+        problems.append("대사가 너무 깁니다. 모두 합쳐 640자 아래로 줄이세요")
     if len({p for l in lines for p in l["on"]} & set(PEOPLE)) < 4:
         problems.append("생애주기 인물이 네 명 이상 나와야 합니다")
     if knowledge and (len(lines) < 14 or len({l.get("mood", "day") for l in lines}) < 3):

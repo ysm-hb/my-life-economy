@@ -24,6 +24,8 @@ def main():
         rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2") / 32768
     model, bad = WhisperModel("medium", compute_type="int8"), 0
     for line, t in zip([*episode["lines"], episode["end"]], timing):
+        if line.get("silent"):  # 일부러 소리를 뺀 대사
+            continue
         clip = sound[int(t["start"] * rate): int((t["start"] + t["dur"]) * rate)]
         clip = np.interp(np.arange(0, len(clip) / rate, 1 / 16000), np.arange(len(clip)) / rate, clip).astype("float32")
         heard = "".join(s.text for s in model.transcribe(clip, language="ko", beam_size=5)[0]).strip()
