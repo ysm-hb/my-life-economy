@@ -6,6 +6,7 @@ from newsroom.checks import BANNED, BANNED_PRODUCT, PRODUCT, unsupported_numbers
 
 PEOPLE = ["student", "starter", "family", "midlife", "senior"]
 SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant", "table", "search", "pets", "dry"]
+FILM_SHOTS = ["ecu", "react", "over", "aerial", "floor", "back"]  # look가 film일 때만: 눈 클로즈업, 듣는 얼굴, 어깨 너머, 하늘에서, 바닥에서, 뒷모습
 MOODS = ["day", "night", "sunset", "flashback", "evil"]
 CAMS = ["low", "pull", "crane", "creep"]
 SETS = ["town", "office", "home", "market", "bank"]
@@ -35,6 +36,9 @@ def check(ep, original, knowledge=False):
     text("todo", ep.get("todo"), 6, 60)
     text("villain", ep.get("villain"), 2, 10)
     text("ask", ep.get("ask", "여러분은 어떠세요?"), 6, 60)
+    film = ep.get("look") == "film"
+    if ep.get("look", "film") != "film":
+        problems.append("look: film만 쓸 수 있습니다")
     lines = ep["lines"]
     if not 10 <= len(lines) <= 30:
         problems.append("lines: 10~30개여야 합니다")
@@ -56,15 +60,18 @@ def check(ep, original, knowledge=False):
             continue
         if who != "narrator" and who not in on and not ((shot in ("letter", "dry", "chest") or line.get("offscreen") is True) and who in PEOPLE + ["monster"]):
             problems.append(at + ".who: 말하는 인물이 화면에 없습니다")
-        if shot not in SHOTS or line.get("set") not in SETS or act not in ACTS:
+        if shot not in SHOTS + (FILM_SHOTS if film else []) or line.get("set") not in SETS or act not in ACTS:
             problems.append(at + ": shot, set, act 중 없는 값이 있습니다")
-        if (shot in ("monster", "giant") and "monster" not in on) or ("monster" in on and shot not in ("monster", "giant", "close")) or (act in ("drop", "loom", "cry") and "monster" not in on):
+        if (shot in ("monster", "giant") and "monster" not in on) or ("monster" in on and shot not in ("monster", "giant", "close", *FILM_SHOTS)) or (act in ("drop", "loom", "cry") and "monster" not in on):
             problems.append(at + ": 악당은 monster, giant, close 화면에만 나오고 drop, loom, cry는 악당이 있어야 합니다")
         if (shot in ("monster", "pair", "board", "search") and len(on) != 2) or (shot == "giant" and len(on) != 3) or (shot == "close" and len(on) > 2) or (shot == "chest" and len(on) > 2) or (shot in ("letter", "dry") and on):
             problems.append(at + ": 화면에 맞지 않는 인원입니다")
         for key, allowed in (("mood", MOODS), ("cam", CAMS), ("fade", ["black", "white"])):
             if key in line and line[key] not in allowed:
                 problems.append(at + f".{key}: 없는 값입니다")
+        cuts = line.get("cuts")
+        if cuts is not None and (not film or not isinstance(cuts, list) or not 1 <= len(cuts) <= 6 or any(not isinstance(c, dict) or type(c.get("at")) not in (int, float) or not 0 <= c["at"] < 1 or c.get("shot", "close") not in SHOTS + FILM_SHOTS or c.get("focus", c.get("on", on)[0] if c.get("on", on) else None) not in (c.get("on", on) or [None]) for c in cuts) or cuts[0]["at"] != 0 or [c["at"] for c in cuts] != sorted(c["at"] for c in cuts)):
+            problems.append(at + ".cuts: at은 0에서 시작해 커지는 0~1, shot은 있는 화면, focus는 화면에 있는 인물입니다")
         if line.get("voice_as", "student") not in PEOPLE:
             problems.append(at + ".voice_as: 등장인물이 아닙니다")
         if (line.get("tear") and who not in PEOPLE) or ("speed" in line and (type(line["speed"]) not in (int, float) or not .8 <= line["speed"] <= 1.2)):

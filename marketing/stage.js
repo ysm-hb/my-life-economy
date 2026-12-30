@@ -2,6 +2,7 @@
 // 시간 t만 주면 언제나 같은 그림이 나오므로 영상으로 이어 붙일 수 있다.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { LIGHT, filmFace, filmMonster, filmSky, hairdo, makeFilm, texturize } from './film.js';
 
 const W = 1080, H = 1920, INK = '#1b1941', GOLD = '#ffd338', RED = '#e0402c';
 const out = document.getElementById('out'); out.width = W; out.height = H;
@@ -16,7 +17,10 @@ const rim = new THREE.DirectionalLight('#9fd8ff', 1.1); rim.position.set(-7, 6, 
 
 const mats = {}, geos = {}, outline = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
 const mat = c => mats[c] ??= new THREE.MeshStandardMaterial({ color: c, roughness: .62, metalness: 0 });
-function geo(w, h, d, r) { r = Math.min(r, w / 2.01, h / 2.01, d / 2.01); return geos[[w, h, d, r]] ??= r > .004 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d); }
+function geo(w, h, d, r) { r = Math.min(r, w / 2.01, h / 2.01, d / 2.01); return geos[[w, h, d, r]] ??= tile(r > .004 ? new RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d)); }
+function tile(g) { // 무늬가 크기와 상관없이 고르게 깔리도록 실제 길이로 좌표를 매긴다
+  const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const x = Math.abs(n.getX(i)), y = Math.abs(n.getY(i)), z = Math.abs(n.getZ(i)); x > y && x > z ? u.setXY(i, p.getZ(i), p.getY(i)) : y > z ? u.setXY(i, p.getX(i), p.getZ(i)) : u.setXY(i, p.getX(i), p.getY(i)); } return g;
+}
 function box(w, h, d, color, x = 0, y = 0, z = 0, parent, o = {}) {
   const m = new THREE.Mesh(geo(w, h, d, o.r ?? .05), typeof color === 'string' ? mat(color) : color);
   m.position.set(x, y, z); m.castShadow = o.cast ?? true; m.receiveShadow = true; parent?.add(m);
@@ -120,6 +124,7 @@ function person(id, d) {
   if (id === 'family') { cap(); box(.5, .3, .5, hair, -.35, 1.66, .2, h, { ...L, r: .13 }); box(.6, .34, .5, hair, .2, 1.7, .15, h, { ...L, r: .15 }); slot(1.42, .7); box(.76, .72, .4, '#fff', 0, 1.1, .46, body, { ...L, r: .15 }); const b = p.baby = new THREE.Group(); b.position.set(0, 1.42, .66); body.add(b); box(.56, .5, .46, '#ffe0c4', 0, .02, 0, b, { ...L, r: .15 }); box(.18, .16, .18, hair, 0, .32, 0, b, { r: .06 }); for (const s of [-1, 1]) box(.06, .1, .04, INK, s * .12, .04, .235, b, { r: .02 }); box(.14, .05, .04, RED, 0, -.1, .235, b, { r: .02 }); }
   if (id === 'midlife') { cap(); for (const s of [-1, 1]) box(.12, .5, .5, '#a9a9ba', s * .8, 1, -.05, h, { r: .05 }); slot(1.42, .7); const f = d.accent; for (const s of [-1, 1]) { for (const [w, hh, x, y] of [[.56, .07, 0, .25], [.56, .07, 0, -.25], [.07, .56, -.25, 0], [.07, .56, .25, 0]]) box(w, hh, .07, f, s * .29 + x, .64 + y, .72, h, { r: .03 }); } box(.12, .07, .07, f, 0, .68, .72, h); box(.34, .5, .06, '#fff', 0, 1.34, .35, body); box(.16, .6, .07, f, 0, 1.2, .38, body, { r: .04 }); for (const s of [-1, 1]) box(.2, .8, .07, '#3b338a', s * .3, 1.18, .36, body); }
   if (id === 'senior') { cap(); box(.66, .56, .6, hair, 0, 1.78, -.15, h, { ...L, r: .24 }); for (const [x, w] of [[-.45, .6], [.1, .55], [.56, .4]]) box(w, .3, .22, hair, x, 1.16, .6, h, { r: .12 }); slot(1.44, .7); box(1.2, .26, .82, GOLD, 0, 1.5, 0, body, { ...L, r: .12 }); box(.14, .14, .08, d.accent, 0, 1.2, .37, body, { r: .06 }); box(.14, .14, .08, d.accent, 0, .95, .37, body, { r: .06 }); p.cane = new THREE.Group(); p.cane.position.set(.86, 0, .46); g.add(p.cane); box(.11, 1.3, .11, '#94623c', 0, .65, 0, p.cane, { ...L, line: .035 }); box(.12, .12, .46, '#94623c', 0, 1.3, -.1, p.cane, { ...L, line: .035 }); }
+  if (FILM) { hairdo(id, h, mat(hair)); p.face.material = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: .5, envMapIntensity: .6 }); }
   scene.add(g); return p;
 }
 function monster(d) {
@@ -127,6 +132,7 @@ function monster(d) {
   const M = { line: .08, r: .28 }; box(2.8, 2.75, 2.2, c, 0, 1.78, 0, p.head, M); box(2.2, .5, .3, d.dark, 0, .75, 1.02, p.head, { r: .1 });
   for (const s of [-1, 1]) { const h = box(.46, .9, .46, GOLD, s * .95, 3.4, 0, p.head, { ...M, r: .15 }); h.rotation.z = -s * .35; }
   p.face = new THREE.Mesh(new THREE.PlaneGeometry(2.45, 2.45), new THREE.MeshBasicMaterial({ transparent: true })); p.face.position.set(0, 1.95, 1.13); p.head.add(p.face);
+  if (FILM) p.face.material.color.setScalar(2.4);
   p.arms = [-1, 1].map(s => { const a = new THREE.Group(); a.position.set(s * 1.65, 2, 0); box(.56, 1.1, .6, c, 0, -.45, 0, a, { ...M, r: .18 }); box(.76, .56, .8, d.dark, 0, -1.1, 0, a, { ...M, r: .18 }); g.add(a); return a; });
   p.legs = [-1, 1].map(s => { const l = new THREE.Group(); l.position.set(s * .72, .45, 0); box(.82, .55, 1.05, d.dark, 0, -.18, .1, l, { ...M, r: .16 }); g.add(l); return l; });
   scene.add(g); return p;
@@ -183,14 +189,33 @@ const coins = [...Array(26)].map((_, i) => { const m = new THREE.Mesh(new THREE.
 const papers = [...Array(44)].map((_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.17, .26), new THREE.MeshBasicMaterial({ color: [GOLD, RED, '#4b9be0', '#4fae66', '#fff', '#b86ad0'][i % 6], side: THREE.DoubleSide })); scene.add(m); return m; });
 const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); };
 
-let ep, cast, actors, timing;
+let ep, cast, actors, timing, FILM = null;
+const faceOf = (p, eyes, mouth, brow) => p.id === 'monster' ? (FILM ? filmMonster : (...a) => face('monster', ...a))(eyes, mouth, brow) : FILM ? filmFace(p.id, eyes, mouth, brow) : face('p', eyes, mouth, brow);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - (1 - clamp(x)) ** 3;
 const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
+
+const lamps = [], blades = [];
+function dress() { // 촬영용 무대: 풀잎, 가로등 불빛, 줄전구, 먼 언덕
+  const g = sets.town, blade = new THREE.ConeGeometry(.045, .62, 3); blade.translate(0, .31, 0); const N = 5200, m = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ roughness: .8 }), N), o = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < N; i++) { const front = i % 3 > 0, z = front ? 3.75 + rnd(i) ** 1.4 * 7 : -2.1 - rnd(i) * 1.6; o.position.set((rnd(i + .5) - .5) * (front ? 17 : 26), 0, z); o.rotation.set((rnd(i + 2) - .5) * .7, rnd(i + 3) * 6, (rnd(i + 4) - .5) * .7); o.scale.setScalar(.45 + rnd(i + 5) * .75); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.24 + rnd(i + 6) * .06, .42, .2 + rnd(i + 7) * .16)); } m.receiveShadow = true; g.add(m); blades.push(m);
+  for (const [x, z, s, h] of [[-20, -34, 15, '#5c7f58'], [2, -40, 20, '#6b8c74'], [24, -36, 16, '#587a5c']]) { const hill = new THREE.Mesh(new THREE.SphereGeometry(s, 24, 14), new THREE.MeshStandardMaterial({ color: h, roughness: 1 })); hill.scale.y = .42; hill.position.set(x, -1, z); g.add(hill); }
+  for (let i = 0; i < 22; i++) { const k = i / 21, b = box(.16, .2, .16, '#ffe9b0', -11 + k * 22, 5.4 - Math.sin(k * Math.PI * 3 % Math.PI) * .8, -3.2, g, { r: .07, cast: false }); lamps.push(b); }
+  for (const x of [-2.9, 3.6]) { const l = new THREE.PointLight('#ffb866', 0, 11, 1.6); l.position.set(x, 3.4, -1.9); g.add(l); blades.push(l); }
+}
+const heart = new THREE.Vector3();
+function shootFilm(line, mood, t, place) { // 영화 화면으로 찍는다: 빛을 맞추고, 말하는 사람에게 초점을 맞춘다
+  const L = LIGHT[mood], dark = mood === 'night' || mood === 'evil', inside = place !== 'town'; hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2] * (inside ? 1.3 : 1); sun.color.set(L.sun[0]); sun.intensity = L.sun[1]; sun.position.set(...L.sun[2]); rim.color.set(L.rim[0]); rim.intensity = L.rim[1]; rim.position.set(...L.rim[2]); scene.environmentIntensity = L.env;
+  blades.forEach(b => { if (b.isLight) b.intensity = dark ? 13 : mood === 'sunset' ? 9 : 0; }); for (const [c, day, night] of [['#ffe9b0', .6, 3], ['#fff3b8', .15, 3], ['#7ecbf2', 0, .85]]) { const m = mats[c]; if (!m) continue; m.emissive.set(c === '#7ecbf2' ? '#ff9f45' : '#ffc872'); m.emissiveIntensity = dark ? night : mood === 'sunset' ? night * .4 : day; if (c === '#7ecbf2') m.color.set(dark ? '#5a3a20' : '#6b9db8'); }
+  scene.background = filmSky(mood, t, inside); scene.fog ??= new THREE.Fog('#fff', 20, 75); scene.fog.color.set({ day: '#c9dfe8', evil: '#4a2140', night: '#1c2c55', sunset: '#e7a17a', flashback: '#f0dcb0' }[mood]);
+  const hero = actors[line.focus ?? (actors[line.who]?.g.visible ? line.who : line.on.find(x => actors[x]?.g.visible))]; let focus = cam.position.length(); if (hero) { hero.g.updateWorldMatrix(true, true); hero.face.getWorldPosition(heart); focus = cam.position.distanceTo(heart); }
+  const tight = ['ecu', 'react', 'over', 'close'].includes(line.shot); FILM.render(mood, focus, tight ? 3.2 : 9, line.shot === 'giant' ? 1 : tight ? 4.5 : 2.4);
+}
 
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; for (const [id, name] of Object.entries(ep.names ?? {})) cast[id].name = name; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
   await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
-  actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos();
+  if (ep.look === 'film') { FILM = makeFilm(gl, scene, cam, W, H); outline.visible = false; Object.values(cast).forEach(p => p?.body && [p.body, p.legs, p.sleeve ?? p.body, p.accent, p.hair, p.skin].forEach(c => c && mat(c))); await document.fonts.load('60px "Black Han Sans"', JSON.stringify([ep, cast]) + '내 생에 경제 다음 편에 계속 0123456789'); dress(); }
+  actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos(); if (FILM) texturize(mats, cast);
 };
 
 // 연기: 대사마다 정한 동작(act)과 듣는 사람의 반응
@@ -230,14 +255,15 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (!mon && act === 'run' && !speaker && ['night', 'evil'].includes(line.mood)) { eyes = 'wide'; brow = 'sad'; mouth = 4; } // 급하게 뛰는 얼굴
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
   if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
-  p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow); p.face.material.needsUpdate = true;
+  p.face.material.map = faceOf(p, eyes, mouth, brow); p.face.material.needsUpdate = true;
   if (talking && mouth === 0 && !mon && (act === 'stun' || ['night', 'evil'].includes(line.mood))) mouth = 5;
   if (line.crier === p.id) { eyes = 'blink'; brow = 'sad'; mouth = Math.sin(t * 9) > 0 ? 2 : 4; head.rotation.x = .1; body.position.x = Math.sin(t * 24) * .015; }
-  p.face.material.map = face(mon ? 'monster' : 'p', eyes, mouth, brow);
+  p.face.material.map = faceOf(p, eyes, mouth, brow);
   if (line.away === p.id) { g.rotation.y = i ? 1.25 : -1.25; head.rotation.x = .1; }
   if (p.baby) { p.baby.rotation.z = Math.sin(t * 3.7) * .14; p.baby.position.y = 1.42 + Math.abs(Math.sin(t * 3.7)) * .05; }
 }
 const tear = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 12), new THREE.MeshBasicMaterial({ color: '#8fdcff' })); tear.scale.set(1, 1.35, .6); tear.add(new THREE.Mesh(new THREE.SphereGeometry(.088, 14, 12), new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }))); scene.add(tear);
+const drip = new THREE.Mesh(new THREE.CapsuleGeometry(.026, .3, 4, 10), new THREE.MeshPhysicalMaterial({ color: '#e6f6ff', roughness: .05, metalness: 0, transparent: true, opacity: .8, emissive: '#9fd4ff', emissiveIntensity: .3 })), drip2 = drip.clone(); drip.scale.z = drip2.scale.z = .4; scene.add(drip, drip2);
 function look(px, py, pz, tx, ty, tz, shake = 0, t = 0) { cam.position.set(px + Math.sin(t * 71) * shake, py + Math.cos(t * 83) * shake, pz); cam.lookAt(tx, ty, tz); }
 
 // 조명팀: 장면의 분위기
@@ -268,9 +294,9 @@ function drawMute(line, t, voiceEnd) {
 }
 function drawView(line, idx, t, dur, voiceEnd) { // 누구의 눈으로 보는 화면인지 늘 알려 준다
   const turned = line.reveal && t >= revealAt(line, dur, voiceEnd), hers = line.view || (line.reveal && !turned);
-  if (hers) { ctx.fillStyle = '#3f6fd02e'; ctx.fillRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .45, H * .24, W / 2, H * .45, H * .62); g.addColorStop(0, '#0000'); g.addColorStop(1, '#16306ee6'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (hers) { ctx.fillStyle = FILM ? '#2f5fc01c' : '#3f6fd02e'; ctx.fillRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .45, H * .24, W / 2, H * .45, H * .62); g.addColorStop(0, '#0000'); g.addColorStop(1, FILM ? '#0d1c46aa' : '#16306ee6'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   if (turned && !line.view) { const f = 1 - clamp((t - revealAt(line, dur, voiceEnd)) / .25); if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
-  const label = hers ? `${cast[line.viewer ?? ep.viewer ?? 'starter'].name.slice(1)} 눈에는` : '실제로는'; center(); ctx.font = '60px Jua'; const w = ctx.measureText(label).width + 84; const up = idx ? 0 : -66; pill(W / 2 - w / 2, 96 + up, w, 104, 52, hers ? '#2f56b0' : GOLD, '#fff'); ctx.fillStyle = hers ? '#fff' : INK; ctx.fillText(label, W / 2, 150 + up);
+  const label = hers ? `${cast[line.viewer ?? ep.viewer ?? 'starter'].name.slice(1)} 눈에는` : '실제로는'; center(); if (FILM) { ctx.font = '50px "Black Han Sans"'; ctx.lineWidth = 11; ctx.strokeStyle = '#000b'; ctx.strokeText(`— ${label} —`, W / 2, 170); ctx.fillStyle = hers ? '#a9c8ff' : '#ffd98a'; ctx.fillText(`— ${label} —`, W / 2, 170); return; } ctx.font = '60px Jua'; const w = ctx.measureText(label).width + 84; const up = idx ? 0 : -66; pill(W / 2 - w / 2, 96 + up, w, 104, 52, hers ? '#2f56b0' : GOLD, '#fff'); ctx.fillStyle = hers ? '#fff' : INK; ctx.fillText(label, W / 2, 150 + up);
 }
 function props(line, idx, t, dur, voiceEnd) {
   const s = line.sack; sack.visible = !!s; if (s) { const v = Array.isArray(s.size) ? s.size[0] + (s.size[1] - s.size[0]) * ease((t / dur - CHANGE) / .2) : s.size; sack.scale.setScalar(v); const m = actors.monster.g; if (s.at === 'monster') { sack.position.set(m.position.x - .9 * m.scale.x, m.position.y + 1.7 * m.scale.x, m.position.z - 1.5 * m.scale.x - v * .4); sack.rotation.set(-.12, 0, .16); } else { sack.position.set(line.shot === 'close' ? 1.7 : 0, 0, line.shot === 'close' ? -.9 : -1.7); sack.rotation.set(0, -.2, 0); } }
@@ -290,6 +316,7 @@ function drawHeads(line, t, dur) {
     a.head.getWorldPosition(spot); const s = a.g.scale.y, reach = cam.position.distanceTo(spot); spot.y += (id === 'senior' ? 2.45 : 2.2) * s; spot.project(cam);
     const both = Array.isArray(value), turn = t / dur - CHANGE, text = both ? value[turn > 0 ? 1 : 0] : value, k = both && turn > 0 ? 1 + .5 * Math.exp(-turn * dur * 6) : pop((t - .1) / .25), z = clamp(10.5 / reach, .55, 1.15) * k;
     if (z <= 0) continue; ctx.save(); ctx.translate((spot.x + 1) / 2 * W, Math.max(120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
+    if (FILM) { ctx.font = '88px "Black Han Sans"'; ctx.lineJoin = 'round'; ctx.lineWidth = 18; ctx.strokeStyle = '#2a1408e6'; ctx.shadowColor = zero ? '#0000' : '#ffb83d'; ctx.shadowBlur = 34; ctx.strokeText(text, 0, 5); ctx.shadowBlur = 0; ctx.fillStyle = zero ? '#cfd2de' : '#ffd766'; ctx.fillText(text, 0, 5); ctx.restore(); continue; }
     pill(-w / 2, -66, w, 132, 44, zero ? '#5a5a72' : GOLD, '#fff'); ctx.fillStyle = zero ? '#fff' : INK; ctx.fillText(text, 0, 5); ctx.restore();
   }
 }
@@ -298,12 +325,17 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const place = line.set ?? 'town', on = line.on, evil = on.includes('monster') && (line.act !== 'drop' || t > .12), inside = place !== 'town', burst = line.shot === 'burst';
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst);
   const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
-  burst ? rays(t) : sky(mood, global, inside);
+  if (!FILM) burst ? rays(t) : sky(mood, global, inside);
   const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = !(line.ghost?.includes(id) || (line.reveal === id && t < revealAt(line, dur, voiceEnd))); pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (line.kneel === id) { a.legs.forEach(l => { l.rotation.x = 1.35; l.position.z = -.1; }); a.g.position.y = -.62 * ease((t - .2) / .8); } };
   const small = Math.min(1, ...on.map(id => sizeOf(line, id, t, dur))), low = (1 - small) * .75; // 작아진 인물이 자막에 가리지 않게 카메라를 낮춘다
-  const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;
+  const push = ease((line.ct ?? t) / (line.cdur ?? dur)), drift = (line.ct ?? t) / (line.cdur ?? dur) - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
+  else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5), 0); }
+  else if (line.shot === 'over') { const me = on.includes(line.who) ? line.who : on[0], other = on.find(x => x !== me); put(me, -.55 * side, -.6, .12 * side); if (other) put(other, 1.25 * side, 3.3, Math.PI - .25 * side); look(1.05 * side + drift * .4, 2.75, 9.4 - push * .6, -.35 * side, 1.95, 0); }
+  else if (line.shot === 'aerial') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 1.2, 0)); look(drift * 3 + 5, 11 - push * 1.6, 17 - push * 2, 0, 1.2, -1.5); }
+  else if (line.shot === 'floor') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.9, i ? -.4 : .8, 0)); look(-1.6 * side + drift * .8, .5, 9.6 - push * .9, .2 * side, 2.5, 0); }
+  else if (line.shot === 'back') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 2.2, Math.PI)); look(drift * .8, 2.3, 11.8 + push * 1.6, 0, 2.7, -3); }
   else if (line.shot === 'dry') { look(drift * .8, 7.4 - push * .6, 14 - push * 2.4, 0, .4, 1.6); }
   else if (line.shot === 'letter') { letter.visible = true; letter.position.set(0, 3.1, 1.5); letter.rotation.set(-.06, drift * .14, -.04 + drift * .03); writeLetter(line.letter, clamp((t - .2) / (dur * .72))); look(0, 3.1, 14.4 - push * 1.2, 0, 2.45, 0); }
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }
@@ -318,7 +350,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
-  const weeper = line.crier ?? line.who; tear.visible = !!(line.tear || line.crier) && t > .5; if (tear.visible) { const h = actors[weeper].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); }
+  const weeper = line.crier ?? line.who; tear.visible = !!(line.tear || line.crier) && t > .5; if (tear.visible) { const h = actors[weeper].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); if (FILM) { tear.visible = false; [drip, drip2].forEach((d, k) => { if (d.parent !== h) h.add(d); const e = clamp(q * 1.6 - k * .35); d.visible = e > 0; d.scale.y = .25 + e * .85; d.position.set(k ? -.3 : .3, .47 - e * .16, .668); }); } } else drip.visible = drip2.visible = false;
   counter.visible = !!line.counter;
   drawPets(line, t, dur, line.shot !== 'pets');
   props(line, idx, t, dur, voiceEnd);
@@ -327,9 +359,11 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (line.cam === 'pull') { cam.position.z += push * 3.4; }
   if (line.cam === 'crane') { cam.position.y += 4.5 * (1 - push); cam.lookAt(0, 2.2, 0); }
   if (line.cam === 'creep') { cam.position.z -= 2.2 * (t / dur) ** 1.5; cam.position.y += .25; cam.lookAt(0, 2.25, 0); }
-  gl.render(scene, cam);
-  const z = 1 + (line.fade || line.mood === 'flashback' ? 0 : .1) * Math.exp(-t * 13); ctx.save(); if (line.mood === 'flashback') ctx.filter = 'sepia(.62) saturate(.85) brightness(.97)'; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(gl.domElement, -W / 2, -H / 2); ctx.restore(); // 컷이 바뀔 때 살짝 당긴다
-  const v = ctx.createRadialGradient(W / 2, H * .46, H * .33, W / 2, H * .5, H * .68); v.addColorStop(0, '#0000'); v.addColorStop(1, mood.edge); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (line.zoom || cam.zoom !== 1) { cam.zoom = line.zoom ?? 1; cam.updateProjectionMatrix(); }
+  if (FILM) { const h = line.hand ?? (line.mood === 'evil' ? .022 : .009), q = global; cam.position.x += (Math.sin(q * 1.7) + Math.sin(q * 2.9 + 1)) * h; cam.position.y += (Math.sin(q * 2.1 + 2) + Math.sin(q * 3.7)) * h * .7; shootFilm(line, line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day'), global, place); } else gl.render(scene, cam);
+  const z = FILM ? 1 : 1 + (line.fade || line.mood === 'flashback' ? 0 : .1) * Math.exp(-t * 13); ctx.save(); if (line.mood === 'flashback' && !FILM) ctx.filter = 'sepia(.62) saturate(.85) brightness(.97)'; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(gl.domElement, -W / 2, -H / 2); ctx.restore(); // 컷이 바뀔 때 살짝 당긴다
+  if (FILM) lightShafts(line, mood, inside, global); else {
+  const v = ctx.createRadialGradient(W / 2, H * .46, H * .33, W / 2, H * .5, H * .68); v.addColorStop(0, '#0000'); v.addColorStop(1, mood.edge); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
   if (line.mood === 'flashback') { ctx.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const n = i + Math.floor(t * 12) * 31; ctx.globalAlpha = .25; ctx.fillRect(rnd(n) * W, rnd(n + 5) * H, 3, 3 + rnd(n + 9) * 22); } ctx.globalAlpha = 1; }
   if (line.mood === 'sunset' || line.shot === 'chest') { for (let i = 0; i < 22; i++) { ctx.globalAlpha = .25 + .3 * Math.sin(t * 2 + i * 1.7); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc((rnd(i + 3) * W + Math.sin(t + i) * 30), (rnd(i + 60) * H - t * 40 * (1 + rnd(i)) + H * 2) % H, 4 + rnd(i + 8) * 6, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
   if (line.fade && t < .4) { ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = line.fade === 'white' ? '#fff' : '#05060f'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
@@ -339,6 +373,20 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (line.act === 'drop' && t > .4 && t < .5) { ctx.fillStyle = '#ffffff99'; ctx.fillRect(0, 0, W, H); }
 }
 
+// ---- 빛줄기와 떠다니는 먼지
+function lightShafts(line, mood, inside, t) {
+  const name = Object.keys(MOODS).find(k => MOODS[k] === mood), k = { day: .16, sunset: .26, flashback: .22, night: .07, evil: .05 }[name]; ctx.save(); ctx.globalCompositeOperation = 'screen'; const col = { night: '150,190,255', evil: '255,90,110' }[name] ?? '255,224,160';
+  for (let i = 0; i < 4; i++) { const x = W * (.55 + i * .17) + Math.sin(t * .4 + i) * 24, w = 70 + rnd(i) * 130, g = ctx.createLinearGradient(x, 0, x - 520, H * .75); g.addColorStop(0, `rgba(${col},${k * (.6 + .4 * Math.sin(t * .7 + i * 2))})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, -20); ctx.lineTo(x + w, -20); ctx.lineTo(x + w - 760, H * .8); ctx.lineTo(x - 940, H * .8); ctx.fill(); }
+  for (let i = 0; i < 34; i++) { const x = (rnd(i + 3) * W + Math.sin(t * .5 + i) * 46 + t * 12) % W, y = (rnd(i + 60) * H - t * 22 * (.4 + rnd(i)) + H * 3) % H, r = 2 + rnd(i + 8) * 5; ctx.globalAlpha = .22 + .3 * Math.sin(t * 1.4 + i * 1.7); ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.restore();
+}
+// ---- 편집실: 한 대사 안에서도 컷을 나눈다. 대본에 cuts가 없으면 편집기가 고른다.
+const NOCUT = ['reveal', 'mute', 'photos', 'slide', 'spoons', 'letter', 'silent'];
+const plans = {}; function cutPlan(line, idx, dur) {
+  if (plans[idx]) return plans[idx]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / 1.35)), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
+  if (NOCUT.some(k => line[k]) || Object.values({ ...line.heads, ...line.size }).some(Array.isArray) || ['chest', 'letter', 'table', 'search', 'dry', 'pets'].includes(line.shot)) return plans[idx] = [{ at: 0 }, { at: .55, zoom: 1.22 }];
+  const pool = []; if (who) pool.push({ shot: 'ecu' }); if (others.length) pool.push({ shot: 'react', focus: others[0] }); if (who && others.length) pool.push({ shot: 'over' }); if (who) pool.push({ shot: 'react', focus: who, angle: idx % 2 ? .55 : -.55 }); if (!pool.length) pool.push({ zoom: 1.3 });
+  return plans[idx] = [...Array(n)].map((_, i) => ({ at: i / n, ...(i ? pool[(i - 1 + idx) % pool.length] : {}) }));
+}
 // ---- 자막
 function fit(text, size, max) { do ctx.font = `${size}px Jua`; while (ctx.measureText(text).width > max && (size -= 2) > 20); return size; }
 function split(text, max) { const rows = ['']; for (const w of text.split(' ')) { const n = rows.at(-1) ? rows.at(-1) + ' ' + w : w; if (ctx.measureText(n).width > max && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = n; } return rows; }
@@ -359,6 +407,15 @@ function captions(line, t, idx, time) {
   ctx.font = '80px Jua'; rows.forEach((r, i) => { ctx.textAlign = 'left'; const y = top + i * 100; let x = W / 2 - ctx.measureText(r).width / 2; for (const word of r.split(' ')) { const live = said >= count && said < count + word.length && said < total, past = said >= count; count += word.length; const ww = ctx.measureText(word).width; ctx.save(); ctx.translate(x + ww / 2, y); if (live) ctx.scale(1.08, 1.08); ctx.textAlign = 'center'; outlined(word, 0, 0, past ? '#ffe04a' : '#fff'); ctx.restore(); x += ww + ctx.measureText(' ').width; } }); center();
   if (line.small) { ctx.font = '32px Jua'; outlined(line.small, W / 2, 1536, '#fff', 9); }
 }
+// 영화 자막: 한 번에 한 마디씩, 말하는 사람의 색으로
+const TINT = { narrator: '#ffffff', student: '#ffc46b', starter: '#9ff0cf', family: '#ffd76e', midlife: '#c9c2ff', senior: '#f3b8e6', monster: '#ff8d84' };
+const chunks = {}; function phrases(text) { if (chunks[text]) return chunks[text]; const out = ['']; for (const w of text.split(' ')) { const n = out.at(-1) ? out.at(-1) + ' ' + w : w; if (out.at(-1) && (n.replaceAll(' ', '').length > 9 || /[.,!?…]$/.test(out.at(-1)))) out.push(w); else out[out.length - 1] = n; } return chunks[text] = out; }
+function filmCaptions(line, t, idx, time) {
+  center(); const F = '"Black Han Sans"', write = (text, x, y, size, fill) => { do ctx.font = `${size}px ${F}`; while (ctx.measureText(text).width > 960 && (size -= 2)); ctx.lineJoin = 'round'; ctx.lineWidth = size * .2; ctx.strokeStyle = '#000000cc'; ctx.shadowColor = '#000a'; ctx.shadowBlur = 22; ctx.strokeText(text, x, y); ctx.shadowBlur = 0; ctx.fillStyle = fill; ctx.fillText(text, x, y); };
+  if (idx === 0 && t < 2.4) { const a = clamp((2.4 - t) / .4); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; write(ep.title, W / 2, 300, 104, '#ffe3a0'); ctx.globalAlpha = 1; } if (line.silent) return;
+  const list = phrases(line.text), all = line.text.replaceAll(' ', '').length, said = clamp((t - time.lead + .08) / Math.max(.3, time.voice)) * all; let count = 0, k = 0, from = 0; for (; k < list.length - 1; k++) { const n = list[k].replaceAll(' ', '').length; if (said < count + n) break; count += n; } from = time.lead - .08 + count / all * time.voice; const a = pop((t - Math.max(0, from)) / .14), z = k ? .9 + .1 * a : a; if (z <= 0) return;
+  const first = line.who !== 'narrator' && ep.lines.findIndex(l => l.who === line.who) === idx; ctx.save(); ctx.translate(W / 2, 1330); if (first) write(cast[line.who].name, 0, -104, 46, '#ffffffcc'); ctx.scale(z, z); write(list[k].replace(/[.,]$/, ''), 0, 0, 98, TINT[line.who] ?? '#fff'); ctx.restore();
+}
 function title(y, k = 1) { center(); const rows = wrap(ep.title, 128, 940); ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k); ctx.rotate(-.02); rows.forEach((r, i) => { ctx.font = '128px Jua'; ctx.lineJoin = 'round'; ctx.lineWidth = 46; ctx.strokeStyle = '#fff'; ctx.strokeText(r, 0, i * 142); }); rows.forEach((r, i) => outlined(r, 0, i * 142, GOLD, 30)); ctx.restore(); }
 
 function endCard(t, dur, global) {
@@ -370,7 +427,8 @@ function endCard(t, dur, global) {
 window.draw = t => {
   let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start;
   if (i >= ep.lines.length) return endCard(local, time.dur, t);
-  drawStage(ep.lines[i], i, local, time.dur, time.lead + time.voice, t); captions(ep.lines[i], local, i, time);
+  let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
+  drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
 };
 window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프로필에서는 가운데 정사각형만 보인다.
   const hero = ep.cover?.who ?? 'starter'; drawStage({ who: hero, act: ep.cover?.act ?? 'shock', on: [hero], shot: 'burst', pets: ep.cover?.pets }, 1, .5, 3, 9, 0, 1.55); title(400); center(); ctx.font = '64px Jua'; const w = ctx.measureText('내 생에 경제').width + 80; pill(W / 2 - w / 2, 1330, w, 104, 52, INK, '#fff'); ctx.fillStyle = GOLD; ctx.fillText('내 생에 경제', W / 2, 1384); return out.toDataURL('image/jpeg', .93);

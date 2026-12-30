@@ -17,6 +17,14 @@ class Marketing(unittest.TestCase):
         change(ep)
         self.assertIn(expect, "; ".join(review_desk.check(ep, SOURCE)))
 
+    def test_film_cuts(self):
+        ep = json.loads(json.dumps(FILM)) | {"look": "film"}
+        ep["lines"][0]["cuts"] = [{"at": 0}, {"at": .5, "shot": "ecu"}]
+        self.assertEqual(review_desk.check(ep, ep["summary"], True), [])
+        ep["lines"][0]["cuts"][1]["at"] = 0
+        ep["lines"][0]["cuts"][0]["at"] = .5
+        self.assertIn("cuts", "; ".join(review_desk.check(ep, ep["summary"], True)))
+
     def test_review(self):
         self.assertEqual(review_desk.check(EP, SOURCE), [])
         self.assertEqual(review_desk.check(FILM, FILM["summary"], True), [])
