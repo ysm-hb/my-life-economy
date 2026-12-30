@@ -1,0 +1,16 @@
+name: 흥행 영상 조사
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 -m marketing.company.research_desk research.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload shorts research.json --clobber  # 주인만 보는 초안 보관함

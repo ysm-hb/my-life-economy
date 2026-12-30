@@ -1,0 +1,53 @@
+"""흥행분석부: 구독자 수에 비해 유난히 많이 본 쇼츠를 골라 제목, 설명, 반응이 큰 댓글로 무엇이 통했는지 살핀다.
+공식 API만 쓰고 영상과 대사는 받지 않는다. 댓글 쓴 사람은 남기지 않으며, 결과는 주인만 보는 보관함에 두고 대본을 쓴 뒤 지운다."""
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .trend_desk import seconds, youtube
+
+QUERIES = ["이 마을에서는", "이 마을에서는 애니메이션", "이 세계에서는 쇼츠", "블록 캐릭터 상황극", "3D 애니 감동 쇼츠", "감동 애니메이션 쇼츠", "반전 애니메이션 쇼츠",
+           "돈 이야기 애니메이션 쇼츠", "빚 상황극 쇼츠", "월급 상황극 쇼츠", "보이스피싱 상황극 쇼츠", "아빠 감동 쇼츠", "할머니 감동 쇼츠", "경제 상식 쇼츠", "금융 애니메이션 쇼츠"]
+
+
+def run(get=youtube, days=90):
+    since, ids = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ"), {}
+    for query in QUERIES:
+        for item in get("search", part="id", q=query, type="video", videoDuration="short", order="viewCount", regionCode="KR",
+                        relevanceLanguage="ko", publishedAfter=since, maxResults=25)["items"]:
+            ids.setdefault(item["id"]["videoId"], query)
+    rows, keys = [], list(ids)
+    for i in range(0, len(keys), 50):
+        for v in get("videos", part="snippet,contentDetails,statistics", id=",".join(keys[i:i + 50]), maxResults=50)["items"]:
+            s, n = v["snippet"], v["statistics"]
+            if seconds(v["contentDetails"]["duration"]) > 180:
+                continue
+            rows.append({"id": v["id"], "query": ids[v["id"]], "title": s["title"], "about": s.get("description", "")[:300], "date": s["publishedAt"][:10],
+                         "channel": s["channelId"], "seconds": seconds(v["contentDetails"]["duration"]), "views": int(n.get("viewCount", 0)),
+                         "likes": int(n.get("likeCount", 0)), "comments": int(n.get("commentCount", 0))})
+    channels, keys = {}, list({r["channel"] for r in rows})
+    for i in range(0, len(keys), 50):
+        for c in get("channels", part="statistics", id=",".join(keys[i:i + 50]), maxResults=50)["items"]:
+            channels[c["id"]] = int(c["statistics"].get("subscriberCount", 0))
+    for r in rows:
+        r["subs"] = channels.get(r.pop("channel"), 0)
+        r["ratio"] = round(r["views"] / max(r["subs"], 1000), 1)
+    rows.sort(key=lambda r: r["views"], reverse=True)
+    best = {r["id"]: r for r in rows[:35] + sorted(rows, key=lambda r: r["ratio"], reverse=True)[:25]}
+    for r in best.values():
+        try:
+            found = get("commentThreads", part="snippet", videoId=r["id"], order="relevance", maxResults=12, textFormat="plainText")["items"]
+            r["top_comments"] = [[c["snippet"]["topLevelComment"]["snippet"]["likeCount"], c["snippet"]["topLevelComment"]["snippet"]["textDisplay"][:220]] for c in found]
+        except OSError:  # 댓글을 닫은 영상
+            r["top_comments"] = []
+    return rows
+
+
+if __name__ == "__main__":
+    try:
+        found = run()
+    except Exception as error:  # 오류 글에 키가 섞일 수 있어 종류만 적는다
+        sys.exit(f"[흥행분석부] 조사 실패({type(error).__name__})")
+    Path(sys.argv[1]).write_text(json.dumps(found, ensure_ascii=False), "utf-8")
+    print(f"[흥행분석부] 쇼츠 {len(found)}편을 살폈습니다.")
