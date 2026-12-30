@@ -168,7 +168,7 @@ def say(tts, text, role, speed=1):
     own, pitch = ROOT / "voices" / f"{role['voice']}.json", role.get("pitch", 1)
     style = tts.get_voice_style_from_path(str(own)) if own.exists() else tts.get_voice_style(voice_name=role["voice"])
     wav, _ = tts.synthesize(text, voice_style=style, total_steps=12, speed=role["speed"] * speed / pitch, lang="ko")
-    return act_out(trim(wav, tts.sample_rate * pitch), role)
+    return act_out(trim(wav, round(tts.sample_rate * pitch)), role)
 
 
 def speak(lines, cast):
