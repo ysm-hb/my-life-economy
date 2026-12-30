@@ -21,7 +21,7 @@ def main():
     out = ROOT / "out" / episode["id"]
     timing = json.loads((out / "timing.json").read_text("utf-8"))
     with wave.open(str(out / "sound.wav")) as f:
-        rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2") / 32768
+        rate, sound = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2").reshape(-1, f.getnchannels()).mean(1) / 32768
     model, bad = WhisperModel("medium", compute_type="int8"), 0
     for line, t in zip([*episode["lines"], episode["end"]], timing):
         if line.get("silent"):  # 일부러 소리를 뺀 대사

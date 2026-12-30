@@ -52,7 +52,7 @@ if (process.argv.includes('--art')) { // 채널 그림
   if (!slice) {
   const list = path.join(dir, 'parts.txt'); fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
   const audio = path.join(dir, 'sound.wav'), has = fs.existsSync(audio);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...(has ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), '-c:v', 'copy', '-movflags', '+faststart', path.join(dir, `${ep.id}.mp4`)], { stdio: 'inherit' });
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, ...(has ? ['-i', audio, '-c:a', 'aac', '-b:a', '256k', '-shortest'] : []), '-c:v', 'copy', '-movflags', '+faststart', path.join(dir, `${ep.id}.mp4`)], { stdio: 'inherit' });
   if ((await once(ff, 'close'))[0]) throw new Error('ffmpeg 실패');
   parts.forEach(p => fs.rmSync(p)); fs.rmSync(list); console.log(`${ep.id}.mp4 ${total.toFixed(1)}초`);
   }

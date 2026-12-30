@@ -1,0 +1,64 @@
+name: 소리만 만들어 듣기
+
+# 영상을 그리지 않고 음향팀의 결과만 빨리 들어 본다. 결과는 '숏폼 보관함' 초안에 저장하고, 어디에도 올리지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episodes 안의 파일 이름"
+        required: true
+      remix:
+        description: "만들어 둔 목소리로 음악과 효과음만 다시 섞기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: marketing
+    env:
+      EPISODE: ${{ inputs.episode }}
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: ${{ !inputs.remix }}
+        with:
+          path: ~/.cache/supertonic3
+          key: supertonic3-1.3.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-medium-1
+      - name: 무료 도구 설치
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q supertonic==1.3.1 -r requirements.txt faster-whisper
+      - name: 소리 만들기
+        run: |
+          mkdir -p "out/$EPISODE" old
+          gh release download shorts -p "$EPISODE.wav" -D old || true
+          if [ "${{ inputs.remix }}" = true ]; then
+            gh release download shorts -p "$EPISODE.voices.npz" -D old && mv "old/$EPISODE.voices.npz" "out/$EPISODE/voices.npz"
+            python sound.py "episodes/$EPISODE.json" --remix
+          else
+            python sound.py "episodes/$EPISODE.json"
+          fi
+          cp "out/$EPISODE/voices.npz" "$EPISODE.voices.npz"
+          cp "out/$EPISODE/sound.wav" "$EPISODE.sound.wav"
+          gh release upload shorts "$EPISODE.voices.npz" "$EPISODE.sound.wav" --clobber
+      - name: 발음 검사와 청음 평론
+        run: |
+          python listen.py "episodes/$EPISODE.json" &
+          (cd .. && python -m marketing.audio.critic "marketing/out/$EPISODE/sound.wav" $(ls "marketing/old/$EPISODE.wav" 2>/dev/null)) || echo "[청음평론팀] 듣지 못했습니다."
+          wait
