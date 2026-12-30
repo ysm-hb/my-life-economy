@@ -161,6 +161,8 @@ def main():
     if "--remix" in sys.argv and (out / "timing.json").exists():  # 이미 그린 영상과 어긋나지 않게
         timing = json.loads((out / "timing.json").read_text("utf-8"))
         length = timing[-1]["start"] + timing[-1]["dur"]
+        for t, line, voice in zip(timing, lines, voices):  # 다시 녹음한 대사는 길이가 조금 다르다
+            t["voice"] = t["voice"] if line.get("silent") else round(len(voice) / RATE, 3)
     scenes = scenes_of(lines, timing)
     quiet = [(t["start"], t["start"] + t["dur"]) for t, line in zip(timing, lines) if line.get("quiet")]
 

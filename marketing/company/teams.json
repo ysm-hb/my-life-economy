@@ -42,6 +42,7 @@
       ["현장음팀", "새소리, 풀벌레, 비, 시계", "auto", "audio/ambience.py"],
       ["믹싱팀", "말은 또렷하게, 크기는 알맞게", "auto", "audio/mixer.py"],
       ["발음 검사원", "받아 적어 대본과 비교", "auto", "listen.py"],
+      ["재녹음 담당", "안 들리는 대사만 다시 녹음", "auto", "retake.py"],
       ["청음 평론가", "완성된 소리를 듣고 채점", "call", "audio/critic.py"]]},
     {"group": "후반", "name": "편집팀", "job": "넘기지 않게 박자를 만듭니다", "new": true, "members": [
       ["컷 편집자", "1~2초마다 바꾸고 감정에서 머물기", "auto", "stage.js"],

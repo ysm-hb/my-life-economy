@@ -12,6 +12,11 @@ on:
         type: boolean
         default: false
 
+      retake:
+        description: "remix와 함께: 잘 안 들리는 대사만 다시 녹음하기"
+        type: boolean
+        default: false
+
 permissions:
   contents: write
 
@@ -32,7 +37,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/cache@v4
-        if: ${{ !inputs.remix }}
+        if: ${{ !inputs.remix || inputs.retake }}
         with:
           path: ~/.cache/supertonic3
           key: supertonic3-1.3.1
@@ -51,6 +56,7 @@ jobs:
           if [ "${{ inputs.remix }}" = true ]; then
             gh release download shorts -p "$EPISODE.voices.npz" -D old && mv "old/$EPISODE.voices.npz" "out/$EPISODE/voices.npz"
             gh release download shorts -p "$EPISODE.timing.json" -D old && mv "old/$EPISODE.timing.json" "out/$EPISODE/timing.json" || true
+            [ "${{ inputs.retake }}" = true ] && python retake.py "episodes/$EPISODE.json" --fit
             python sound.py "episodes/$EPISODE.json" --remix
           else
             python sound.py "episodes/$EPISODE.json"

@@ -49,6 +49,28 @@ class Studio(unittest.TestCase):
         srt = editing.subtitles([{"text": "안녕"}], [{"start": 61, "lead": .12, "voice": 1, "dur": 2}])
         self.assertIn("00:01:01,120 --> 00:01:02,620\n안녕", srt)
 
+    def test_retake_keeps_the_clearest_and_fits(self):
+        try:
+            import numpy as np
+            import sys
+            sys.path.insert(0, str(ROOT))
+            import retake
+        except ImportError:
+            self.skipTest("numpy 없음")
+        from types import SimpleNamespace as Fake
+        takes = iter([3, 1.5, 1.2])  # 첫 번째는 너무 길어서 듣지도 않는다
+        said, heard = [], iter(["돕비대", "그럼 내일", "그럼 내일은 또 두 배다"])
+        model = Fake(transcribe=lambda *a, **k: ([Fake(text=next(heard))], None))
+        real, retake.say = retake.say, lambda tts, text, role, speed: said.append((text, speed)) or np.zeros(int(next(takes) * retake.RATE))
+        try:
+            voice, first, best, _ = retake.pick(model, lambda: None, {"text": "그럼 내일은, 또 두 배다!"}, {}, np.zeros(retake.RATE), 1.7)
+        finally:
+            retake.say = real
+        self.assertLess(first, .5)
+        self.assertEqual(best, 1)
+        self.assertEqual(len(voice), int(1.2 * retake.RATE))
+        self.assertEqual(len(said), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
