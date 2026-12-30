@@ -27,11 +27,12 @@ def main():
         clip = sound[int(t["start"] * rate): int((t["start"] + t["dur"]) * rate)]
         clip = np.interp(np.arange(0, len(clip) / rate, 1 / 16000), np.arange(len(clip)) / rate, clip).astype("float32")
         heard = "".join(s.text for s in model.transcribe(clip, language="ko", beam_size=5)[0]).strip()
-        score = difflib.SequenceMatcher(None, plain(line["text"]), plain(heard)).ratio()
+        score = max(difflib.SequenceMatcher(None, plain(said), plain(heard)).ratio() for said in (line["text"], line.get("say", line["text"])))
         bad += score < .6
         print(f"[발음] {score:.2f} 대본: {line['text']} / 들림: {heard}")
     if bad > 2:
-        sys.exit(f"대본과 다르게 들리는 대사가 {bad}개입니다.")
+        print(f"대본과 다르게 들리는 대사가 {bad}개입니다.")
+        sys.exit(3)  # 3은 검사 결과가 나쁘다는 뜻. 도구를 못 받은 오류와 구분한다
 
 
 if __name__ == "__main__":

@@ -44,6 +44,8 @@ def check(ep, original, knowledge=False):
             problems.append(at + ": 항목 모양이 아닙니다")
             continue
         text(at + ".text", line.get("text"), 4, 38)
+        if "say" in line:
+            text(at + ".say", line["say"], 4, 45)
         if "big" in line:
             text(at + ".big", line["big"], 2, 18)
         if "small" in line:

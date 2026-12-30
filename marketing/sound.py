@@ -177,7 +177,8 @@ def say(tts, text, role, speed=1):
 def speak(lines, cast):
     tts, out = load_tts(), []
     for line in lines:
-        voice = say(tts, line["text"], cast[line.get("voice_as", line["who"])], line.get("speed", 1))
+        voice = say(tts, line.get("say", line["text"]),  # say: 자막과 다르게 읽을 말 (0원 → 빵 원)
+                    cast[line.get("voice_as", line["who"])], line.get("speed", 1))
         out.append(echo(voice) if line.get("echo") else voice)
     return out
 
