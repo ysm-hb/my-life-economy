@@ -101,6 +101,9 @@ def effect(kind):
     if kind == "squeak":  # 새끼가 튀어나오는 소리
         t = np.arange(int(RATE * .14)) / RATE
         return .13 * np.sin(2 * np.pi * (900 * t + 3800 * t * t)) * np.sin(np.pi * t / .14)
+    if kind in ("grow", "shrink"):  # 몸이 커지고 작아지는 소리
+        slide = 620 * t if kind == "grow" else -420 * t
+        return .17 * np.sin(2 * np.pi * ((300 if kind == "grow" else 620) + slide / 2) * t) * np.sin(np.pi * np.minimum(1, t / .5)) ** .5
     if kind == "jump":  # 뿅
         return .16 * np.sin(2 * np.pi * (380 * t + 700 * t * t)) * np.exp(-t * 7)
     if kind == "big":  # 딩
@@ -216,6 +219,11 @@ def main():
             put(sfx, t["start"] + .3, effect("chest"))
         if line.get("spoons"):
             put(sfx, t["start"] + .5, effect("spoon"))
+        turn = t["start"] + t["dur"] * .45  # stage.js의 CHANGE와 같은 때
+        if any(isinstance(v, list) for v in line.get("heads", {}).values()):  # 마을의 규칙이 움직이면 늘 같은 소리가 난다
+            put(sfx, turn, effect("big"))
+        if sizes := [v for v in line.get("size", {}).values() if isinstance(v, list)]:
+            put(sfx, turn, effect("grow" if sizes[0][1] > sizes[0][0] else "shrink"))
         if line.get("quiet"):  # 조용한 장면에는 장면 전환 소리를 넣지 않는다
             continue
         put(sfx, t["start"] + (.42 if act == "drop" else 0), effect(act if act in ("drop", "jump") else "cut"))

@@ -1,6 +1,7 @@
 {
  "id": "009-tiny",
  "title": "매일 작아지는 사장님",
+ "ask": "여러분을 위해 조용히 작아졌던 사람은 누구인가요?",
  "villain": "돌려막는 빚",
  "summary": "빚을 새 빚으로 갚으면 이자가 쌓여 빚이 더 늘 수 있어요. 갚을 여유가 생기면 이자율이 높은 빚부터 갚는 것이 전체 이자를 줄이는 데 유리해요.",
  "todo": "빚이 있다면 이자율이 높은 순서로 적어 보기",
@@ -25,11 +26,12 @@
      1,
      0.6
     ]
-   }
+   },
+   "voice_as": "starter"
   },
   {
    "who": "narrator",
-   "text": "순자 사장님은, 어제보다 또 작아졌다.",
+   "text": "우리 사장님은, 어제보다 또 작아졌다.",
    "shot": "pair",
    "on": [
     "senior",
@@ -43,7 +45,8 @@
      0.9,
      0.74
     ]
-   }
+   },
+   "voice_as": "starter"
   },
   {
    "who": "midlife",
@@ -78,11 +81,12 @@
    ],
    "act": "warm",
    "set": "market",
-   "mood": "day"
+   "mood": "day",
+   "voice_as": "starter"
   },
   {
    "who": "narrator",
-   "text": "그리고 사장님은, 계산대에 손이 안 닿았다.",
+   "text": "이제 사장님은, 계산대에 손이 안 닿았다.",
    "shot": "close",
    "on": [
     "senior"
@@ -93,7 +97,8 @@
    "size": {
     "senior": 0.67
    },
-   "counter": true
+   "counter": true,
+   "voice_as": "starter"
   },
   {
    "who": "starter",
@@ -142,7 +147,7 @@
   },
   {
    "who": "narrator",
-   "text": "수빈은, 월급봉투 뒷면을 봤다.",
+   "text": "그때, 월급봉투 뒤에 비친 글씨를 봤다.",
    "shot": "close",
    "on": [
     "starter"
@@ -150,7 +155,8 @@
    "act": "think",
    "set": "market",
    "mood": "night",
-   "fade": "black"
+   "fade": "black",
+   "voice_as": "starter"
   },
   {
    "who": "starter",
@@ -202,7 +208,7 @@
   },
   {
    "who": "narrator",
-   "text": "수빈은 말없이, 무릎을 꿇고 눈을 맞췄다.",
+   "text": "나는 말없이, 무릎을 꿇고 눈을 맞췄다.",
    "shot": "pair",
    "on": [
     "starter",
@@ -216,7 +222,8 @@
    },
    "kneel": "starter",
    "hold": 0.8,
-   "quiet": true
+   "quiet": true,
+   "voice_as": "starter"
   },
   {
    "who": "starter",
@@ -251,7 +258,8 @@
    "bowls": 5,
    "size": {
     "senior": 0.62
-   }
+   },
+   "voice_as": "starter"
   },
   {
    "who": "monster",
@@ -292,7 +300,8 @@
     ]
    },
    "fade": "white",
-   "counter": true
+   "counter": true,
+   "voice_as": "starter"
   },
   {
    "who": "senior",

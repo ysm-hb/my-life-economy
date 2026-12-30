@@ -34,6 +34,7 @@ def check(ep, original, knowledge=False):
     text("summary", ep.get("summary"), 20, 200)
     text("todo", ep.get("todo"), 6, 60)
     text("villain", ep.get("villain"), 2, 10)
+    text("ask", ep.get("ask", "여러분은 어떠세요?"), 6, 60)
     lines = ep["lines"]
     if not 10 <= len(lines) <= 20:
         problems.append("lines: 10~20개여야 합니다")

@@ -49,7 +49,7 @@ AI로 만든 이야기와 목소리입니다. 세금, 법률, 투자 조언이 �
 ```
 **고정 댓글**
 ```
-{ASK} {PINNED}
+{ep.get('ask', ASK)} {PINNED}
 ```
 **올릴 때 확인**
 - [ ] 표지는 함께 받은 jpg로 고르기
@@ -68,7 +68,7 @@ def instagram(ep):
 {ep['summary']}
 
 ✔ 오늘 할 일: {ep['todo']}
-{ASK}
+{ep.get('ask', ASK)}
 
 {INSTA_MORE}
 

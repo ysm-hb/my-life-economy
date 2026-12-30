@@ -1,6 +1,7 @@
 {
  "id": "008-zero",
  "title": "우리 아빠 통장은 늘 0원",
+ "ask": "여러분 부모님 머리 위에는, 지금 얼마가 떠 있을까요?",
  "villain": "0원",
  "summary": "잔액은 지금 남은 돈만 보여줘요. 돈이 어디서 들어와 어디로 나갔는지는 입출금 내역을 봐야 알 수 있어요.",
  "todo": "이번 달 내 통장에서 나간 돈 세 가지 찾아보기",
@@ -33,7 +34,8 @@
     "midlife": "0원",
     "family": "84만",
     "student": "?"
-   }
+   },
+   "voice_as": "student"
   },
   {
    "who": "narrator",
@@ -47,11 +49,12 @@
    "mood": "day",
    "heads": {
     "student": "?"
-   }
+   },
+   "voice_as": "student"
   },
   {
    "who": "narrator",
-   "text": "도윤이 아빠는, 늘 0원이었다.",
+   "text": "우리 아빠는, 늘 0원이었다.",
    "shot": "close",
    "on": [
     "midlife"
@@ -61,7 +64,8 @@
    "mood": "day",
    "heads": {
     "midlife": "0원"
-   }
+   },
+   "voice_as": "student"
   },
   {
    "who": "family",
@@ -152,7 +156,8 @@
    "act": "stun",
    "set": "home",
    "mood": "night",
-   "fade": "black"
+   "fade": "black",
+   "voice_as": "student"
   },
   {
    "who": "narrator",
@@ -169,7 +174,8 @@
     "들어온 돈",
     "새벽 · 낮 · 밤",
     "하루에 세 번"
-   ]
+   ],
+   "voice_as": "student"
   },
   {
    "who": "student",
@@ -196,7 +202,7 @@
   },
   {
    "who": "narrator",
-   "text": "매일 밤, 똑같은 이름 하나.",
+   "text": "매일 밤 아빠가 돈을 보낸 사람은… 나였다.",
    "shot": "letter",
    "on": [],
    "act": "idle",
@@ -207,13 +213,14 @@
     "김도윤",
     "김도윤",
     "김도윤",
-    " "
+    "대학 갈 때"
    ],
-   "quiet": true
+   "quiet": true,
+   "voice_as": "student"
   },
   {
    "who": "starter",
-   "text": "도윤아. 네 머리 위에, 얼마가 떠 있는 줄 알아?",
+   "text": "말하지 말랬는데… 네 머리 위, 얼마인 줄 알아?",
    "shot": "pair",
    "on": [
     "starter",
@@ -249,7 +256,7 @@
   },
   {
    "who": "narrator",
-   "text": "도윤은, 아빠에게 달렸다.",
+   "text": "나는, 아빠에게 달렸다.",
    "shot": "close",
    "on": [
     "student"
@@ -259,7 +266,8 @@
    "mood": "sunset",
    "heads": {
     "student": "2,190만"
-   }
+   },
+   "voice_as": "student"
   },
   {
    "who": "student",
@@ -296,10 +304,26 @@
   },
   {
    "who": "narrator",
-   "text": "도윤은 말없이, 동전 하나를 쥐여 줬다.",
+   "text": "나는 말없이, 동전 하나를 쥐여 드렸다.",
    "shot": "pair",
    "on": [
     "student",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "midlife": "0원"
+   },
+   "quiet": true,
+   "voice_as": "student"
+  },
+  {
+   "who": "narrator",
+   "text": "그날, 아빠 머리 위에 처음 숫자가 떴다.",
+   "shot": "close",
+   "on": [
     "midlife"
    ],
    "act": "warm",
@@ -311,8 +335,10 @@
      "500원"
     ]
    },
-   "hold": 1.2,
-   "quiet": true
+   "hold": 1.3,
+   "quiet": true,
+   "speed": 0.92,
+   "voice_as": "student"
   }
  ],
  "end": {
