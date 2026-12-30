@@ -85,7 +85,7 @@ jobs:
   draw:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80  # 가끔 유난히 느린 컴퓨터가 걸린다
     strategy:
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8]

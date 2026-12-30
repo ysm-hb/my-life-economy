@@ -125,7 +125,7 @@ def stage_voice(voices, lines, timing, length):
         on, who = line.get("on", []), line["who"]
         pan = 0 if who == "narrator" or len(on) < 2 or who not in on else -.12 if on.index(who) == 0 else .12
         both = np.stack([voice * (1 - max(0, pan)), voice * (1 + min(0, pan))], 1)
-        name, much = ("memory", .5) if line.get("echo") else ("hall", .3) if monster else ("home", .1) if who == "narrator" else (line.get("set") or "home", .16)
+        name, much = ("memory", .5) if line.get("echo") else ("hall", .17) if monster else ("home", .1) if who == "narrator" else (line.get("set") or "home", .16)
         at = int((t["start"] + t["lead"]) * RATE)
         dry[at:at + len(both)] += both
         tail = mixer.wet(both, name) * much

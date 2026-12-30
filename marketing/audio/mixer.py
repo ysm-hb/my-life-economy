@@ -50,6 +50,8 @@ def polish(voice, monster=False):
     """대사 한 줄: 웅웅거림을 덜고, 발음이 들리는 높이를 살리고, 치찰음을 누른다"""
     voice = low_cut(voice, 55 if monster else 85)
     voice = bell(bell(bell(voice, 280, -2.5, .9), 3100, 2.8, .8), 10500, 2.5, .7)
+    if monster:  # 악역의 낮은 울림은 남기되, 자음이 묻히지 않게 말소리 높이를 앞으로 꺼낸다
+        voice = bell(bell(voice, 190, -4, .8), 2100, 4, .7)
     hiss = band(voice, 5500, 11000)
     heavy = np.sqrt(uniform_filter1d(hiss ** 2, int(.012 * RATE)).clip(0))
     voice = voice - hiss * np.clip(1 - .035 / (heavy + 1e-6), 0, .6)

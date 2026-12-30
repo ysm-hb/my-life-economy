@@ -50,6 +50,7 @@ jobs:
           gh release download shorts -p "$EPISODE.wav" -D old || true
           if [ "${{ inputs.remix }}" = true ]; then
             gh release download shorts -p "$EPISODE.voices.npz" -D old && mv "old/$EPISODE.voices.npz" "out/$EPISODE/voices.npz"
+            gh release download shorts -p "$EPISODE.timing.json" -D old && mv "old/$EPISODE.timing.json" "out/$EPISODE/timing.json" || true
             python sound.py "episodes/$EPISODE.json" --remix
           else
             python sound.py "episodes/$EPISODE.json"
@@ -57,6 +58,16 @@ jobs:
           cp "out/$EPISODE/voices.npz" "$EPISODE.voices.npz"
           cp "out/$EPISODE/sound.wav" "$EPISODE.sound.wav"
           gh release upload shorts "$EPISODE.voices.npz" "$EPISODE.sound.wav" --clobber
+          # 그림의 시간표가 그대로면 완성된 영상의 소리만 새것으로 바꾼다
+          if [ "${{ inputs.remix }}" = true ] && [ -f "out/$EPISODE/timing.json" ] && gh release download shorts -p "$EPISODE.mp4" -D old; then
+            long=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "old/$EPISODE.mp4"); new=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EPISODE.sound.wav")
+            if python -c "import sys; sys.exit(abs($long - $new) > .1)"; then
+              ffmpeg -y -loglevel error -i "old/$EPISODE.mp4" -i "$EPISODE.sound.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$EPISODE.mp4"
+              gh release upload shorts "$EPISODE.mp4" --clobber
+            else
+              echo "[마감 담당] 영상과 소리의 길이가 달라 바꾸지 않았습니다 ($long / $new)"
+            fi
+          fi
       - name: 발음 검사와 청음 평론
         run: |
           python listen.py "episodes/$EPISODE.json" &
