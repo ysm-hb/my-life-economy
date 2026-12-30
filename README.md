@@ -73,9 +73,13 @@ python -m http.server 8000 -d site
 | 이야기감독 | 첫 대사, 이어짐, 반전, 마지막을 채점해 약하면 반려 | `company/prompts/story_editor.md` |
 | 콘텐츠심의부 | 사실, 숫자, 권유 표현, 남의 상표 검사 | `company/review_desk.py` |
 | 제작부 (미술, 조명, 촬영, 편집) | 무대, 캐릭터, 카메라, 자막 | `stage.js`, `render.mjs` |
-| 음성·음악부 | 목소리, 직접 합성한 음악과 효과음 | `sound.py` |
-| 음성검수부 | 받아쓰기로 발음 확인 | `listen.py` |
+| 음향팀: 성우부 | 배역마다 다른 목소리 | `sound.py`, `cast.json`, `audition.py` |
+| 음향팀: 작곡팀 | 장면의 감정에 맞춘 곡, 실제 악기 연주 | `audio/score.py`, `audio/instruments.py` |
+| 음향팀: 효과음팀, 현장음팀 | 발소리와 동전 소리, 새소리와 빗소리 | `audio/foley.py`, `audio/ambience.py` |
+| 음향팀: 믹싱팀 | 또렷한 대사, -14 LUFS | `audio/mixer.py` |
+| 음향팀: 발음검사부, 청음평론팀 | 받아쓰기로 발음 확인, 완성된 소리 채점 | `listen.py`, `audio/critic.py` |
 | 유튜브관리부, 인스타관리부 | 제목, 설명, 태그, 확인표, 댓글 답변 기준 | `company/channel_desks.py` |
 
 선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료). Actions > **유튜브 연결 확인**으로 시험할 수 있습니다. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
-목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다.
+목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다. 악기와 효과음은 모두 CC0 음원이고 출처는 `marketing/audio/samples/LICENSES.md`에 있습니다.
+소리만 빨리 들어 보려면 Actions > **소리만 만들어 듣기**를 씁니다.
