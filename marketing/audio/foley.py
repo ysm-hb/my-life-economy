@@ -42,7 +42,7 @@ def impact(track, at, loud=1.0):
     put(track, at - peak / RATE, swell[: peak + RATE // 2] * np.concatenate([np.ones(peak), np.linspace(1, 0, RATE // 2)])[: peak + RATE // 2, None])
     put(track, at, hit("drum", 1, .8 * loud))
     put(track, at, sub(1.6, 78, 41, .5 * loud))
-    put(track, at, play("cellos_trem", 40, 1.6, .7 * loud))
+    put(track, at, play("cellos_trem", 40, 1.6, .45 * loud))
 
 
 def coin(track, at, up=True):

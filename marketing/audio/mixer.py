@@ -100,19 +100,40 @@ def limit(x, ceiling):
 
 def master(x):
     x = low_cut(x, 28)
-    x = squeeze(x, -13, 1.6, .02, .2)
+    x = squeeze(x, -12, 1.25, .02, .2)
     for _ in range(3):  # 크기를 맞추고 넘치는 순간만 누르기를 되풀이한다
         x = limit(x * db(TARGET - loudness(x)), CEILING - .4)
     return x * min(1, db(CEILING - true_peak(x)))
 
 
-def blend(talk, talk_wet, sfx, back, air):
+def clear(talk, rest, spans, want=16.0):
+    """대사 한 줄마다, 말이 들리는 높이에서 목소리가 나머지 소리보다 want dB 이상 크도록 나머지를 더 줄인다"""
+    ears = butter(2, [300, 4000], "bandpass", fs=RATE, output="sos")
+    voice, others = (sosfiltfilt(ears, x.mean(1)) for x in (talk, rest))
+    gain, margins = np.zeros(len(talk)), []
+    for start, end in spans:
+        a, b = int(start * RATE), int(end * RATE)
+        loud = voice[a:b][np.abs(voice[a:b]) > .01]
+        if len(loud) < 100:
+            continue
+        margin = 10 * np.log10((loud ** 2).mean() / (np.mean(others[a:b] ** 2) + 1e-10))
+        margins.append(margin)
+        gain[max(0, a - int(.12 * RATE)): b + int(.1 * RATE)] = -np.clip(want - margin, 0, 16)
+    return db(glide(gain, .18))[:, None], margins
+
+
+def blend(talk, talk_wet, sfx, back, air, spans):
     """말할 때 음악이 비켜선다. 전체를 줄이면서 목소리가 있는 높이만 한 번 더 비운다."""
     n = len(talk)
-    voice = np.abs(talk).max(1) if talk.ndim == 2 else np.abs(talk)
-    busy = np.clip(glide(maximum_filter1d((voice > .02).astype(float), int(.35 * RATE)), .22), 0, 1)[:, None]
+    busy = np.zeros(n)
+    for start, end in spans:
+        busy[max(0, int((start - .15) * RATE)): int((end + .15) * RATE)] = 1
+    busy = glide(busy, .25)[:, None]
     back, sfx, air = back[:n], sfx[:n], air[:n]
     middle = sosfiltfilt(butter(1, [900, 4200], "bandpass", fs=RATE, output="sos"), back, axis=0)
-    back = (back - middle * .45 * busy) * (1 - .52 * busy)
-    dry = talk if talk.ndim == 2 else np.repeat(talk[:, None], 2, 1)
-    return dry + talk_wet[:n] + sfx * (1 - .18 * busy) + back + air * (1 - .3 * busy)
+    rest = (back - middle * .5 * busy) * (1 - .45 * busy) + sfx * (1 - .15 * busy) + air * (1 - .25 * busy)
+    if not spans:
+        return rest
+    gain, margins = clear(talk, rest, spans)
+    print("[믹싱팀] 줄마다 목소리가 앞선 정도(dB), 고치기 전:", " ".join(f"{m:.0f}" for m in margins), "/ 고친 뒤:", " ".join(f"{m:.0f}" for m in clear(talk, rest * gain, spans)[1]))
+    return talk + talk_wet[:n] + rest * gain

@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from audio import ambience, foley, mixer, score  # noqa: E402
 
 RATE = 44100
-MUSIC, SFX = .55, .8  # 목소리를 1로 볼 때 음악과 효과음의 크기
+MUSIC, SFX = .5, 1.0  # 목소리를 1로 볼 때 음악과 효과음의 크기
 ROOT = Path(__file__).parent
 
 
@@ -79,7 +79,7 @@ def plan(lines, voices):
     """대사마다 시작과 길이를 정한다. 영상도 이 시간표를 따른다."""
     timing, start = [], 0.0
     for i, line in enumerate(lines):
-        lead = .5 if line.get("act") == "drop" else .35 if line.get("fade") else .12
+        lead = .5 if line.get("act") == "drop" or line.get("shot") == "giant" else .35 if line.get("fade") else .12
         length = .05 if line.get("silent") else len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
         gap = 1.9 if line.get("mute") and line["who"] != "narrator" else 0  # 소리 없는 말이 떨어질 틈
         dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
@@ -121,7 +121,7 @@ def stage_voice(voices, lines, timing, length):
         if line.get("silent"):
             continue
         monster = line["who"] == "monster"
-        voice = mixer.polish(voice, monster) * mixer.db({"shock": 1.5, "stun": -.5}.get(line.get("act"), 0) - (1 if line.get("quiet") else 0))
+        voice = mixer.polish(voice, monster) * mixer.db({"shock": 2.5, "run": 1, "jump": 1, "stun": -1}.get(line.get("act"), 0) - (3 if line.get("quiet") else 0))
         on, who = line.get("on", []), line["who"]
         pan = 0 if who == "narrator" or len(on) < 2 or who not in on else -.12 if on.index(who) == 0 else .12
         both = np.stack([voice * (1 - max(0, pan)), voice * (1 + min(0, pan))], 1)
@@ -159,8 +159,9 @@ def main():
     sfx = sfx + mixer.wet(sfx, "town")[: len(sfx)] * .2
     air = ambience.make(length, lines, timing)
     dry, wet = stage_voice(voices, lines, timing, length) if voices else (np.zeros_like(music), np.zeros_like(music))
+    spans = [(t["start"] + t["lead"], t["start"] + t["lead"] + t["voice"]) for t, line in zip(timing, lines) if voices and not line.get("silent")]
     parts = {"목소리": dry * 1.15, "음악": music * MUSIC, "효과음": sfx * SFX, "현장음": air}
-    mix = mixer.blend(parts["목소리"], wet, parts["효과음"], parts["음악"], parts["현장음"])
+    mix = mixer.blend(parts["목소리"], wet, parts["효과음"], parts["음악"], parts["현장음"], spans)
     mix = mix[: int(length * RATE)]
     fade = np.ones(len(mix))
     fade[-RATE:] = np.linspace(1, 0, RATE) ** 1.5

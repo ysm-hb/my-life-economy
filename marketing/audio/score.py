@@ -12,7 +12,7 @@ THEME = [
     [(77, 1.5), (76, .5), (74, 1), (77, 1)], [(79, 2), (76, 2)], [(81, 1.5), (79, .5), (76, 2)], [(74, 4)],
 ]
 MOODS = {  # 빠르기, 화음, 편성
-    "day": (104, [F, C, DM, BB], "light"),
+    "day": (92, [DM, BB, F, C], "light"),
     "evil": (84, [DM, DM, BB, A7], "threat"),
     "night": (66, [DM, BB, GM, A7], "still"),
     "sunset": (76, [BB, C, AM, DM], "heart"),
@@ -41,8 +41,8 @@ def cue(length, mood, first, power, quiet, rng):
         if style == "light":
             for i in range(4):
                 key = triad[(0, 2, 1, 2)[i]]
-                note("violins_pizz", key + 12, at + i * .5, .5, (.5 if i else .62) * (.55 if hush else 1))
-            note("bass_pizz", root, at, 1, .7)
+                note("violins_pizz", key + 12, at + i * .5, .5, (.42 if i else .55) * (.55 if hush else 1))
+            note("bass_pizz", root, at, 1, .6)
             if not hush:
                 note("cellos_pizz", triad[0] - 5 if strong else triad[1] - 12, at + 1, 1, .5)
                 if bar % 4 == 3 and strong:  # 주제 가락의 토막
@@ -101,7 +101,7 @@ def compose(length, scenes, quiet, stops, seed=7):
         part, place[mood] = cue(end - start, mood, place.get(mood, 0), min(1, (start + end) / 2 / length * 1.15),
                                 lambda t, s=start: any(a <= s + t + .05 < b for a, b in quiet), rng)
         size = int((end - start) * RATE)
-        out = int((1.4 if mood in ("sunset", "flashback", "night") else .5) * RATE)  # 다음 장면으로 여운을 남긴다
+        out = int((1.4 if mood in ("sunset", "flashback", "night") else .9) * RATE)  # 다음 장면으로 여운을 남긴다
         part = part[: size + out]
         part[-out:] *= np.linspace(1, 0, out)[:, None] ** 2
         put(track, start, part)
