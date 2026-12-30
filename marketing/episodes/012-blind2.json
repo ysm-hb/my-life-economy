@@ -1,5 +1,6 @@
 {
- "id": "012-blind2", "look": "film",
+ "id": "012-blind2",
+ "look": "film",
  "title": "보상금이 먼저 오는 마을 2편",
  "names": {
   "starter": "최수빈",
@@ -368,12 +369,13 @@
    "view": true,
    "viewer": "midlife",
    "speed": 0.88,
-   "hold": 1.6,
+   "hold": 2,
    "quiet": true
   }
  ],
  "end": {
   "who": "narrator",
   "text": "더 많은 정보는, 내 생에 경제."
- }
+ },
+ "next": "3편에서 계속"
 }

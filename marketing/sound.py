@@ -79,7 +79,7 @@ def plan(lines, voices):
     """대사마다 시작과 길이를 정한다. 영상도 이 시간표를 따른다."""
     timing, start = [], 0.0
     for i, line in enumerate(lines):
-        lead = .5 if line.get("act") == "drop" or line.get("shot") == "giant" else .35 if line.get("fade") else .12
+        lead = .5 if line.get("act") == "drop" or line.get("shot") == "giant" or line.get("after") else .35 if line.get("fade") else .12
         length = .05 if line.get("silent") else len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
         gap = 1.9 if line.get("mute") and line["who"] != "narrator" else 0  # 소리 없는 말이 떨어질 틈
         dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (1.8 if i == len(lines) - 1 else 0), 3)
@@ -149,7 +149,9 @@ def main():
     cast = json.loads((ROOT / "cast.json").read_text("utf-8"))
     out = ROOT / "out" / episode["id"]
     out.mkdir(parents=True, exist_ok=True)
-    lines = [*episode["lines"], episode["end"]]
+    lines = [*episode["lines"], {**episode["end"], "after": episode.get("look") == "film"}]
+    if episode.get("next"):  # 이어지는 이야기는 "2편에서 계속"이 뜰 틈을 둔다
+        lines[-2] = {**lines[-2], "hold": lines[-2].get("hold", 0) + .8}
     if "--remix" in sys.argv:
         with np.load(out / "voices.npz") as saved:
             voices = [saved[f"v{i}"] / 32767 for i in range(len(lines))]
