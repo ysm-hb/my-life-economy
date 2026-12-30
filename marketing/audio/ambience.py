@@ -50,7 +50,7 @@ def make(length, lines, timing):
     n = int(length * RATE) + RATE * 6
     total, rng = np.zeros((n, 2)), np.random.default_rng(11)
 
-    def where(test, soft=.35):
+    def where(test, soft=.8):
         on = np.zeros(n)
         for t, line in zip(timing, lines):
             if test(line):
