@@ -237,7 +237,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   let eyes = (t + i * .9 + .5) % 2.9 < .11 ? 'blink' : 'open', mouth = 0, brow = 'flat';
   const both = (x, z) => arms.forEach((a, k) => a.rotation.set(x, 0, (k ? 1 : -1) * z));
   if (mon) {
-    mouth = 3; brow = 'mad'; arms.forEach((a, k) => a.rotation.set(-.45 + Math.sin(t * 5 + k) * .25, 0, (k ? 1 : -1) * .4));
+    mouth = FILM ? 0 : 3; brow = 'mad'; arms.forEach((a, k) => a.rotation.set(-.45 + Math.sin(t * 5 + k) * .25, 0, (k ? 1 : -1) * .4));
     if (act === 'drop') { const k = clamp(t / .42); g.position.y = 13 * (1 - k * k); if (k === 1) { const s = Math.exp(-(t - .42) * 6) * Math.cos((t - .42) * 20) * .3; g.scale.set(1 + s, 1 - s, 1 + s); } }
     if (act === 'loom') { g.scale.setScalar(1 + ease(t / dur) * .14); g.rotation.x = .1; } if (act === 'cry') { mouth = 4; brow = 'sad'; g.scale.setScalar(1 - ease(t / dur) * .35); }
   } else if (me) {
@@ -259,7 +259,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (act === 'wave') { arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9 + i) * .35); eyes = 'happy'; mouth = 3; brow = 'up'; g.position.y = Math.abs(Math.sin(t * 4.5 + i * .8)) * .2; }
   const hush = muteStart(line, voiceEnd); if (line.mute?.who === p.id && t > hush && t < hush + 1) { mouth = [2, 1, 2, 0][Math.floor((t - hush) * 9) % 4]; eyes = act === 'warm' ? 'happy' : 'open'; brow = act === 'warm' ? 'mad' : 'sad'; }
   else if (talking && FILM && NOW?.mouth && !mon) mouth = +(NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0);
-  else if (talking && FILM && NOW?.mouth) mouth = { 0: 0, 1: 1, 2: 3, 6: 2, 7: 1 }[NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0];
+  else if (talking && FILM && NOW?.mouth) mouth = { 0: 0, 1: 1, 2: 3, 6: 6, 7: 7 }[NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0];
   else if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
   if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
@@ -267,7 +267,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (!mon && ['night', 'evil'].includes(line.mood) && mouth === 0 && !talking && eyes !== 'happy') mouth = 5; // 심각한 밤에는 웃지 않는다
   if (!mon && act === 'run' && !speaker && ['night', 'evil'].includes(line.mood)) { eyes = 'wide'; brow = 'sad'; mouth = 4; } // 급하게 뛰는 얼굴
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
-  if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
+  if (mon && line.shot === 'giant') { if (!FILM) mouth = 3; both(-.3, .5); }
   p.face.material.map = faceOf(p, eyes, mouth, brow); p.face.material.needsUpdate = true;
   if (talking && mouth === 0 && !mon && (act === 'stun' || ['night', 'evil'].includes(line.mood))) mouth = 5;
   if (line.crier === p.id) { eyes = 'blink'; brow = 'sad'; mouth = Math.sin(t * 9) > 0 ? 2 : 4; head.rotation.x = .1; body.position.x = Math.sin(t * 24) * .015; }
@@ -345,7 +345,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   const push = ease((line.ct ?? t) / (line.cdur ?? dur)), drift = (line.ct ?? t) / (line.cdur ?? dur) - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
-  else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5), 0); }
+  else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5) - (mon ? (big ? .75 : .55) : 0), 0); }
   else if (line.shot === 'over') { const me = on.includes(line.who) ? line.who : on[0], other = on.find(x => x !== me); put(me, -.55 * side, -.6, .12 * side); if (other) put(other, 1.25 * side, 3.3, Math.PI - .25 * side); look(1.05 * side + drift * .4, 2.75, 9.4 - push * .6, -.35 * side, 1.95, 0); }
   else if (line.shot === 'aerial') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 1.2, 0)); look(drift * 3 + 5, 11 - push * 1.6, 17 - push * 2, 0, 1.2, -1.5); }
   else if (line.shot === 'floor') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.9, i ? -.4 : .8, 0)); look(-1.6 * side + drift * .8, .5, 9.6 - push * .9, .2 * side, 2.5, 0); }
@@ -360,7 +360,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'monster') { const hero = on.find(x => x !== 'monster'); put('monster', .85, -1.3, -.14, 1.2); if (hero) put(hero, -1.35, 2.1, line.act === 'drop' ? .2 : .5, .8); const hit = line.act === 'drop' && t > .42 ? Math.exp(-(t - .42) * 5) * .4 : 0; look(-.7 + drift * .6, 1.75, 13.2 - push * 1.1, .12, 2.45, 0, hit, t); }
   else if (line.shot === 'board') { board.position.set(0, 0, -1.6); on.slice(0, 2).forEach((id, i) => put(id, i ? 1.2 : -1.2, 2.3, 0, .74)); look(drift * .9 * side, 2.6, 16.4 - push * 1.4, 0, 2.7, 0); }
   else if (line.shot === 'pair') { on.slice(0, 2).forEach((id, i) => put(id, i ? 1.02 : -1.02, id === line.who ? 1 : .3, i ? -.28 : .28)); look(drift * .7 * side, 2.1 - low, 11.4 - push * .8, 0, 2 - low * 1.5, 0); }
-  else { const me = on.includes(line.who) ? line.who : on[0], run = line.act === 'run'; put(me, run ? -2.8 + 3.4 * ease(t / dur * 1.2) : 0, 1.2, run ? .75 * (1 - ease(t / dur)) : side * .12); on.filter(x => x !== me).forEach(id => id === 'monster' ? put(id, 2, -3.4, -.3) : put(id, 1.8 * side, -1.2, -.45 * side)); const q = line.counter ? 1 : .4 + .6 * sizeOf(line, me, t, dur); look(drift * .7 * side, (1.95 + lift + (line.counter ? 1.7 : 0)) * q, (9.4 - push * 1.1 + lift) * q + 1.2 * (1 - q), 0, (2.02 + lift * .55) * q * q, 0); }
+  else { const me = on.includes(line.who) ? line.who : on[0], run = line.act === 'run'; put(me, run ? -2.8 + 3.4 * ease(t / dur * 1.2) : 0, 1.2, run ? .75 * (1 - ease(t / dur)) : side * .12); on.filter(x => x !== me).forEach(id => id === 'monster' ? put(id, 2, -3.4, -.3) : put(id, 1.8 * side, -1.2, -.45 * side)); const q = line.counter ? 1 : .4 + .6 * sizeOf(line, me, t, dur); look(drift * .7 * side, (1.95 + lift + (line.counter ? 1.7 : 0)) * q, (9.4 - push * 1.1 + lift) * q + 1.2 * (1 - q), 0, (2.02 + lift * .55) * q * q - (FILM && me === 'monster' && !line.poster ? .75 : 0), 0); }
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
@@ -451,7 +451,7 @@ window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프
 };
 // 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
 window.covers = () => {
-  const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil' }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
+  const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
   return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];
 };
 window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(휴대전화에서는 가운데 1546x423만 보임)

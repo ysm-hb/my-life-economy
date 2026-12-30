@@ -54,7 +54,11 @@ if (process.argv.includes('--art')) { // 채널 그림
     const j = (mine - 1) * JOBS + k, page = await open(); if (!j) await cover(page); const part = path.join(dir, `part${String(j).padStart(2, '0')}.mp4`), from = Math.floor(frames * j / pieces), to = Math.floor(frames * (j + 1) / pieces);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', part], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = once(ff, 'close');
-    for (let n = from; n < to; n++) if (!ff.stdin.write(await shot(page, n / FPS))) await once(ff.stdin, 'drain');
+    let live = page; for (let n = from; n < to; n++) {
+      let picture; // 브라우저가 멈추면 새로 열어 그 장부터 다시 그린다
+      for (let tries = 0; !picture; tries++) { const wait = new Promise((_, no) => setTimeout(no, 90000, new Error('멈춤')).unref()); try { picture = await Promise.race([shot(live, n / FPS), wait]); } catch (e) { if (tries > 2) throw e; console.log(`[렌더링 담당] ${j}번 구간 ${n}번째 장에서 멈춰 다시 엽니다`); live.close().catch(() => {}); live = await open(); } }
+      if (!ff.stdin.write(picture)) await once(ff.stdin, 'drain'); if ((n - from) % 60 === 0) console.log(`${j}번 구간 ${n - from}/${to - from}`);
+    }
     ff.stdin.end(); if ((await done)[0]) throw new Error('ffmpeg 실패'); return part;
   }));
   if (!slice) {
