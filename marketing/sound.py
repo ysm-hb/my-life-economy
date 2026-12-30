@@ -113,6 +113,17 @@ def rests(lines, timing):
     return out
 
 
+def in_room(sfx, lines, timing):
+    """효과음에도 그 장소의 울림을 입힌다. 마른 소리는 그림과 따로 논다."""
+    out = sfx.copy()
+    for t, line in zip(timing, lines):
+        a, b = int(t["start"] * RATE), int((t["start"] + t["dur"]) * RATE)
+        tail = mixer.wet(sfx[a:b], line.get("set") or "home") * {"home": .4, "bank": .3}.get(line.get("set"), .22)
+        end = min(len(out), a + len(tail))
+        out[a:end] += tail[: end - a]
+    return out
+
+
 def stage_voice(voices, lines, timing, length):
     """대사를 시간표에 놓고, 그 장소의 울림을 입힌다"""
     size = int(length * RATE) + RATE * 6
@@ -160,7 +171,7 @@ def main():
     air = ambience.make(length, lines, timing)
     dry, wet = stage_voice(voices, lines, timing, length) if voices else (np.zeros_like(music), np.zeros_like(music))
     spans = [(t["start"] + t["lead"], t["start"] + t["lead"] + t["voice"]) for t, line in zip(timing, lines) if voices and not line.get("silent")]
-    parts = {"목소리": dry * 1.15, "음악": music * MUSIC, "효과음": sfx * SFX, "현장음": air}
+    parts = {"목소리": dry * 1.15, "음악": music * MUSIC, "효과음": in_room(sfx, lines, timing) * SFX, "현장음": air}
     mix = mixer.blend(parts["목소리"], wet, parts["효과음"], parts["음악"], parts["현장음"], spans)
     mix = mix[: int(length * RATE)]
     fade = np.ones(len(mix))

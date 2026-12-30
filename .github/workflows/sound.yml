@@ -60,7 +60,7 @@ jobs:
           gh release upload shorts "$EPISODE.voices.npz" "$EPISODE.sound.wav" --clobber
           # 그림의 시간표가 그대로면 완성된 영상의 소리만 새것으로 바꾼다
           if [ "${{ inputs.remix }}" = true ] && [ -f "out/$EPISODE/timing.json" ] && gh release download shorts -p "$EPISODE.mp4" -D old; then
-            long=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "old/$EPISODE.mp4"); new=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EPISODE.sound.wav")
+            long=$(ffprobe -v error -select_streams v -show_entries stream=duration -of default=nk=1:nw=1 "old/$EPISODE.mp4"); new=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$EPISODE.sound.wav")
             if python -c "import sys; sys.exit(abs($long - $new) > .1)"; then
               ffmpeg -y -loglevel error -i "old/$EPISODE.mp4" -i "$EPISODE.sound.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$EPISODE.mp4"
               gh release upload shorts "$EPISODE.mp4" --clobber
