@@ -2,7 +2,7 @@
 import base64
 import re
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from company.watch_desk import ask
@@ -23,8 +23,10 @@ def screen(video):
     clip = {"inlineData": {"mimeType": "video/mp4", "data": base64.b64encode(small.read_bytes()).decode()}}
     small.unlink()
     seats = [(n, "당신은 이런 시청자입니다: " + d) for n, d in VIEWERS.items()] + [(n, "당신은 숏폼 심사위원입니다. " + d) for n, d in CRITICS.items()]
-    with ThreadPoolExecutor(2) as pool:
-        return dict(pool.map(lambda s: (s[0], ask([clip, {"text": s[1] + "\n" + FORM}], .4)), seats))
+    with ThreadPoolExecutor(3) as pool:
+        waiting = {pool.submit(ask, [clip, {"text": d + "\n" + FORM}], .4): n for n, d in seats}
+        for done in as_completed(waiting):  # 한 명이 볼 때마다 넘겨 중간에 끊겨도 의견이 남게 한다
+            yield waiting[done], done.result()
 
 
 def translate(lines, language):

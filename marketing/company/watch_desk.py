@@ -23,7 +23,7 @@ def ask(parts, temperature=.3):
         for model in MODELS:
             request = urllib.request.Request(API.format(model), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"].strip()})
             try:
-                with urllib.request.urlopen(request, timeout=240) as response:
+                with urllib.request.urlopen(request, timeout=150) as response:
                     result = json.load(response)
                 text = "".join(p.get("text", "") for p in result["candidates"][0]["content"]["parts"] if not p.get("thought"))
                 return {"model": model, "tokens": result.get("usageMetadata", {}).get("promptTokenCount"), "answer": json.loads(text)}

@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parents[1]
 def run(name, screen=False):
     ep = json.loads((HERE / "episodes" / f"{name}.json").read_text("utf-8"))
     out = HERE / "out" / name
+    out.mkdir(parents=True, exist_ok=True)
     video = out / f"{name}.mp4"
     lines = [*ep["lines"], ep["end"]]
     page = [f"# {ep['title']} 검수표", ""]
@@ -23,6 +24,7 @@ def run(name, screen=False):
             page.append(", ".join(f"{k} {v}" for k, v in report.items()))
         page.extend([f"- {n}" for n in notes] or ["- 이상 없음"])
         page.append("")
+        (out / f"{name}.check.md").write_text("\n".join(page), "utf-8")
 
     section("연출팀 스크립터: 이어짐", continuity.check(ep))
     timing = json.loads((out / "timing.json").read_text("utf-8")) if (out / "timing.json").exists() else None
@@ -44,14 +46,13 @@ def run(name, screen=False):
                     (out / f"{name}.{code}.srt").write_text(editing.subtitles(words, timing), "utf-8")
                 print(f"[자막] {language}", "완성" if words else "확인을 통과하지 못해 만들지 않음")
         if video.exists():
-            for who, found in screening.screen(video).items():
+            for who, found in screening.screen(video):
                 answer = found.get("answer")
                 if not isinstance(answer, dict):
                     section(who, ["보지 못했습니다"])
                     continue
                 rows = [f"{p.get('at')}초: {p.get('what')} → {p.get('fix')}" for p in answer.get("problems") or [] if isinstance(p, dict)]
                 section(f"{who} (AI가 상상한 의견)", rows, {"점수": answer.get("score"), "넘기고 싶은 때": answer.get("leave_at"), "좋은 순간": answer.get("best")})
-    (out / f"{name}.check.md").write_text("\n".join(page), "utf-8")
     print("\n".join(page))
 
 

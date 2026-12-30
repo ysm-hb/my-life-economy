@@ -151,20 +151,19 @@ jobs:
           cp "episodes/$EPISODE.json" "out/$EPISODE/$EPISODE.json"
           cp "out/$EPISODE/voices.npz" "out/$EPISODE/$EPISODE.voices.npz"
           cp "out/$EPISODE/timing.json" "out/$EPISODE/$EPISODE.timing.json"
+          cp "out/$EPISODE/cuts.json" "out/$EPISODE/$EPISODE.cuts.json"
+          for k in 2 3; do cp "out/$EPISODE/cover-$k.jpg" "out/$EPISODE/$EPISODE.cover-$k.jpg"; done
           gh release view shorts > /dev/null 2>&1 || gh release create shorts --draft --title "숏폼 보관함" --notes "홍보 영상 초안. 게시(Publish) 버튼은 누르지 않아도 됩니다."
           for i in 1 2 3; do  # 다른 작업과 동시에 저장하다 부딪히면 잠시 뒤 다시 한다
-            gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,jpg,md,json,wav,voices.npz,timing.json} --clobber && exit 0
+            gh release upload shorts "out/$EPISODE/$EPISODE".{mp4,jpg,cover-2.jpg,cover-3.jpg,md,json,wav,voices.npz,timing.json,cuts.json} --clobber && exit 0
             sleep $((i * 20))
           done
           exit 1
-      - name: 스크립터, 편집팀, 화면기술팀, AI 관객과 평론가 (검수표와 자막 파일)
-        continue-on-error: true  # 영상은 이미 저장됐다. 검수를 못 해도 영상을 버리지 않는다
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          pip install -q --break-system-packages numpy
-          python3 -u -m studio "$EPISODE" --screen
-          cd "out/$EPISODE"
-          for k in 2 3; do [ -f "cover-$k.jpg" ] && mv "cover-$k.jpg" "$EPISODE.cover-$k.jpg"; done
-          gh release upload shorts "$EPISODE".check.md "$EPISODE".sheet.jpg "$EPISODE".cover-*.jpg "$EPISODE".*.srt --clobber
+
+  # 검수와 시사회는 따로 돌아서, 늦어지거나 실패해도 완성본에는 영향이 없다
+  screen:
+    needs: [voice, save]
+    uses: ./.github/workflows/screen.yml
+    with:
+      episode: ${{ needs.voice.outputs.episode }}
+    secrets: inherit

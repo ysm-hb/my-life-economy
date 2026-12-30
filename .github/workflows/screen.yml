@@ -1,0 +1,43 @@
+name: 검수와 시사회
+
+# 보관함의 완성본을 스크립터, 편집팀, 화면기술팀, AI 관객과 평론가가 본다. 검수표와 자막 파일을 보관함에 넣고, 어디에도 올리지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episodes 안의 파일 이름"
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      episode:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: marketing
+    env:
+      EPISODE: ${{ inputs.episode }}
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 완성본 가져오기
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q --break-system-packages numpy
+          mkdir -p "out/$EPISODE" && cd "out/$EPISODE"
+          gh release download shorts -p "$EPISODE.mp4" -p "$EPISODE.timing.json" -p "$EPISODE.cuts.json"
+          for f in timing cuts; do [ -f "$EPISODE.$f.json" ] && mv "$EPISODE.$f.json" "$f.json"; done; true
+      - name: 검수표와 자막 파일
+        run: |
+          timeout 35m python3 -u -m studio "$EPISODE" --screen || echo "[시사·평론팀] 끝까지 보지 못했습니다. 본 데까지만 저장합니다."
+          cd "out/$EPISODE" && gh release upload shorts $(ls "$EPISODE".check.md "$EPISODE".sheet.jpg "$EPISODE".*.srt 2>/dev/null) --clobber

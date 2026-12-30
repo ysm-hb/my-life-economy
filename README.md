@@ -84,7 +84,7 @@ python -m http.server 8000 -d site
 | 심의·법무팀 | 사실 검사원, 표현 심의원, 이용 허락 담당 | `newsroom/fact_desk.py`, `company/review_desk.py`, `audio/samples/LICENSES.md` |
 | 배급·마케팅팀 | 표지 담당, 유튜브 담당, 인스타 담당 | `stage.js`, `company/channel_desks.py` |
 
-완성되면 `python -m studio 이름 --screen`이 검수표(`이름.check.md`), 컷 모음 그림, 표지 후보, 자막 파일(한국어, 영어, 일본어)을 만들어 보관함에 함께 넣습니다.
+완성되면 Actions **검수와 시사회**(`python -m studio 이름 --screen`)가 검수표(`이름.check.md`), 컷 모음 그림, 표지 후보, 자막 파일(한국어, 영어, 일본어)을 만들어 보관함에 함께 넣습니다.
 
 선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료). Actions > **유튜브 연결 확인**으로 시험할 수 있습니다. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
 목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다. 악기와 효과음은 모두 CC0 음원이고 출처는 `marketing/audio/samples/LICENSES.md`에 있습니다.
