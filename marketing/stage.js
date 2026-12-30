@@ -218,6 +218,17 @@ window.setup = async (episode, castData, times) => {
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos(); if (FILM) texturize(mats, cast);
 };
 
+// 연기팀: 아무도 굳어 있지 않게 한다. 말에 힘이 들어가는 순간(beats) 몸이 먼저 웅크렸다 펴지고, 손짓은 툭 바뀐 뒤 머문다.
+let NOW = null;
+const HANDS = [[-.9, .2, -.1, -.12], [-1.45, .55, -.35, -.2], [-.5, .15, -1.05, -.3], [-1.2, .1, -1.2, -.1], [-.25, .3, -.2, -.3]], spring = x => x <= 0 ? 0 : 1 - Math.exp(-x * 11) * Math.cos(x * 19);
+function alive(p, line, t, i, speaker, talking) {
+  const { g, body, arms, head } = p, mon = p.id === 'monster', beats = (NOW?.beats ?? []).map(b => b + (NOW?.lead ?? 0)), n = beats.filter(b => b <= t).length, last = n ? t - beats[n - 1] : 9, next = n < beats.length ? beats[n] - t : 9, acts = line.act;
+  if (speaker && talking) {
+    const hit = Math.exp(-last * 9) * Math.cos(last * 24), wind = next < .1 ? (1 - next / .1) : 0; body.scale.y *= 1 + hit * .055 - wind * .04; body.scale.x *= 1 - hit * .03 + wind * .025; head.rotation.x += hit * -.09 + wind * .06; head.rotation.z += (n % 2 ? 1 : -1) * .05 * spring(last);
+    if (['idle', 'talk'].includes(acts) && !mon) { const a = HANDS[(n + i) % HANDS.length], b = HANDS[(n + i + 4) % HANDS.length], k = spring(last), m = j => b[j] + (a[j] - b[j]) * k; arms[1].rotation.set(m(0), 0, m(1)); arms[0].rotation.set(m(2), 0, m(3)); }
+  } else if (!mon) { const nod = Math.sin(clamp((t - (NOW ? NOW.lead + NOW.voice * .6 : 1)) / .3) * Math.PI); if (!speaker && !['stun', 'shock', 'run'].includes(acts)) head.rotation.x += nod * .09; head.rotation.y += Math.sin(t * .9 + i * 2) * .05; }
+  if (['jump', 'point', 'shock', 'stun'].includes(acts) && speaker && t < .5) { const k = t < .09 ? -t / .09 * .1 : .1 * Math.exp(-(t - .09) * 9) * Math.cos((t - .09) * 26); g.scale.y *= 1 + k; g.scale.x *= 1 - k * .5; g.scale.z *= 1 - k * .5; }
+}
 // 연기: 대사마다 정한 동작(act)과 듣는 사람의 반응
 function pose(p, line, t, dur, i, voiceEnd) {
   const { g, body, arms, legs, head } = p, mon = p.id === 'monster', w = t * 4.6 + i * 1.7, act = line.act, speaker = line.who === p.id, me = speaker || (act === 'run' && line.who === 'narrator' && i === 0), talking = speaker && t > .1 && t < voiceEnd;
@@ -247,6 +258,8 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (act === 'look') { g.rotation.y = Math.PI + (i ? -.3 : .3); head.rotation.x = -.12; }
   if (act === 'wave') { arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9 + i) * .35); eyes = 'happy'; mouth = 3; brow = 'up'; g.position.y = Math.abs(Math.sin(t * 4.5 + i * .8)) * .2; }
   const hush = muteStart(line, voiceEnd); if (line.mute?.who === p.id && t > hush && t < hush + 1) { mouth = [2, 1, 2, 0][Math.floor((t - hush) * 9) % 4]; eyes = act === 'warm' ? 'happy' : 'open'; brow = act === 'warm' ? 'mad' : 'sad'; }
+  else if (talking && FILM && NOW?.mouth && !mon) mouth = +(NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0);
+  else if (talking && FILM && NOW?.mouth) mouth = { 0: 0, 1: 1, 2: 3, 6: 2, 7: 1 }[NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0];
   else if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
   if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
@@ -260,6 +273,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (line.crier === p.id) { eyes = 'blink'; brow = 'sad'; mouth = Math.sin(t * 9) > 0 ? 2 : 4; head.rotation.x = .1; body.position.x = Math.sin(t * 24) * .015; }
   p.face.material.map = faceOf(p, eyes, mouth, brow);
   if (line.away === p.id) { g.rotation.y = i ? 1.25 : -1.25; head.rotation.x = .1; }
+  if (FILM) alive(p, line, t, i, speaker, talking);
   if (p.baby) { p.baby.rotation.z = Math.sin(t * 3.7) * .14; p.baby.position.y = 1.42 + Math.abs(Math.sin(t * 3.7)) * .05; }
 }
 const tear = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 12), new THREE.MeshBasicMaterial({ color: '#8fdcff' })); tear.scale.set(1, 1.35, .6); tear.add(new THREE.Mesh(new THREE.SphereGeometry(.088, 14, 12), new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }))); scene.add(tear);
@@ -315,7 +329,7 @@ function drawHeads(line, t, dur) {
     const a = actors[id]; if (!a?.g.visible) continue;
     a.head.getWorldPosition(spot); const s = a.g.scale.y, reach = cam.position.distanceTo(spot); spot.y += (id === 'senior' ? 2.45 : 2.2) * s; spot.project(cam);
     const both = Array.isArray(value), turn = t / dur - CHANGE, text = both ? value[turn > 0 ? 1 : 0] : value, k = both && turn > 0 ? 1 + .5 * Math.exp(-turn * dur * 6) : pop((t - .1) / .25), z = clamp(10.5 / reach, .55, 1.15) * k;
-    if (z <= 0) continue; ctx.save(); ctx.translate((spot.x + 1) / 2 * W, Math.max(120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
+    if (z <= 0) continue; ctx.save(); ctx.font = FILM ? '88px "Black Han Sans"' : '92px Jua'; const half = (ctx.measureText(text).width / 2 + 45) * z; ctx.translate(Math.min(W - half, Math.max(half, (spot.x + 1) / 2 * W)), Math.max(line.view || line.reveal ? 260 : 120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
     if (FILM) { ctx.font = '88px "Black Han Sans"'; ctx.lineJoin = 'round'; ctx.lineWidth = 18; ctx.strokeStyle = '#2a1408e6'; ctx.shadowColor = zero ? '#0000' : '#ffb83d'; ctx.shadowBlur = 34; ctx.strokeText(text, 0, 5); ctx.shadowBlur = 0; ctx.fillStyle = zero ? '#cfd2de' : '#ffd766'; ctx.fillText(text, 0, 5); ctx.restore(); continue; }
     pill(-w / 2, -66, w, 132, 44, zero ? '#5a5a72' : GOLD, '#fff'); ctx.fillStyle = zero ? '#fff' : INK; ctx.fillText(text, 0, 5); ctx.restore();
   }
@@ -339,7 +353,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'dry') { look(drift * .8, 7.4 - push * .6, 14 - push * 2.4, 0, .4, 1.6); }
   else if (line.shot === 'letter') { letter.visible = true; letter.position.set(0, 3.1, 1.5); letter.rotation.set(-.06, drift * .14, -.04 + drift * .03); writeLetter(line.letter, clamp((t - .2) / (dur * .72))); look(0, 3.1, 14.4 - push * 1.2, 0, 2.45, 0); }
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }
-  else if (line.shot === 'table') { const n = line.bowls ?? 1, feast = !!line.spoons; table.visible = true; table.position.set(0, 0, 2.6); bowls.forEach((b, i) => { b.visible = i < n; const k = n > 1 ? pop((t - .15 - i * .16) / .25) : 1; b.scale.setScalar(Math.max(.001, k * (n > 1 ? .8 : feast ? 1.05 : 1.45))); b.position.set((i - (n - 1) / 2) * .98 + (line.slide ? -1 + 1.9 * ease((t - .9) / 1.3) : 0), 1.16, 0); }); spoons.forEach((s, i) => { s.visible = feast; const a = pop((t - .3 - i * .22) / .25); s.position.set((i - 2) * .17, 1.55 + (1 - a) * 1.6, .05); s.rotation.z = -(i - 2) * .3; s.scale.setScalar(Math.max(.001, clamp(a) * .72)); }); steam.forEach((s, i) => { const q = (t * .5 + i / 9) % 1; s.position.set((i % 3 - 1) * .35 * (n > 1 ? 4 : 1) + Math.sin(q * 5 + i) * .12 + (line.slide ? bowls[0].position.x : 0), 1.9 + q * 1.5, 0); s.material.opacity = .32 * (1 - q); s.scale.setScalar(.7 + q); });
+  else if (line.shot === 'table') { const n = line.bowls ?? 1, feast = !!line.spoons; table.visible = true; table.position.set(0, 0, 2.6); bowls.forEach((b, i) => { b.visible = i < n; const k = n > 1 ? pop((t - .15 - i * .16) / .25) : 1; b.scale.setScalar(Math.max(.001, k * (n > 1 ? .8 : feast ? 1.05 : 1.45))); b.position.set((i - (n - 1) / 2) * .98 + (line.slide ? -1 + 1.9 * ease((t - .9) / 1.3) : 0), 1.16, 0); }); spoons.forEach((s, i) => { s.visible = feast; const a = pop((t - .3 - i * .22) / .25); s.position.set((i - 2) * .17, 1.55 + (1 - a) * 1.6, .05); s.rotation.z = -(i - 2) * .3; s.scale.setScalar(Math.max(.001, clamp(a) * .72)); }); steam.forEach((s, i) => { const q = (t * .5 + i / 9) % 1; s.position.set((i % 3 - 1) * .35 * (n > 1 ? 4 : 1) + Math.sin(q * 5 + i) * .12 + (line.slide ? bowls[0].position.x : 0), 1.9 + q * 1.5, 0); s.material.opacity = (FILM ? .035 : .32) * (1 - q); s.scale.setScalar((FILM ? 1.1 : .7) + q); });
     const many = on.length > 3; on.forEach((id, i) => { const k = i - (on.length - 1) / 2, back = many && i % 2; put(id, k * (many ? (back ? 1.3 : 1.12) : on.length === 3 ? 1.5 : 1.95), back ? -.9 : .7, -k * .1); if (back) actors[id].g.position.y += 1.25; else if (many) actors[id].g.position.y += .35; }); look(drift * 1.1 * side, many ? 5.2 : 3.3, (many ? 20 : 14.6) - push * 1.6, 0, many ? 2.5 : 2.2, 0); }
   else if (line.shot === 'search') { on.forEach((id, i) => { put(id, (i ? 1.15 : -1.15) + Math.sin(t * 1.4 + i) * .35, i ? .2 : 1.2, Math.sin(t * 1.4 + i * 2) * .7, .95); actors[id].arms[1].rotation.set(-1.5, 0, 0); }); torch.intensity = 48; torch.position.set(Math.sin(t * 1.4) * .4, 3.2, 6.5); torch.target.position.set(Math.sin(t * 1.9) * 2.6, 2 + Math.cos(t * 1.3) * .6, -2); look(drift * 1.6 * side, 2.6, 13.2 - push * 1.3, 0, 2.1, 0); }
   else if (line.shot === 'wide') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2, back = i % 2; put(id, k * (n > 3 ? (back ? 1.3 : 1.12) : 1.9), n > 3 && back ? -1 : 1.7, -k * .06); if (n > 3 && back) actors[id].g.position.y += 1.05; }); if (n > 3) riser.visible = true; look(drift * 1 * side, 3.7, 20.4 - push * 1.6, 0, 2.6, 0); }
@@ -382,10 +396,11 @@ function lightShafts(line, mood, inside, t) {
 // ---- 편집실: 한 대사 안에서도 컷을 나눈다. 대본에 cuts가 없으면 편집기가 고른다.
 const NOCUT = ['reveal', 'mute', 'photos', 'slide', 'spoons', 'letter', 'silent'];
 const plans = {}; function cutPlan(line, idx, dur) {
-  if (plans[idx]) return plans[idx]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / 1.35)), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
-  if (NOCUT.some(k => line[k]) || Object.values({ ...line.heads, ...line.size }).some(Array.isArray) || ['chest', 'letter', 'table', 'search', 'dry', 'pets'].includes(line.shot)) return plans[idx] = [{ at: 0 }, { at: .55, zoom: 1.22 }];
-  const pool = []; if (who) pool.push({ shot: 'ecu' }); if (others.length) pool.push({ shot: 'react', focus: others[0] }); if (who && others.length) pool.push({ shot: 'over' }); if (who) pool.push({ shot: 'react', focus: who, angle: idx % 2 ? .55 : -.55 }); if (!pool.length) pool.push({ zoom: 1.3 });
-  return plans[idx] = [...Array(n)].map((_, i) => ({ at: i / n, ...(i ? pool[(i - 1 + idx) % pool.length] : {}) }));
+  if (plans[idx]) return plans[idx]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / (line.quiet ? 2 : 1.35))), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
+  if (line.shot === 'letter') return plans[idx] = [{ at: 0 }];
+  if (NOCUT.some(k => line[k]) || Object.values({ ...line.heads, ...line.size }).some(Array.isArray) || ['chest', 'table', 'search', 'dry', 'pets'].includes(line.shot)) return plans[idx] = [{ at: 0 }, { at: .55, zoom: 1.22 }];
+  const pool = [], lens = [...Array(n)].map((_, i) => i === n - 1 ? 1.7 : [1.15, .65, .9, .6][(i + idx) % 4]), sum = lens.reduce((a, b) => a + b); let acc = 0; const ats = lens.map(l => { const a = acc / sum; acc += l; return +a.toFixed(3); }); if (who) pool.push({ shot: 'ecu' }); if (others.length) pool.push({ shot: 'react', focus: others[0] }); if (who && others.length) pool.push({ shot: 'over' }); if (who) pool.push({ shot: 'react', focus: who, angle: idx % 2 ? .55 : -.55 }); if (!pool.length) pool.push({ zoom: 1.3 });
+  return plans[idx] = [...Array(n)].map((_, i) => ({ at: ats[i], ...(i ? pool[(i - 1 + idx) % pool.length] : {}) }));
 }
 // ---- 자막
 function fit(text, size, max) { do ctx.font = `${size}px Jua`; while (ctx.measureText(text).width > max && (size -= 2) > 20); return size; }
@@ -425,13 +440,19 @@ function endCard(t, dur, global) {
   center(); ctx.font = '32px Jua'; outlined(ep.source ? `출처: ${ep.source.org} ${ep.source.date.replaceAll('-', '.')} 발표 (${ep.source.license})` : ep.disclaimer, W / 2, 1470, '#fff', 9); outlined('AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요.', W / 2, 1520, '#fff', 9);
 }
 window.draw = t => {
-  let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start;
+  let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time;
   if (i >= ep.lines.length) return endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
   drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
 };
+window.cutList = () => ep.lines.flatMap((line, i) => { const time = timing[i], plan = FILM ? cutPlan(line, i, time.dur) : [{ at: 0 }]; return plan.map((c, n) => ({ line: i, who: line.who, text: n ? '' : line.text, shot: c.shot ?? line.shot, set: line.set, mood: line.mood, start: time.start + c.at * time.dur, dur: ((plan[n + 1]?.at ?? 1) - c.at) * time.dur })); });
 window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프로필에서는 가운데 정사각형만 보인다.
   const hero = ep.cover?.who ?? 'starter'; drawStage({ who: hero, act: ep.cover?.act ?? 'shock', on: [hero], shot: 'burst', pets: ep.cover?.pets }, 1, .5, 3, 9, 0, 1.55); title(400); center(); ctx.font = '64px Jua'; const w = ctx.measureText('내 생에 경제').width + 80; pill(W / 2 - w / 2, 1330, w, 104, 52, INK, '#fff'); ctx.fillStyle = GOLD; ctx.fillText('내 생에 경제', W / 2, 1384); return out.toDataURL('image/jpeg', .93);
+};
+// 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
+window.covers = () => {
+  const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil' }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
+  return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];
 };
 window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(휴대전화에서는 가운데 1546x423만 보임)
   const banner = kind === 'banner', w = banner ? 2560 : 1024, h = banner ? 1440 : 1024; out.width = w; out.height = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sun.shadow.camera.left = -18; sun.shadow.camera.updateProjectionMatrix();

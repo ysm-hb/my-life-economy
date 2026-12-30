@@ -65,20 +65,26 @@ python -m http.server 8000 -d site
 
 직접 만들 때는 Actions > **숏폼 만들기** > Run workflow에서 `daily`(써 둔 대본 다음 편), `auto`(최신 뉴스), `know:복리`(금융 상식), 또는 이미 있는 대본 이름을 넣습니다. 결과는 Releases의 비공개 초안 '숏폼 보관함'에 저장되고, 자동으로 게시하지 않습니다.
 
-| 부서 | 하는 일 | 파일 |
+팀 명부는 `marketing/company/teams.json`, 팀별 기준은 `marketing/company/TEAMS.md`에 있습니다.
+
+| 팀 | 직원 | 파일 |
 |---|---|---|
-| 트렌드조사부 | 유튜브 인기 쇼츠의 제목과 길이 조사, 연출 교본과 인스타 메모 전달 | `company/trend_desk.py`, `playbook.md`, `instagram_notes.md` |
-| 성과분석부 | 우리 채널의 조회 기록을 다음 대본에 반영 | `company/stats_desk.py` |
-| 시나리오부 | 아이디어 세 편 회의, 대본 | `company/script_desk.py` |
-| 이야기감독 | 첫 대사, 이어짐, 반전, 마지막을 채점해 약하면 반려 | `company/prompts/story_editor.md` |
-| 콘텐츠심의부 | 사실, 숫자, 권유 표현, 남의 상표 검사 | `company/review_desk.py` |
-| 제작부 (미술, 조명, 촬영, 편집) | 무대, 캐릭터, 카메라, 자막 | `stage.js`, `render.mjs` |
-| 음향팀: 성우부 | 배역마다 다른 목소리 | `sound.py`, `cast.json`, `audition.py` |
-| 음향팀: 작곡팀 | 장면의 감정에 맞춘 곡, 실제 악기 연주 | `audio/score.py`, `audio/instruments.py` |
-| 음향팀: 효과음팀, 현장음팀 | 발소리와 동전 소리, 새소리와 빗소리 | `audio/foley.py`, `audio/ambience.py` |
-| 음향팀: 믹싱팀 | 또렷한 대사, -14 LUFS | `audio/mixer.py` |
-| 음향팀: 발음검사부, 청음평론팀 | 받아쓰기로 발음 확인, 완성된 소리 채점 | `listen.py`, `audio/critic.py` |
-| 유튜브관리부, 인스타관리부 | 제목, 설명, 태그, 확인표, 댓글 답변 기준 | `company/channel_desks.py` |
+| 기획·제작팀 | 편성 담당, 제작 진행, 보관·기록 담당 | `company/__main__.py`, `.github/workflows/shorts.yml`, `posted.json` |
+| 조사팀 | 트렌드 조사원, 흥행 분석가, 영상 관람원, 성과 분석가 | `company/trend_desk.py`, `company/research_desk.py`, `company/watch_desk.py`, `company/stats_desk.py` |
+| 시나리오팀 | 작가 3명, 대본 작가, 이야기 감독, 이야기 평론가 2명 | `company/WRITER.md`, `company/script_desk.py`, `company/prompts/story_editor.md` |
+| 연출팀 | 감독, 콘티 작가, 스크립터 | `stage.js`, `render.mjs`, `studio/continuity.py` |
+| 미술팀 | 무대 디자이너, 의상·분장 담당, 소품 담당 | `stage.js`, `film.js` |
+| 촬영·조명팀 | 촬영감독, 조명감독, 색보정 담당 | `stage.js`, `film.js` |
+| 연기팀 | 입모양 담당, 표정 담당, 동작 담당 | `audio/lips.py`, `film.js`, `stage.js` |
+| 특수효과팀 | 날씨 담당, 빛·먼지 담당, 화면 합성 담당 | `stage.js`, `film.js` |
+| 음향팀 | 성우부 (목소리 7개), 작곡팀, 효과음팀, 현장음팀, 믹싱팀, 발음 검사원, 청음 평론가 | `sound.py`, `audio/score.py`, `audio/foley.py`, `audio/ambience.py`, `audio/mixer.py`, `listen.py`, `audio/critic.py` |
+| 편집팀 | 컷 편집자, 박자 검사원, 자막 담당, 번역 담당 | `stage.js`, `studio/editing.py`, `studio/screening.py` |
+| 화면기술팀 | 렌더링 담당, 화면 검사원, 마감 담당 | `render.mjs`, `studio/picture.py` |
+| 시사·평론팀 | AI 관객 3명, 화면 평론가, 연기 평론가, 편집 평론가 | `studio/screening.py` |
+| 심의·법무팀 | 사실 검사원, 표현 심의원, 이용 허락 담당 | `newsroom/fact_desk.py`, `company/review_desk.py`, `audio/samples/LICENSES.md` |
+| 배급·마케팅팀 | 표지 담당, 유튜브 담당, 인스타 담당 | `stage.js`, `company/channel_desks.py` |
+
+완성되면 `python -m studio 이름 --screen`이 검수표(`이름.check.md`), 컷 모음 그림, 표지 후보, 자막 파일(한국어, 영어, 일본어)을 만들어 보관함에 함께 넣습니다.
 
 선택 설정: 비밀값 `YOUTUBE_API_KEY`(무료). Actions > **유튜브 연결 확인**으로 시험할 수 있습니다. 없으면 트렌드조사부는 교본만 쓰고 성과분석부는 쉽니다.
 목소리는 Supertonic 3(OpenRAIL-M)로 만들며, AI로 만들었다는 표시를 지우면 안 됩니다. 글꼴은 Jua(OFL), 3D는 Three.js(MIT)입니다. 악기와 효과음은 모두 CC0 음원이고 출처는 `marketing/audio/samples/LICENSES.md`에 있습니다.

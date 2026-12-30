@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from audio import ambience, foley, mixer, score  # noqa: E402
+from audio import ambience, foley, lips, mixer, score  # noqa: E402
 
 RATE = 44100
 MUSIC, SFX = .5, 1.0  # 목소리를 1로 볼 때 음악과 효과음의 크기
@@ -169,6 +169,8 @@ def main():
     with wave.open(str(out / "sound.wav"), "wb") as f:
         f.setnchannels(2), f.setsampwidth(2), f.setframerate(RATE)
         f.writeframes((mix * 32767).astype("<i2").tobytes())
+    for t, line, voice in zip(timing, lines, voices or []):  # 입모양과 몸짓이 목소리를 따른다
+        t.update(mouth=lips.mouth(line.get("say", line["text"]), voice), beats=lips.beats(voice))
     (out / "timing.json").write_text(json.dumps(timing), "utf-8")
     print(f"{episode['id']} {length:.1f}초, 크기 {mixer.loudness(mix):.1f} LUFS, 가장 큰 순간 {mixer.true_peak(mix):.1f} dBTP")
     if "--stems" in sys.argv:

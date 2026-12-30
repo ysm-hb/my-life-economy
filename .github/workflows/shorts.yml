@@ -114,6 +114,7 @@ jobs:
           path: |
             marketing/out/${{ env.EPISODE }}/part*.mp4
             marketing/out/${{ env.EPISODE }}/*.jpg
+            marketing/out/${{ env.EPISODE }}/cuts.json
           retention-days: 1
 
   save:
@@ -156,3 +157,14 @@ jobs:
             sleep $((i * 20))
           done
           exit 1
+      - name: 스크립터, 편집팀, 화면기술팀, AI 관객과 평론가 (검수표와 자막 파일)
+        continue-on-error: true  # 영상은 이미 저장됐다. 검수를 못 해도 영상을 버리지 않는다
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install -q --break-system-packages numpy
+          python3 -u -m studio "$EPISODE" --screen
+          cd "out/$EPISODE"
+          for k in 2 3; do [ -f "cover-$k.jpg" ] && mv "cover-$k.jpg" "$EPISODE.cover-$k.jpg"; done
+          gh release upload shorts "$EPISODE".check.md "$EPISODE".sheet.jpg "$EPISODE".cover-*.jpg "$EPISODE".*.srt --clobber

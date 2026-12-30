@@ -1,4 +1,4 @@
-// 제작부: node render.mjs episodes/001-lunch-tax.json [--stills | --art | --part=1/4 | --join]
+// 제작부: node render.mjs episodes/001-lunch-tax.json [--stills | --board | --art | --part=1/4 | --join]
 // --part는 넷 중 한 구간만 그리고(여러 컴퓨터가 나눠 그릴 때), --join은 그 구간들을 소리와 합친다.
 // out/<id>/timing.json이 있으면 목소리 길이에 맞추고, 없으면 글자 수로 길이를 어림한다.
 import { createRequire } from 'node:module';
@@ -31,11 +31,19 @@ async function open() {
 }
 const shot = async (page, t) => Buffer.from((await page.evaluate(x => window.frame(x), t)).split(',')[1], 'base64');
 
-const cover = async page => fs.writeFileSync(path.join(dir, `${ep.id}.jpg`), Buffer.from((await page.evaluate(() => window.cover())).split(',')[1], 'base64'));
+const cover = async page => { // 표지 후보 셋과 컷 목록
+  for (const [k, c] of (await page.evaluate(() => window.covers())).entries()) fs.writeFileSync(path.join(dir, k ? `cover-${k + 1}.jpg` : `${ep.id}.jpg`), Buffer.from(c.split(',')[1], 'base64'));
+  fs.writeFileSync(path.join(dir, 'cuts.json'), JSON.stringify(await page.evaluate(() => window.cutList()), null, 1));
+};
 
 if (process.argv.includes('--art')) { // 채널 그림
   const page = await open(), art = path.join(root, 'art'); fs.mkdirSync(art, { recursive: true });
   for (const [kind, name] of [['profile', 'profile.png'], ['banner', 'youtube-banner.jpg']]) fs.writeFileSync(path.join(art, name), Buffer.from((await page.evaluate(k => window.art(k), kind)).split(',')[1], 'base64'));
+} else if (process.argv.includes('--board')) { // 콘티팀: 컷마다 한 장씩 그려 영상을 뽑기 전에 흐름을 본다
+  const page = await open(); await cover(page); const cuts = await page.evaluate(() => window.cutList()), board = path.join(dir, 'board'); fs.rmSync(board, { recursive: true, force: true }); fs.mkdirSync(board, { recursive: true });
+  const pages = [page, ...await Promise.all([...Array(JOBS - 1)].map(open))]; let next = 0;
+  await Promise.all(pages.map(async p => { for (let k; (k = next++) < cuts.length;) fs.writeFileSync(path.join(board, `${String(k).padStart(3, '0')}.jpg`), await shot(p, cuts[k].start + cuts[k].dur * .6)); }));
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(board, '%03d.jpg'), '-vf', `scale=216:-1,tile=10x${Math.ceil(cuts.length / 10)}:padding=6:color=white`, '-frames:v', '1', path.join(dir, 'board.jpg')], { stdio: 'inherit' }); await once(ff, 'close'); console.log(`콘티 ${cuts.length}컷`);
 } else if (stills) {
   const page = await open(); let i = 0; await cover(page);
   for (const { start, dur } of timing) fs.writeFileSync(path.join(dir, `still-${String(i++).padStart(2, '0')}.jpg`), await shot(page, start + dur * .62));

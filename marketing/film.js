@@ -1,7 +1,7 @@
 // 미술·촬영부: 영화 같은 화면(재질, 머릿결, 눈동자, 빛 번짐, 심도, 색보정)을 맡는다.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, ToneMappingEffect, ToneMappingMode, HueSaturationEffect, BrightnessContrastEffect, VignetteEffect } from 'postprocessing';
+import { EffectComposer, ShaderPass, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, ToneMappingEffect, ToneMappingMode, HueSaturationEffect, BrightnessContrastEffect, VignetteEffect } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 
 const rnd = n => { const x = Math.sin(n * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
@@ -69,7 +69,8 @@ export function filmFace(id, eyes, mouth, brow) {
   }
   g.strokeStyle = '#9a5a4899'; g.lineWidth = 3; g.beginPath(); g.moveTo(125, 158); g.quadraticCurveTo(129, 162, 133, 158); g.stroke();
   g.strokeStyle = '#6b2a2c'; g.lineWidth = 5; const lips = (w, h) => { g.beginPath(); g.moveTo(128 - w, 188); g.quadraticCurveTo(128, 180, 128 + w, 188); g.bezierCurveTo(128 + w * .9, 188 + h * 1.3, 128 - w * .9, 188 + h * 1.3, 128 - w, 188); }, open = (w, h) => { lips(w, h); g.save(); g.fillStyle = '#5b1620'; g.fill(); g.clip(); g.fillStyle = '#fff8f0'; g.fillRect(128 - w, 180, w * 2, 11); g.fillStyle = '#d9606a'; g.beginPath(); g.ellipse(128, 188 + h, w * .7, h * .38, 0, 0, 7); g.fill(); g.restore(); lips(w, h); g.lineWidth = 4; g.stroke(); };
-  if (mouth === 1) open(17, 14); else if (mouth === 2) open(22, 28); else if (mouth === 3) open(33, 26);
+  if (mouth === 1) open(17, 14); else if (mouth === 2) open(22, 28); else if (mouth === 3) open(33, 26); else if (mouth === 7) open(27, 12);
+  else if (mouth === 6) { g.beginPath(); g.ellipse(128, 194, 12, 15, 0, 0, 7); g.fillStyle = '#5b1620'; g.fill(); g.lineWidth = 6; g.stroke(); }
   else { g.beginPath(); if (mouth === 4) { g.moveTo(108, 199); g.quadraticCurveTo(128, 183, 148, 199); } else if (mouth === 5) { g.moveTo(112, 193); g.lineTo(144, 192); } else { g.moveTo(109, 189); g.quadraticCurveTo(128, 203, 147, 189); } g.stroke(); }
   const t = tex(c, true); t.anisotropy = 8; return faces[key] = t;
 }
@@ -101,9 +102,13 @@ export const LIGHT = { // sun: 색, 세기, 위치 / grade: 채도, 대비, 밝�
   sunset: { hemi: ['#ffc6a8', '#7a4a4a', .65], sun: ['#ff9a4d', 4.2, [8, 4, 5]], rim: ['#ffc27a', 5, [-6, 5, -7]], env: .25, grade: [.1, .13, .0] },
   flashback: { hemi: ['#fff0d0', '#a98a5a', .9], sun: ['#ffe0a0', 3, [5, 9, 6]], rim: ['#fff', 3, [-6, 7, -6]], env: .35, grade: [-.42, .02, .05] },
 };
+// 계산이 깨진 점(NaN)이 하나라도 있으면 흐림 효과가 온 화면으로 번져 한순간 검게 깜빡인다. 번지기 전에 옆 점의 색으로 메운다.
+const guard = () => new ShaderPass(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { inputBuffer: { value: null } }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 1., 1.); }', fragmentShader: `uniform highp sampler2D inputBuffer;
+  bool bad(vec4 c) { uvec4 b = floatBitsToUint(c) & uvec4(0x7f800000u); return any(equal(b, uvec4(0x7f800000u))); }
+  void main() { ivec2 p = ivec2(gl_FragCoord.xy); vec4 c = texelFetch(inputBuffer, p, 0); for (int i = 1; i < 9 && bad(c); i++) { c = texelFetch(inputBuffer, p + ivec2(i * 2, 0), 0); if (bad(c)) c = texelFetch(inputBuffer, p + ivec2(0, i * 2), 0); } gl_FragColor = bad(c) ? vec4(0., 0., 0., 1.) : c; }` }), 'inputBuffer');
 export function makeFilm(gl, scene, cam, W, H) {
   scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture;
-  const comp = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType, multisampling: 0 }); comp.setSize(W, H, false); comp.addPass(new RenderPass(scene, cam));
+  const comp = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType, multisampling: 0 }); comp.setSize(W, H, false); comp.addPass(new RenderPass(scene, cam)); comp.addPass(guard());
   const ao = new N8AOPostPass(scene, cam, W, H); Object.assign(ao.configuration, { aoRadius: 1.1, distanceFalloff: .8, intensity: 3.2, halfRes: true, aoSamples: 8, denoiseSamples: 4, denoiseRadius: 10, gammaCorrection: false }); ao.configuration.color.set('#1a0c16'); comp.addPass(ao);
   const dof = new DepthOfFieldEffect(cam, { focusDistance: 9, focusRange: 5, bokehScale: 4, resolutionScale: .4 }), bloom = new BloomEffect({ intensity: .75, luminanceThreshold: .86, luminanceSmoothing: .25, mipmapBlur: true, radius: .72 }), hue = new HueSaturationEffect({ saturation: 0 }), bc = new BrightnessContrastEffect({}), tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }), vig = new VignetteEffect({ darkness: .5, offset: .28 });
   comp.addPass(new EffectPass(cam, dof)); comp.addPass(new EffectPass(cam, bloom, tone, hue, bc, vig));
