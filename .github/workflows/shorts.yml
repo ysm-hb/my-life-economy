@@ -87,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 80  # 가끔 유난히 느린 컴퓨터가 걸린다
     strategy:
+      fail-fast: false  # 한 대가 실패해도 나머지는 끝까지 그린다. 실패한 구간만 다시 돌리면 된다
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8]
     defaults:

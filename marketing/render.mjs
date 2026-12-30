@@ -25,7 +25,7 @@ server.listen(0, '127.0.0.1'); await once(server, 'listening');
 const slice = process.argv.find(a => a.startsWith('--part='))?.slice(7).split('/').map(Number), join = process.argv.includes('--join');
 const browser = join ? null : await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function open() {
-  const page = await browser.newPage(); page.on('pageerror', e => { console.error(e); process.exitCode = 1; });
+  const page = await browser.newPage(); page.setDefaultTimeout(300000); page.on('pageerror', e => { console.error(e); process.exitCode = 1; });
   await page.goto(`http://127.0.0.1:${server.address().port}/stage.html`); await page.waitForFunction('window.ready');
   await page.evaluate(([a, b, c]) => window.setup(a, b, c), [ep, cast, timing]); return page;
 }
@@ -56,7 +56,7 @@ if (process.argv.includes('--art')) { // 채널 그림
     const done = once(ff, 'close');
     let live = page; for (let n = from; n < to; n++) {
       let picture; // 브라우저가 멈추면 새로 열어 그 장부터 다시 그린다
-      for (let tries = 0; !picture; tries++) { const wait = new Promise((_, no) => setTimeout(no, 90000, new Error('멈춤')).unref()); try { picture = await Promise.race([shot(live, n / FPS), wait]); } catch (e) { if (tries > 2) throw e; console.log(`[렌더링 담당] ${j}번 구간 ${n}번째 장에서 멈춰 다시 엽니다`); live.close().catch(() => {}); live = await open(); } }
+      for (let tries = 0; !picture; tries++) { const wait = new Promise((_, no) => setTimeout(no, 480000, new Error('멈춤')).unref()); try { picture = await Promise.race([shot(live, n / FPS), wait]); } catch (e) { if (tries > 2) throw e; console.log(`[렌더링 담당] ${j}번 구간 ${n}번째 장에서 멈춰 다시 엽니다`); live.close().catch(() => {}); live = await open(); } }
       if (!ff.stdin.write(picture)) await once(ff.stdin, 'drain'); if ((n - from) % 60 === 0) console.log(`${j}번 구간 ${n - from}/${to - from}`);
     }
     ff.stdin.end(); if ((await done)[0]) throw new Error('ffmpeg 실패'); return part;
