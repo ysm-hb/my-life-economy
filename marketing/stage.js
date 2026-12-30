@@ -263,7 +263,7 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (p.baby) { p.baby.rotation.z = Math.sin(t * 3.7) * .14; p.baby.position.y = 1.42 + Math.abs(Math.sin(t * 3.7)) * .05; }
 }
 const tear = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 12), new THREE.MeshBasicMaterial({ color: '#8fdcff' })); tear.scale.set(1, 1.35, .6); tear.add(new THREE.Mesh(new THREE.SphereGeometry(.088, 14, 12), new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }))); scene.add(tear);
-const drip = new THREE.Mesh(new THREE.CapsuleGeometry(.026, .3, 4, 10), new THREE.MeshPhysicalMaterial({ color: '#e6f6ff', roughness: .05, metalness: 0, transparent: true, opacity: .8, emissive: '#9fd4ff', emissiveIntensity: .3 })), drip2 = drip.clone(); drip.scale.z = drip2.scale.z = .4; scene.add(drip, drip2);
+const drip = new THREE.Mesh(new THREE.CapsuleGeometry(.017, .34, 4, 10), new THREE.MeshPhysicalMaterial({ color: '#e6f6ff', roughness: .05, metalness: 0, transparent: true, opacity: .8, emissive: '#9fd4ff', emissiveIntensity: .3 })), drip2 = drip.clone(); drip.scale.z = drip2.scale.z = .4; scene.add(drip, drip2);
 function look(px, py, pz, tx, ty, tz, shake = 0, t = 0) { cam.position.set(px + Math.sin(t * 71) * shake, py + Math.cos(t * 83) * shake, pz); cam.lookAt(tx, ty, tz); }
 
 // 조명팀: 장면의 분위기
