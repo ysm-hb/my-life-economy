@@ -9,7 +9,7 @@ SHOTS = ["wide", "close", "pair", "monster", "board", "chest", "letter", "giant"
 MOODS = ["day", "night", "sunset", "flashback", "evil"]
 CAMS = ["low", "pull", "crane", "creep"]
 SETS = ["town", "office", "home", "market", "bank"]
-ACTS = ["idle", "talk", "shock", "jump", "shake", "think", "shrug", "nod", "point", "run", "look", "drop", "loom", "cry", "sad", "warm"]
+ACTS = ["idle", "talk", "shock", "jump", "shake", "think", "shrug", "nod", "point", "run", "look", "drop", "loom", "cry", "sad", "stun", "warm"]
 # 남의 상표나 캐릭터로 보일 말, 과장 광고로 보일 말
 RIGHTS = r"로블록스|[Rr]oblox|마인크래프트|[Mm]inecraft|포켓몬|짱구|디즈니|레고"
 HYPE = r"무조건\s*(?:받|돌려)|100%|충격|긴급|공짜\s*돈|안\s*보면\s*손해"
@@ -66,11 +66,19 @@ def check(ep, original, knowledge=False):
             problems.append(at + ".voice_as: 등장인물이 아닙니다")
         if (line.get("tear") and who not in PEOPLE) or ("speed" in line and (type(line["speed"]) not in (int, float) or not .8 <= line["speed"] <= 1.2)):
             problems.append(at + ": tear는 말하는 사람에게만, speed는 0.8~1.2입니다")
-        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet", "empty")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
+        if any(k in line and type(line[k]) is not bool for k in ("open", "spoons", "tear", "slide", "echo", "quiet", "empty", "counter")) or ("bowls" in line and line["bowls"] not in range(1, 6)) or ("hold" in line and (type(line["hold"]) not in (int, float) or not 0 <= line["hold"] <= 2)):
             problems.append(at + ": open, spoons, tear, slide, echo, quiet, empty는 true/false, bowls는 1~5, hold는 0~2입니다")
         pets = line.get("pets")
         if (shot == "pets" and not pets) or (pets is not None and (type(pets) is not int or not 1 <= pets <= 28)) or line.get("petact", "pop") not in ("pop", "hungry", "leave") or type(line.get("tag", True)) is not bool or (shot == "pets" and len(on) > 2):
             problems.append(at + ": pets는 1~28마리, petact는 pop, hungry, leave입니다")
+        size, heads = line.get("size", {}), line.get("heads", {})
+        ok = lambda v: type(v) in (int, float) and .3 <= v <= 1.2
+        if not isinstance(size, dict) or any(k not in on or not (ok(v) or (isinstance(v, list) and len(v) == 2 and all(map(ok, v)))) for k, v in size.items()):
+            problems.append(at + ".size: 화면에 있는 인물의 크기 0.3~1.2이거나 [처음, 나중]입니다")
+        if not isinstance(heads, dict) or any(k not in on or not all(isinstance(x, str) and 1 <= len(x) <= 8 for x in (v if isinstance(v, list) and len(v) == 2 else [v])) for k, v in heads.items()):
+            problems.append(at + ".heads: 화면에 있는 인물의 머리 위에 띄울 1~8자 글이거나 [처음, 나중]입니다")
+        if line.get("kneel", on[0] if on else None) not in (on or [None]):
+            problems.append(at + ".kneel: 화면에 있는 인물이어야 합니다")
         letter = line.get("letter")
         if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
             problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")
@@ -90,6 +98,8 @@ def check(ep, original, knowledge=False):
     if len({l["set"] for l in lines}) < 2:
         problems.append("무대를 두 곳 이상 쓰세요")
     whole = spoken(ep)
+    if knowledge:
+        whole = re.sub(r"(?<!\d)0원", "빈 통장", whole)  # 이야기 속 빈 통장
     if bad := unsupported_numbers(re.sub(r"\d+년 (?:전|내내|뒤|동안)", "", whole) if knowledge else whole, original):
         problems.append("발표에 없는 숫자: " + ", ".join(bad))
     for pattern in BANNED + [RIGHTS, HYPE] + (BANNED_PRODUCT if PRODUCT.search(whole) else []):

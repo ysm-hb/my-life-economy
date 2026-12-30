@@ -1,0 +1,319 @@
+{
+ "id": "009-tiny",
+ "title": "매일 작아지는 사장님",
+ "villain": "돌려막는 빚",
+ "summary": "빚을 새 빚으로 갚으면 이자가 쌓여 빚이 더 늘 수 있어요. 갚을 여유가 생기면 이자율이 높은 빚부터 갚는 것이 전체 이자를 줄이는 데 유리해요.",
+ "todo": "빚이 있다면 이자율이 높은 순서로 적어 보기",
+ "disclaimer": "금융 상식: 빚 갚는 순서. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "senior",
+  "act": "sad"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 빚을 지면 몸이 작아진다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "senior": [
+     1,
+     0.6
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "순자 사장님은, 어제보다 또 작아졌다.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "starter"
+   ],
+   "act": "idle",
+   "set": "market",
+   "mood": "day",
+   "size": {
+    "senior": [
+     0.9,
+     0.74
+    ]
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "손님도 없는데, 대체 돈을 어디다 쓰셔?",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "day"
+  },
+  {
+   "who": "starter",
+   "text": "설마… 우리 월급도, 못 주시는 거 아니야?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "shock",
+   "set": "market",
+   "mood": "day"
+  },
+  {
+   "who": "narrator",
+   "text": "이상하게도, 월급은 하루도 안 늦었다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "student"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "day"
+  },
+  {
+   "who": "narrator",
+   "text": "그리고 사장님은, 계산대에 손이 안 닿았다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "stun",
+   "set": "market",
+   "mood": "sunset",
+   "size": {
+    "senior": 0.67
+   },
+   "counter": true
+  },
+  {
+   "who": "starter",
+   "text": "사장님! 대체 뭘 하신 거예요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "shock",
+   "set": "market",
+   "mood": "night",
+   "size": {
+    "senior": 0.48
+   }
+  },
+  {
+   "who": "senior",
+   "text": "별거 아니야. 자, 오늘 월급날이잖아.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "starter"
+   ],
+   "act": "point",
+   "set": "market",
+   "mood": "night",
+   "size": {
+    "senior": 0.48
+   }
+  },
+  {
+   "who": "monster",
+   "text": "빚을 빚으로 갚아? 난 그게 제일 맛있어.",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "size": {
+    "senior": 0.5
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "수빈은, 월급봉투 뒷면을 봤다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "night",
+   "fade": "black"
+  },
+  {
+   "who": "starter",
+   "text": "돈을 빌린 날이… 전부, 우리 월급날이야.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "mood": "night",
+   "letter": [
+    "빌린 날",
+    "3월 월급날",
+    "4월 월급날",
+    "5월 월급날",
+    " "
+   ],
+   "quiet": true,
+   "hold": 0.5
+  },
+  {
+   "who": "starter",
+   "text": "우리 월급 주려고… 작아지신 거예요?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "sunset",
+   "tear": true,
+   "speed": 0.92
+  },
+  {
+   "who": "senior",
+   "text": "너희가 작아지는 건, 못 보겠더라.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "sunset",
+   "size": {
+    "senior": 0.45
+   },
+   "speed": 0.88,
+   "hold": 0.9,
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "수빈은 말없이, 무릎을 꿇고 눈을 맞췄다.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "sunset",
+   "size": {
+    "senior": 0.5
+   },
+   "kneel": "starter",
+   "hold": 0.8,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "이제 같이 갚아요. 이자 제일 비싼 것부터.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "nod",
+   "set": "market",
+   "mood": "sunset",
+   "size": {
+    "senior": 0.5
+   },
+   "kneel": "starter"
+  },
+  {
+   "who": "narrator",
+   "text": "다섯이서 새벽부터, 가게 불을 켰다.",
+   "shot": "table",
+   "on": [
+    "student",
+    "starter",
+    "senior",
+    "family",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "day",
+   "bowls": 5,
+   "size": {
+    "senior": 0.62
+   }
+  },
+  {
+   "who": "monster",
+   "text": "어? 왜 자꾸… 내가 작아지지?",
+   "shot": "monster",
+   "on": [
+    "senior",
+    "monster"
+   ],
+   "act": "cry",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "monster": [
+     1,
+     0.72
+    ],
+    "senior": [
+     0.62,
+     0.85
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "그리고 봄. 사장님 손이, 계산대에 닿았다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "day",
+   "size": {
+    "senior": [
+     0.8,
+     1
+    ]
+   },
+   "fade": "white",
+   "counter": true
+  },
+  {
+   "who": "senior",
+   "text": "이제야, 너희 얼굴이 잘 보이네.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "starter",
+    "senior",
+    "family",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "speed": 0.9,
+   "hold": 1.0
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

@@ -38,6 +38,9 @@
 - open: chest에서 상자가 열리면 true. bowls: table에 놓인 그릇 1~5. spoons: 숟가락 다섯 개가 꽂히면 true
 - pets: 1~28 마리. pets와 close 화면에서 쓴다. petact(선택): pop(새로 태어남), hungry, leave(떠남)
 - 마음을 울리는 장면에 쓰는 값(모두 선택): tear(말하는 사람이 눈물 한 방울), quiet(음악을 낮춤), echo(목소리에 은은한 울림. 회상과 편지에), slide(table에서 국밥을 옆 사람에게 밀어 줌), speed(0.8~1.2 말 빠르기)
+- heads(선택): 화면에 있는 인물의 머리 위 글자. {"student":"0원"} 또는 바뀌면 {"student":["0원","500원"]}
+- size(선택): 인물의 크기 0.3~1.2. {"senior":0.5} 또는 바뀌면 {"senior":[1,0.6]}
+- counter: close에서 앞에 계산대를 놓으면 true. kneel(선택): 무릎을 꿇는 인물. act stun: 숨이 멎은 얼굴
 - letter: shot이 letter일 때만. 편지를 쓴 사람이 who가 되어 읽어도 된다. 1~12자 글 2~5줄
 - board: shot이 board일 때만 세 줄. 각 2~18자
 

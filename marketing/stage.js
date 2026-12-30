@@ -75,6 +75,7 @@ function writeBoard(rows) {
   rows.forEach((r, i) => { c.fillStyle = i === 1 ? RED : INK; let s = i === 1 ? 112 : 78; do c.font = `${s}px Jua`; while (c.measureText(r).width > 920 && (s -= 4)); c.fillText(r, 500, [130, 292, 452][i]); }); bt.needsUpdate = true;
 }
 
+const counter = new THREE.Group(); scene.add(counter); box(5.4, 1.62, .9, '#c98652', 0, .81, 2.6, counter, { r: .1, line: .055 }); box(5.7, .18, 1.1, '#fff1cf', 0, 1.7, 2.6, counter, { r: .06, line: .045 }); box(.8, .5, .6, '#ff6b4a', 1.5, 2.02, 2.6, counter, { r: .1, line: .045 }); // 계산대
 const riser = new THREE.Group(); scene.add(riser); box(6.4, 1.05, 1.5, '#f0893b', 0, .52, -1, riser, { ...{ line: .055 }, r: .1 }); box(6.5, .16, 1.6, '#fff1cf', 0, 1.0, -1, riser, { r: .06 });
 // ---- 캐릭터
 const faceTex = {};
@@ -212,6 +213,8 @@ function pose(p, line, t, dur, i, voiceEnd) {
   if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
   if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
+  if (!mon && act === 'stun') { eyes = 'wide'; brow = 'up'; if (!talking) mouth = 1; both(-.35, .15); } // 숨이 멎은 얼굴
+  if (!mon && ['night', 'evil'].includes(line.mood) && mouth === 0 && !talking && eyes !== 'happy') mouth = 5; // 심각한 밤에는 웃지 않는다
   if (!mon && act === 'run' && !speaker && ['night', 'evil'].includes(line.mood)) { eyes = 'wide'; brow = 'sad'; mouth = 4; } // 급하게 뛰는 얼굴
   if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
   if (mon && line.shot === 'giant') { mouth = 3; both(-.3, .5); }
@@ -236,13 +239,27 @@ function sky(mood, t, inside) {
 }
 function rays(t) { ctx.save(); ctx.translate(W / 2, H * .5); ctx.rotate(t * .12); for (let i = 0; i < 18; i++) { ctx.fillStyle = i % 2 ? '#ffd338' : '#ffc21a'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1500, i * Math.PI / 9, (i + 1) * Math.PI / 9); ctx.fill(); } ctx.restore(); }
 
+// 이 마을의 규칙을 몸에 보이게 하는 장치. size: {"midlife": [1, .8]}처럼 작아지거나 커진다. heads: {"student": ["0원", "3만"]}처럼 머리 위에 글자가 뜬다.
+const CHANGE = .45;
+function sizeOf(line, id, t, dur) { const s = line.size?.[id] ?? 1; if (!Array.isArray(s)) return s; const k = clamp((t / dur - CHANGE) / .16); return s[0] + (s[1] - s[0]) * (1 - (1 - k) ** 3) + Math.sin(k * Math.PI * 3) * .05 * (1 - k) * (k > 0); }
+const spot = new THREE.Vector3();
+function drawHeads(line, t, dur) {
+  for (const [id, value] of Object.entries(line.heads ?? {})) {
+    const a = actors[id]; if (!a?.g.visible) continue;
+    a.head.getWorldPosition(spot); const s = a.g.scale.y, reach = cam.position.distanceTo(spot); spot.y += (id === 'senior' ? 2.45 : 2.2) * s; spot.project(cam);
+    const both = Array.isArray(value), turn = t / dur - CHANGE, text = both ? value[turn > 0 ? 1 : 0] : value, k = both && turn > 0 ? 1 + .5 * Math.exp(-turn * dur * 6) : pop((t - .1) / .25), z = clamp(10.5 / reach, .55, 1.15) * k;
+    if (z <= 0) continue; ctx.save(); ctx.translate((spot.x + 1) / 2 * W, Math.max(120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
+    pill(-w / 2, -66, w, 132, 44, zero ? '#5a5a72' : GOLD, '#fff'); ctx.fillStyle = zero ? '#fff' : INK; ctx.fillText(text, 0, 5); ctx.restore();
+  }
+}
 function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   chest.visible = table.visible = letter.visible = riser.visible = false; torch.intensity = 0; Object.values(actors).forEach(a => a.g.visible = false); board.visible = line.shot === 'board'; if (line.board) writeBoard(line.board);
   const place = line.set ?? 'town', on = line.on, evil = on.includes('monster') && (line.act !== 'drop' || t > .12), inside = place !== 'town', burst = line.shot === 'burst';
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst);
   const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
   burst ? rays(t) : sky(mood, global, inside);
-  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s); };
+  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = true; pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (line.kneel === id) { a.legs.forEach(l => { l.rotation.x = 1.35; l.position.z = -.1; }); a.g.position.y = -.62 * ease((t - .2) / .8); } };
+  const small = Math.min(1, ...on.map(id => sizeOf(line, id, t, dur))), low = (1 - small) * .75; // 작아진 인물이 자막에 가리지 않게 카메라를 낮춘다
   const push = ease(t / dur), drift = t / dur - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
@@ -254,12 +271,13 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'wide') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2, back = i % 2; put(id, k * (n > 3 ? (back ? 1.3 : 1.12) : 1.9), n > 3 && back ? -1 : 1.7, -k * .06); if (n > 3 && back) actors[id].g.position.y += 1.05; }); if (n > 3) riser.visible = true; look(drift * 1 * side, 3.7, 20.4 - push * 1.6, 0, 2.6, 0); }
   else if (line.shot === 'monster') { const hero = on.find(x => x !== 'monster'); put('monster', .85, -1.3, -.14, 1.2); if (hero) put(hero, -1.35, 2.1, line.act === 'drop' ? .2 : .5, .8); const hit = line.act === 'drop' && t > .42 ? Math.exp(-(t - .42) * 5) * .4 : 0; look(-.7 + drift * .6, 1.75, 13.2 - push * 1.1, .12, 2.45, 0, hit, t); }
   else if (line.shot === 'board') { board.position.set(0, 0, -1.6); on.slice(0, 2).forEach((id, i) => put(id, i ? 1.2 : -1.2, 2.3, 0, .74)); look(drift * .9 * side, 2.6, 16.4 - push * 1.4, 0, 2.7, 0); }
-  else if (line.shot === 'pair') { on.slice(0, 2).forEach((id, i) => put(id, i ? 1.02 : -1.02, id === line.who ? 1 : .3, i ? -.28 : .28)); look(drift * .7 * side, 2.1, 11.4 - push * .8, 0, 2, 0); }
-  else { const me = on.includes(line.who) ? line.who : on[0], run = line.act === 'run'; put(me, run ? -2.8 + 3.4 * ease(t / dur * 1.2) : 0, 1.2, run ? .75 * (1 - ease(t / dur)) : side * .12); on.filter(x => x !== me).forEach(id => id === 'monster' ? put(id, 2, -3.4, -.3) : put(id, 1.8 * side, -1.2, -.45 * side)); look(drift * .7 * side, 1.95 + lift, 9.4 - push * 1.1 + lift, 0, 2.02 + lift * .55, 0); }
+  else if (line.shot === 'pair') { on.slice(0, 2).forEach((id, i) => put(id, i ? 1.02 : -1.02, id === line.who ? 1 : .3, i ? -.28 : .28)); look(drift * .7 * side, 2.1 - low, 11.4 - push * .8, 0, 2 - low * 1.5, 0); }
+  else { const me = on.includes(line.who) ? line.who : on[0], run = line.act === 'run'; put(me, run ? -2.8 + 3.4 * ease(t / dur * 1.2) : 0, 1.2, run ? .75 * (1 - ease(t / dur)) : side * .12); on.filter(x => x !== me).forEach(id => id === 'monster' ? put(id, 2, -3.4, -.3) : put(id, 1.8 * side, -1.2, -.45 * side)); const q = line.counter ? 1 : .4 + .6 * sizeOf(line, me, t, dur); look(drift * .7 * side, (1.95 + lift + (line.counter ? 1.7 : 0)) * q, (9.4 - push * 1.1 + lift) * q + 1.2 * (1 - q), 0, (2.02 + lift * .55) * q * q, 0); }
   const rain = line.fx === 'coins' || (line.act === 'jump'), conf = line.fx === 'confetti' || line.act === 'wave';
   coins.forEach((c, i) => { c.visible = rain; const q = (t * (.55 + rnd(i) * .4) + rnd(i + 40)) % 1; c.position.set((rnd(i + 9) - .5) * 7, 8 - q * 9, (rnd(i + 20) - .5) * 5 - .5); c.rotation.set(t * 5 + i, i, t * 4); });
   papers.forEach((c, i) => { c.visible = conf; const q = (t * (.2 + rnd(i) * .2) + rnd(i + 70)) % 1; c.position.set((rnd(i + 5) - .5) * 9 + Math.sin(t * 2 + i) * .4, 9 - q * 10, (rnd(i + 33) - .5) * 5); c.rotation.set(t * 4 + i, t * 3 + i, i); });
   tear.visible = !!line.tear && t > .5; if (tear.visible) { const h = actors[line.who].head; if (tear.parent !== h) h.add(tear); const q = clamp((t - .5) / Math.max(1, dur - .8)); tear.position.set(.3, .5 - q * q * .3, .7); }
+  counter.visible = !!line.counter;
   drawPets(line, t, dur, line.shot !== 'pets');
   // 촬영감독: 기본 움직임 위에 얹는 카메라 연출
   if (line.cam === 'low') { cam.position.y = Math.max(.7, cam.position.y - 1.4); cam.lookAt(0, 2.5, 0); }
@@ -272,6 +290,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (line.mood === 'flashback') { ctx.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const n = i + Math.floor(t * 12) * 31; ctx.globalAlpha = .25; ctx.fillRect(rnd(n) * W, rnd(n + 5) * H, 3, 3 + rnd(n + 9) * 22); } ctx.globalAlpha = 1; }
   if (line.mood === 'sunset' || line.shot === 'chest') { for (let i = 0; i < 22; i++) { ctx.globalAlpha = .25 + .3 * Math.sin(t * 2 + i * 1.7); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc((rnd(i + 3) * W + Math.sin(t + i) * 30), (rnd(i + 60) * H - t * 40 * (1 + rnd(i)) + H * 2) % H, 4 + rnd(i + 8) * 6, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
   if (line.fade && t < .4) { ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = line.fade === 'white' ? '#fff' : '#05060f'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (line.heads) drawHeads(line, t, dur);
   if (line.act === 'drop' && t > .4 && t < .5) { ctx.fillStyle = '#ffffff99'; ctx.fillRect(0, 0, W, H); }
 }
 

@@ -1,0 +1,322 @@
+{
+ "id": "008-zero",
+ "title": "우리 아빠 통장은 늘 0원",
+ "villain": "0원",
+ "summary": "잔액은 지금 남은 돈만 보여줘요. 돈이 어디서 들어와 어디로 나갔는지는 입출금 내역을 봐야 알 수 있어요.",
+ "todo": "이번 달 내 통장에서 나간 돈 세 가지 찾아보기",
+ "disclaimer": "금융 상식: 잔액과 입출금 내역. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "student",
+  "act": "sad",
+  "heads": {
+   "student": "?"
+  }
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 머리 위에 통장 잔액이 뜬다.",
+   "shot": "wide",
+   "on": [
+    "senior",
+    "starter",
+    "midlife",
+    "family",
+    "student"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "senior": "52만",
+    "starter": "31만",
+    "midlife": "0원",
+    "family": "84만",
+    "student": "?"
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "단, 자기 숫자는, 자기만 못 본다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "think",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "student": "?"
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "도윤이 아빠는, 늘 0원이었다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "midlife": "0원"
+   }
+  },
+  {
+   "who": "family",
+   "text": "저 집 아빠, 돈을 다 어디에 쓰는 거지?",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "think",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "family": "84만",
+    "starter": "31만"
+   }
+  },
+  {
+   "who": "senior",
+   "text": "그래도 도윤이는, 참 좋겠다.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "student"
+   ],
+   "act": "talk",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "senior": "52만",
+    "student": "?"
+   }
+  },
+  {
+   "who": "student",
+   "text": "아빠가 0원인데, 뭐가 좋아요!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shake",
+   "set": "town",
+   "mood": "day",
+   "heads": {
+    "student": "?"
+   }
+  },
+  {
+   "who": "student",
+   "text": "아빠. 이제 학교 앞에, 오지 마세요.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "midlife": "0원"
+   },
+   "speed": 0.95
+  },
+  {
+   "who": "midlife",
+   "text": "…그래. 아빠가 미안하다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "midlife": "0원"
+   },
+   "hold": 0.7,
+   "quiet": true,
+   "speed": 0.9
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밤, 아빠 외투에서 통장이 떨어졌다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "night",
+   "fade": "black"
+  },
+  {
+   "who": "narrator",
+   "text": "새벽 시장, 낮 공장, 밤 배달.",
+   "shot": "board",
+   "on": [
+    "student",
+    "starter"
+   ],
+   "act": "look",
+   "set": "town",
+   "mood": "night",
+   "board": [
+    "들어온 돈",
+    "새벽 · 낮 · 밤",
+    "하루에 세 번"
+   ]
+  },
+  {
+   "who": "student",
+   "text": "이렇게 버는데… 왜 맨날 0원이에요?",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "starter",
+   "text": "남은 돈만 보지 말고, 나간 곳을 봐.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "매일 밤, 똑같은 이름 하나.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "mood": "night",
+   "letter": [
+    "보낸 곳",
+    "김도윤",
+    "김도윤",
+    "김도윤",
+    " "
+   ],
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "도윤아. 네 머리 위에, 얼마가 떠 있는 줄 알아?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night",
+   "heads": {
+    "student": [
+     "?",
+     "2,190만"
+    ]
+   },
+   "hold": 1.0,
+   "quiet": true
+  },
+  {
+   "who": "student",
+   "text": "아빠 돈… 전부, 나한테 있었네.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "student": "2,190만"
+   },
+   "tear": true,
+   "speed": 0.9
+  },
+  {
+   "who": "narrator",
+   "text": "도윤은, 아빠에게 달렸다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "student": "2,190만"
+   }
+  },
+  {
+   "who": "student",
+   "text": "아빠! 내일, 학교 앞에 꼭 오세요!",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "student": "2,190만",
+    "midlife": "0원"
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "아빠… 0원인데, 괜찮겠어?",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "midlife": "0원"
+   },
+   "tear": true,
+   "speed": 0.88,
+   "hold": 0.4
+  },
+  {
+   "who": "narrator",
+   "text": "도윤은 말없이, 동전 하나를 쥐여 줬다.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "heads": {
+    "midlife": [
+     "0원",
+     "500원"
+    ]
+   },
+   "hold": 1.2,
+   "quiet": true
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}
