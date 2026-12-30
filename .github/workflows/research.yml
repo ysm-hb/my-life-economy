@@ -1,9 +1,26 @@
 name: 흥행 영상 조사
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "search(인기 영상 찾기), watch(영상 직접 보기), audition(목소리 오디션)"
+        default: search
+      ids:
+        description: "watch에서 볼 유튜브 영상 ID (띄어쓰기로 구분)"
+        default: ""
+      ours:
+        description: "watch에서 함께 볼 우리 영상 이름"
+        default: ""
 permissions:
   contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  IDS: ${{ inputs.ids }}
+  OURS: ${{ inputs.ours }}
 jobs:
-  research:
+  search:
+    if: inputs.job == 'search'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -11,6 +28,41 @@ jobs:
       - env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 -m marketing.company.research_desk research.json
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload shorts research.json --clobber  # 주인만 보는 초안 보관함
+      - run: gh release upload shorts research.json --clobber  # 주인만 보는 초안 보관함
+  watch:
+    if: inputs.job == 'watch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          files=""
+          for e in $OURS; do
+            gh release download shorts -p "$e.mp4" -D big
+            command -v ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
+            ffmpeg -loglevel error -y -i "big/$e.mp4" -vf scale=480:-2 -crf 28 -b:a 96k "$e.mp4"; files="$files $e.mp4"
+          done
+          python3 -u -m marketing.company.watch_desk watch.json $IDS $files
+          gh release upload shorts watch.json --clobber
+  audition:
+    if: inputs.job == 'audition'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/supertonic3
+          key: supertonic3-1.3.1
+      - run: |
+          (sudo apt-get install -y -qq ffmpeg > /dev/null) & pip install -q supertonic==1.3.1; wait
+          mkdir -p marketing/voices
+          for v in 03 08 09 13 16 19 20 23 24 25 26 35 36; do
+            curl -fsSL -o marketing/voices/P$v.json https://raw.githubusercontent.com/franciscocarloserra/supertonic-voicelab/e3a92e1473b85426b220cafdefa98043228218fb/new-voices/P$v.json
+          done
+          python -u marketing/audition.py out
+          tar czf audition.tgz -C out .
+          gh release upload shorts audition.tgz --clobber

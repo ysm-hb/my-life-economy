@@ -118,6 +118,19 @@ def trim(voice, rate):
     return voice * .15 / rms
 
 
+def act_out(voice, role):
+    """배역의 나이에 맞게 다듬는다. tremor는 어르신의 떨림, growl은 괴물의 거친 울림."""
+    t = np.arange(len(voice)) / RATE
+    if role.get("tremor"):
+        depth = role["tremor"]
+        wobble = np.arange(len(voice)) + depth * RATE * .0022 * np.sin(2 * np.pi * 5.2 * t)
+        voice = np.interp(wobble, np.arange(len(voice)), voice) * (1 - .16 * depth * (.5 + .5 * np.sin(2 * np.pi * 4.7 * t + 1)))
+    if role.get("growl"):
+        low = np.interp(np.arange(len(voice)) * .994, np.arange(len(voice)), voice)
+        voice = np.tanh((voice + .55 * low) * (1 + role["growl"] * np.sin(2 * np.pi * 47 * t)) * 3.2) / 4.2
+    return voice
+
+
 def smooth(values, window):
     """앞뒤 window만큼의 평균. 누적합으로 구해 긴 소리도 바로 끝난다."""
     pad_left = window // 2
@@ -137,7 +150,7 @@ def echo(voice):
     return wet
 
 
-def speak(lines, cast):
+def load_tts():
     from supertonic import TTS
     try:
         tts = TTS(auto_download=True)
@@ -147,12 +160,21 @@ def speak(lines, cast):
         from supertonic.config import get_model_cache_dir
         snapshot_download("supertone-oss-archive/supertonic-3", local_dir=str(get_model_cache_dir("supertonic-3")))
         tts = TTS(auto_download=True)
-    out = []
+    return tts
+
+
+def say(tts, text, role, speed=1):
+    """pitch로 목소리 높이를 바꾸고, 그만큼 말 빠르기를 되돌려 원래 빠르기를 지킨다."""
+    own, pitch = ROOT / "voices" / f"{role['voice']}.json", role.get("pitch", 1)
+    style = tts.get_voice_style_from_path(str(own)) if own.exists() else tts.get_voice_style(voice_name=role["voice"])
+    wav, _ = tts.synthesize(text, voice_style=style, total_steps=12, speed=role["speed"] * speed / pitch, lang="ko")
+    return act_out(trim(wav, tts.sample_rate * pitch), role)
+
+
+def speak(lines, cast):
+    tts, out = load_tts(), []
     for line in lines:
-        role = cast[line.get("voice_as", line["who"])]
-        wav, _ = tts.synthesize(line["text"], voice_style=tts.get_voice_style(voice_name=role["voice"]),
-                                total_steps=12, speed=role["speed"] * line.get("speed", 1), lang="ko")
-        voice = trim(wav, tts.sample_rate)
+        voice = say(tts, line["text"], cast[line.get("voice_as", line["who"])], line.get("speed", 1))
         out.append(echo(voice) if line.get("echo") else voice)
     return out
 
