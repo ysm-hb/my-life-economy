@@ -20,9 +20,11 @@ permissions:
   contents: write
 
 jobs:
-  video:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 40
+    outputs:
+      episode: ${{ steps.script.outputs.episode }}
     defaults:
       run:
         working-directory: marketing
@@ -34,6 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 트렌드조사부, 시나리오부, 콘텐츠심의부, 채널관리부
+        id: script
         working-directory: .
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -44,6 +47,7 @@ jobs:
           gh release view shorts --json assets --jq '.assets[].name' > marketing/out/done.txt || test "$REQUEST" != daily
           python -u -m marketing.company "$REQUEST"
           echo "EPISODE=$(cat marketing/out/latest)" >> "$GITHUB_ENV"
+          echo "episode=$(cat marketing/out/latest)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: ~/.cache/supertonic3
@@ -54,11 +58,7 @@ jobs:
           key: whisper-medium-1
       - name: 무료 도구 설치
         run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q supertonic==1.3.1
-          npm ci --no-audit --no-fund
-          npm install --no-save --no-audit --no-fund playwright
-          npx playwright install --with-deps chromium > /dev/null
       - name: 목소리와 음악
         run: |
           python sound.py "episodes/$EPISODE.json"
@@ -73,8 +73,75 @@ jobs:
             sleep $((i * 40))
           done
           echo "[발음] 검사하지 못했습니다. 올리기 전에 꼭 들어 보세요."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: |
+            marketing/out/${{ env.EPISODE }}
+            marketing/episodes/${{ env.EPISODE }}.json
+          retention-days: 1
+
+  # 컴퓨터 네 대가 한 구간씩 나눠 그린다
+  draw:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: marketing
+    env:
+      EPISODE: ${{ needs.voice.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice
+          path: marketing
+      - name: 무료 도구 설치
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium > /dev/null
       - name: 영상 그리기
-        run: node render.mjs "episodes/$EPISODE.json"
+        run: node render.mjs "episodes/$EPISODE.json" --part=${{ matrix.part }}/4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: |
+            marketing/out/${{ env.EPISODE }}/part*.mp4
+            marketing/out/${{ env.EPISODE }}/*.jpg
+          retention-days: 1
+
+  save:
+    needs: [voice, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: marketing
+    env:
+      EPISODE: ${{ needs.voice.outputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice
+          path: marketing
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: marketing/out/${{ needs.voice.outputs.episode }}
+          merge-multiple: true
+      - name: 구간과 소리 합치기
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm install --no-save --no-audit --no-fund playwright
+          node render.mjs "episodes/$EPISODE.json" --join
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$EPISODE/$EPISODE.mp4"
       - name: 비공개 보관함에 저장
         env:
           GH_TOKEN: ${{ github.token }}

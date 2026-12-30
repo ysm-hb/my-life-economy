@@ -1,0 +1,379 @@
+{
+ "id": "012-blind2",
+ "title": "보상금이 먼저 오는 마을 2편",
+ "names": {
+  "starter": "최수빈",
+  "student": "최도윤"
+ },
+ "ask": "수빈이 주머니 속 쪽지, 뭐라고 쓰여 있을까요?",
+ "villain": "값쟁이",
+ "villain_color": [
+  "#5b45b8",
+  "#33246f"
+ ],
+ "viewer": "starter",
+ "summary": "급하게 받은 돈은 갚는 때를 미룰수록 이자가 붙어 부담이 커질 수 있어요. 빌리기 전에 갚을 돈이 날마다 얼마나 늘어나는지 먼저 확인하세요.",
+ "todo": "돈을 빌리기 전에, 늦게 갚으면 얼마가 되는지 물어보기",
+ "disclaimer": "금융 상식: 미룰수록 커지는 빚. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "midlife",
+  "act": "sad"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 돈에 눈멀면 사람이 안 보인다.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "night",
+   "bowls": 2,
+   "ghost": [
+    "midlife"
+   ],
+   "view": true,
+   "floatspoon": true,
+   "voice_as": "starter"
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아, 여기 있다. 밥은 먹었냐.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "bowls": 2,
+   "tear": true,
+   "quiet": true
+  },
+  {
+   "who": "student",
+   "text": "누나… 아빠 울어. 내 눈엔 다 보여.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night"
+  },
+  {
+   "who": "starter",
+   "text": "아빠 돌려줘요. 얼마면 돼요?",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "bank",
+   "mood": "evil",
+   "size": {
+    "monster": 0.9
+   }
+  },
+  {
+   "who": "monster",
+   "text": "오늘은 예순 냥. 근데, 하루에 두 배씩 올라.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 밤새 일했다. 예순 냥을 채웠다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "night",
+   "heads": {
+    "starter": [
+     "0냥",
+     "60냥"
+    ]
+   },
+   "lurk": "senior",
+   "voice_as": "starter"
+  },
+  {
+   "who": "narrator",
+   "text": "하지만 아침이 되자, 값은 백스무 냥.",
+   "shot": "board",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "sad",
+   "set": "bank",
+   "mood": "day",
+   "board": [
+    "오늘의 아빠 값",
+    "백스무 냥",
+    "내일은 두 배"
+   ],
+   "voice_as": "starter"
+  },
+  {
+   "who": "midlife",
+   "text": "수빈아, 이거. 꼭 읽어라.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "day",
+   "away": "starter",
+   "note": "starter",
+   "hold": 0.3
+  },
+  {
+   "who": "student",
+   "text": "누나! 주머니! 아빠가 뭐 넣었어!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "day",
+   "away": "starter",
+   "note": "starter"
+  },
+  {
+   "who": "starter",
+   "text": "나중에! 지금 돈 모자란단 말이야!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "day",
+   "lurk": "senior",
+   "note": "starter",
+   "heads": {
+    "starter": "60냥"
+   }
+  },
+  {
+   "who": "monster",
+   "text": "상자 하나만 더 열어. 아빠는 그냥 줄게.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "mood": "evil",
+   "note": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "대신 이번엔… 네 동생이 안 보일 거야.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "mood": "evil",
+   "speed": 0.94
+  },
+  {
+   "who": "starter",
+   "text": "아빠냐, 도윤이냐… 고르라고요?",
+   "shot": "chest",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "bank",
+   "mood": "evil",
+   "hold": 0.4
+  },
+  {
+   "who": "starter",
+   "text": "안 열어. 다신, 아무도 안 팔아!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "evil",
+   "note": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "그럼 내일은, 이백마흔 냥이다!",
+   "shot": "giant",
+   "on": [
+    "starter",
+    "student",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밤, 우리는 그놈 창고에 숨어들었다.",
+   "shot": "search",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "night",
+   "fade": "black",
+   "voice_as": "starter"
+  },
+  {
+   "who": "student",
+   "text": "누나, 이거… 사람을 판 사람들 이름이야.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "home",
+   "mood": "night",
+   "letter": [
+    "판 사람",
+    "정민재",
+    "최수빈",
+    "최영수",
+    " "
+   ],
+   "hold": 0.6
+  },
+  {
+   "who": "starter",
+   "text": "최영수…? 우리 아빠도, 누굴 팔았어?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "…그땐 나도, 급했다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "flashback",
+   "heads": {
+    "midlife": [
+     "0냥",
+     "50냥"
+    ]
+   },
+   "speed": 0.88,
+   "hold": 0.4,
+   "quiet": true
+  },
+  {
+   "who": "student",
+   "text": "근데 누나. 저 할머니, 어제부터 따라와.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "offscreen": true,
+   "cam": "pull",
+   "fade": "black"
+  },
+  {
+   "who": "starter",
+   "text": "할머니… 저희 아세요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "알지. 네 아빠가, 내 아들인걸.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "night",
+   "speed": 0.88,
+   "hold": 0.5,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "아빠! 여기, 할머니가 계셔!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "midlife",
+   "text": "…수빈아. 거기, 누가 있다는 거냐?",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "ghost": [
+    "senior"
+   ],
+   "view": true,
+   "viewer": "midlife",
+   "speed": 0.88,
+   "hold": 1.6,
+   "quiet": true
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

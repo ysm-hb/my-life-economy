@@ -174,6 +174,7 @@ function printPhotos() { // 이마에 동전 구멍이 있는 꼬마 수빈
 }
 const umbrella = new THREE.Group(), closed = new THREE.Group(), opened = new THREE.Group(); scene.add(umbrella); umbrella.add(closed, opened); box(.1, 1.5, .1, '#94623c', 0, .3, 0, closed, { r: .03, line: .035 }); box(.3, 1.05, .3, '#ffd23a', 0, .75, 0, closed, { r: .12, line: .045 }); box(.09, 2.9, .09, '#94623c', 0, .75, 0, opened, { r: .03, line: .035 });
 for (const [r, h, m] of [[1.94, .98, outline], [1.86, .88, mat('#ffd23a')]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), m); c.position.y = 2.35; c.castShadow = m !== outline; opened.add(c); }
+const note = new THREE.Group(); scene.add(note); note.position.set(-.4, .86, .5); box(.46, .56, .06, '#fff8e6', 0, 0, 0, note, { r: .03, line: .04 }); box(.12, .12, .05, RED, 0, .06, .05, note, { r: .05 });
 const drops = [...Array(130)].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(.035, .62, .035), new THREE.MeshBasicMaterial({ color: '#cfe6ff', transparent: true, opacity: .75 })); scene.add(m); return m; });
 const wet = new THREE.Mesh(new THREE.RingGeometry(1.5, 16, 48), new THREE.MeshBasicMaterial({ color: '#1f2c57', transparent: true, opacity: .62, depthWrite: false })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, .14, 1.6); scene.add(wet);
 const torch = new THREE.SpotLight('#fff2b8', 0, 30, .3, .5, .6); scene.add(torch, torch.target);
@@ -187,7 +188,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - 
 const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
 
 window.setup = async (episode, castData, times) => {
-  ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
+  ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; for (const [id, name] of Object.entries(ep.names ?? {})) cast[id].name = name; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
   await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos();
 };
@@ -269,7 +270,7 @@ function drawView(line, idx, t, dur, voiceEnd) { // 누구의 눈으로 보는 �
   const turned = line.reveal && t >= revealAt(line, dur, voiceEnd), hers = line.view || (line.reveal && !turned);
   if (hers) { ctx.fillStyle = '#3f6fd02e'; ctx.fillRect(0, 0, W, H); const g = ctx.createRadialGradient(W / 2, H * .45, H * .24, W / 2, H * .45, H * .62); g.addColorStop(0, '#0000'); g.addColorStop(1, '#16306ee6'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   if (turned && !line.view) { const f = 1 - clamp((t - revealAt(line, dur, voiceEnd)) / .25); if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }
-  const label = hers ? `${cast[ep.viewer ?? 'starter'].name.slice(1)} 눈에는` : '실제로는'; center(); ctx.font = '60px Jua'; const w = ctx.measureText(label).width + 84; const up = idx ? 0 : -66; pill(W / 2 - w / 2, 96 + up, w, 104, 52, hers ? '#2f56b0' : GOLD, '#fff'); ctx.fillStyle = hers ? '#fff' : INK; ctx.fillText(label, W / 2, 150 + up);
+  const label = hers ? `${cast[line.viewer ?? ep.viewer ?? 'starter'].name.slice(1)} 눈에는` : '실제로는'; center(); ctx.font = '60px Jua'; const w = ctx.measureText(label).width + 84; const up = idx ? 0 : -66; pill(W / 2 - w / 2, 96 + up, w, 104, 52, hers ? '#2f56b0' : GOLD, '#fff'); ctx.fillStyle = hers ? '#fff' : INK; ctx.fillText(label, W / 2, 150 + up);
 }
 function props(line, idx, t, dur, voiceEnd) {
   const s = line.sack; sack.visible = !!s; if (s) { const v = Array.isArray(s.size) ? s.size[0] + (s.size[1] - s.size[0]) * ease((t / dur - CHANGE) / .2) : s.size; sack.scale.setScalar(v); const m = actors.monster.g; if (s.at === 'monster') { sack.position.set(m.position.x - .9 * m.scale.x, m.position.y + 1.7 * m.scale.x, m.position.z - 1.5 * m.scale.x - v * .4); sack.rotation.set(-.12, 0, .16); } else { sack.position.set(line.shot === 'close' ? 1.7 : 0, 0, line.shot === 'close' ? -.9 : -1.7); sack.rotation.set(0, -.2, 0); } }
@@ -278,6 +279,8 @@ function props(line, idx, t, dur, voiceEnd) {
   const u = line.umbrella, a = u && actors[u.who]; umbrella.visible = !!a && a.g.visible && !(u.gone && t > dur * CHANGE);
   if (umbrella.visible) { const right = u.who === line.on[0] ? 1 : -1; /* 두 사람 사이에 든다 */ opened.visible = !!u.open; closed.visible = !u.open; umbrella.position.set(a.g.position.x + right * (u.open ? .78 : .98), a.g.position.y + (u.open ? 1.75 : 1.15), a.g.position.z + .55); umbrella.rotation.set(0, 0, u.open ? 0 : -.25 * right); a.arms[right > 0 ? 1 : 0].rotation.set(-1.15, 0, .25 * right); }
   const dry = line.shot === 'dry'; wet.visible = dry; drops.forEach((d, i) => { d.visible = !!line.rain; if (!line.rain) return; const q = (t * (1.25 + rnd(i) * .5) + rnd(i + 40)) % 1, x = (rnd(i + 9) - .5) * 11, z = (rnd(i + 20) - .5) * 11 + 1; d.position.set(x, 8.6 - q * 8.6, z); if ((dry && Math.hypot(x, z - 1.6) < 1.75) || (u?.open && umbrella.visible && Math.hypot(x - umbrella.position.x, z - umbrella.position.z) < 1.95 && d.position.y < 4.2)) d.visible = false; });
+  if (line.lurk) { const a = actors[line.lurk]; a.g.visible = true; pose(a, { act: 'idle', on: [], who: '' }, t, dur, 1, 0); a.g.position.set(line.act === 'run' ? -1.35 : 1.7, 0, -4.6); a.g.rotation.y = line.act === 'run' ? .3 : -.3; } // 멀리서 지켜보는 사람
+  note.visible = !!line.note; if (note.visible) { const b = actors[line.note].body; if (note.parent !== b) b.add(note); note.scale.setScalar(Math.max(.001, pop((t - .5) / .3))); note.rotation.z = .16 + Math.sin(t * 3) * .04; }
   if (line.floatspoon) { const sp = spoons[0], k = ease((t - .35) / .8); sp.visible = true; sp.position.set(1, 1.5 + k * .85 + Math.sin(t * 5) * .05, .1); sp.rotation.z = -.5 + Math.sin(t * 3) * .15; sp.scale.setScalar(1); }
 }
 const spot = new THREE.Vector3();

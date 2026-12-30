@@ -54,7 +54,7 @@ def check(ep, original, knowledge=False):
         if not isinstance(on, list) or (not on and line.get("shot") not in ("chest", "letter", "pets", "dry")) or len(set(map(str, on))) != len(on) or any(p not in PEOPLE + ["monster"] for p in on):
             problems.append(at + ".on: 등장인물이 잘못됐습니다")
             continue
-        if who != "narrator" and who not in on and not (shot in ("letter", "dry", "chest") and who in PEOPLE + ["monster"]):
+        if who != "narrator" and who not in on and not ((shot in ("letter", "dry", "chest") or line.get("offscreen") is True) and who in PEOPLE + ["monster"]):
             problems.append(at + ".who: 말하는 인물이 화면에 없습니다")
         if shot not in SHOTS or line.get("set") not in SETS or act not in ACTS:
             problems.append(at + ": shot, set, act 중 없는 값이 있습니다")
@@ -83,6 +83,8 @@ def check(ep, original, knowledge=False):
         if line.get("kneel", on[0] if on else None) not in (on or [None]):
             problems.append(at + ".kneel: 화면에 있는 인물이어야 합니다")
         mute, umbrella, sack = line.get("mute"), line.get("umbrella"), line.get("sack")
+        if any(k in line and line[k] not in PEOPLE for k in ("viewer", "lurk")) or ("note" in line and line["note"] not in on):
+            problems.append(at + ": viewer, lurk, note는 등장인물이어야 합니다")
         if mute is not None and (not isinstance(mute, dict) or mute.get("who") not in on or not isinstance(mute.get("text"), str) or not 2 <= len(mute["text"]) <= 8):
             problems.append(at + ".mute: 화면에 있는 사람(who)과 2~8자 글(text)이어야 합니다")
         if line.get("silent") and not mute:

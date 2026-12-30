@@ -1,0 +1,403 @@
+{
+ "id": "013-blind3",
+ "title": "보상금이 먼저 오는 마을 3편",
+ "names": {
+  "starter": "최수빈",
+  "student": "최도윤"
+ },
+ "ask": "오늘 밥은 먹었냐고, 누구에게 물어보고 싶으세요?",
+ "villain": "값쟁이",
+ "villain_color": [
+  "#5b45b8",
+  "#33246f"
+ ],
+ "viewer": "starter",
+ "summary": "급한 돈 문제를 혼자 감추면 서두르다 더 나쁜 선택을 하기 쉬워요. 재촉하는 제안에서는 한 걸음 물러나 가까운 사람에게 먼저 알리고 상의하세요.",
+ "todo": "돈 걱정이 생기면 혼자 정하기 전에 한 사람에게 말하기",
+ "disclaimer": "금융 상식: 돈 걱정은 함께 상의하기. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "senior",
+  "act": "warm"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 돈에 눈멀면 엄마도 안 보인다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "ghost": [
+    "senior"
+   ],
+   "view": true,
+   "viewer": "midlife",
+   "voice_as": "starter"
+  },
+  {
+   "who": "senior",
+   "text": "스무 해 동안, 날 못 본 척하는 줄 알았다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "tear": true,
+   "speed": 0.9,
+   "quiet": true
+  },
+  {
+   "who": "student",
+   "text": "아니에요! 아빠는 진짜 못 보는 거예요!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "monster",
+   "text": "둘 다 찾고 싶어? 천 냥. 내일은 두 배!",
+   "shot": "giant",
+   "on": [
+    "starter",
+    "student",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "starter",
+   "text": "천 냥을… 어떻게 하루 만에 모아.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "note": "starter"
+  },
+  {
+   "who": "student",
+   "text": "누나. 주머니 좀 봐. 제발!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night",
+   "note": "starter"
+  },
+  {
+   "who": "narrator",
+   "text": "그제야 나는, 아빠 쪽지를 펼쳤다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "night",
+   "note": "starter",
+   "quiet": true,
+   "voice_as": "starter"
+  },
+  {
+   "who": "midlife",
+   "text": "도윤이는, 돈이 아니라 네가 찾은 거다.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "home",
+   "mood": "flashback",
+   "letter": [
+    "돈 내지 마라.",
+    "도윤이는",
+    "돈이 아니라",
+    "네가 찾은 거다.",
+    " 아빠가"
+   ],
+   "echo": true,
+   "speed": 0.9,
+   "hold": 0.8,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "그 마른 자리… 내가 봐서, 보인 거였어?",
+   "shot": "dry",
+   "on": [],
+   "act": "idle",
+   "set": "town",
+   "mood": "flashback",
+   "rain": true,
+   "hold": 0.3
+  },
+  {
+   "who": "monster",
+   "text": "아니야! 딴 데 보지 마! 돈을 봐, 돈을!",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "fx": "coins"
+  },
+  {
+   "who": "family",
+   "text": "돈이다! …어? 우리 아기, 또 어디 갔지?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "evil",
+   "fx": "coins"
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 나는 돈을 등지고, 밥상을 차렸다.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "bowls": 4,
+   "fade": "black",
+   "voice_as": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "창밖을 봐! 금이야! 다 가지라니까!",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "fx": "coins"
+  },
+  {
+   "who": "starter",
+   "text": "아빠, 밥 식어. 얼른 앉아.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "speed": 0.94,
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "숟가락이, 떠올랐다.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "bowls": 2,
+   "ghost": [
+    "midlife"
+   ],
+   "view": true,
+   "floatspoon": true,
+   "hold": 0.7,
+   "quiet": true,
+   "voice_as": "starter"
+  },
+  {
+   "who": "starter",
+   "text": "거기, 아빠! 밥은 먹었어?",
+   "shot": "table",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "sunset",
+   "bowls": 2,
+   "view": true,
+   "reveal": "midlife",
+   "hold": 0.6
+  },
+  {
+   "who": "midlife",
+   "text": "…이제, 내가 보이냐.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "tear": true,
+   "speed": 0.88,
+   "hold": 0.6,
+   "quiet": true
+  },
+  {
+   "who": "starter",
+   "text": "아빠. 옆자리 숟가락도, 한번 봐.",
+   "shot": "table",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "bowls": 2,
+   "ghost": [
+    "senior"
+   ],
+   "view": true,
+   "viewer": "midlife",
+   "floatspoon": true,
+   "quiet": true,
+   "offscreen": true
+  },
+  {
+   "who": "midlife",
+   "text": "…어머니?",
+   "shot": "table",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "bowls": 2,
+   "view": true,
+   "viewer": "midlife",
+   "reveal": "senior",
+   "hold": 1.0,
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "영수야. 밥은 먹었냐.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "tear": true,
+   "speed": 0.84,
+   "hold": 1.0,
+   "quiet": true
+  },
+  {
+   "who": "midlife",
+   "text": "아뇨… 스무 해 동안, 배고팠어요.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "sunset",
+   "tear": true,
+   "speed": 0.88,
+   "hold": 0.8,
+   "quiet": true
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밥상은, 그릇도 사람도 넷이었다.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "student",
+    "midlife",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "day",
+   "bowls": 4,
+   "fade": "white",
+   "voice_as": "starter"
+  },
+  {
+   "who": "monster",
+   "text": "어이! 돈 준다니까! 왜 아무도 날 안 봐?",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "cry",
+   "set": "town",
+   "mood": "sunset",
+   "size": {
+    "monster": [
+     0.8,
+     0.5
+    ]
+   }
+  },
+  {
+   "who": "starter",
+   "text": "방금, 누가 불렀어?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "day"
+  },
+  {
+   "who": "student",
+   "text": "아니? 누나, 밥이나 먹자.",
+   "shot": "table",
+   "on": [
+    "starter",
+    "student",
+    "midlife",
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "day",
+   "bowls": 4,
+   "hold": 0.8
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}
