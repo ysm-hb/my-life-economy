@@ -7,7 +7,7 @@
  "student": {
   "name": "김도윤",
   "stage": "학생",
-  "voice": "M2",
+  "voice": "M4",
   "speed": 1.15,
   "body": "#ff6b4a",
   "legs": "#2b2766",
@@ -15,12 +15,13 @@
   "hair": "#4a2c1d",
   "prop": "backpack",
   "accent": "#e0402c",
-  "tag": "#e8573a"
+  "tag": "#e8573a",
+  "pitch": 1.14
  },
  "starter": {
   "name": "윤수빈",
   "stage": "사회초년생",
-  "voice": "F1",
+  "voice": "F4",
   "speed": 1.12,
   "body": "#38b6a5",
   "legs": "#3a3578",
@@ -45,7 +46,7 @@
  "midlife": {
   "name": "최영수",
   "stage": "중장년",
-  "voice": "M4",
+  "voice": "M2",
   "speed": 1.08,
   "body": "#4b42a0",
   "legs": "#2f2f45",
@@ -54,7 +55,8 @@
   "prop": "glasses",
   "accent": "#e0402c",
   "tag": "#4b42a0",
-  "shoes": "#2c2b4d"
+  "shoes": "#2c2b4d",
+  "pitch": 0.92
  },
  "senior": {
   "name": "한순자",
@@ -67,13 +69,17 @@
   "hair": "#e9e6f2",
   "prop": "cane",
   "accent": "#fff",
-  "tag": "#9a48b0"
+  "tag": "#9a48b0",
+  "pitch": 0.96,
+  "tremor": 0.45
  },
  "monster": {
   "name": "세금 블록",
-  "voice": "M5",
+  "voice": "P16",
   "speed": 1.0,
   "body": "#d8344f",
-  "dark": "#8f1c37"
+  "dark": "#8f1c37",
+  "pitch": 0.8,
+  "growl": 0.35
  }
 }

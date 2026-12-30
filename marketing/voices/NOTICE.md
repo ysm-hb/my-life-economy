@@ -1,0 +1,1 @@
+P16.json은 [Supertonic VoiceLab](https://github.com/franciscocarloserra/supertonic-voicelab)의 목소리입니다(커밋 e3a92e1). Supertone의 Supertonic-3 목소리에서 만들어졌고, 모델의 Open RAIL-M 조건과 사용 제한을 그대로 따릅니다. 그래서 영상마다 AI로 만들었다는 안내를 넣습니다.
