@@ -167,7 +167,6 @@ def main():
     music = score.compose(length, scenes, quiet, rests(lines, timing))
     music = music + mixer.wet(music, "hall")[: len(music)] * .42
     sfx = foley.make(length, lines, timing, scenes)
-    sfx = sfx + mixer.wet(sfx, "town")[: len(sfx)] * .2
     air = ambience.make(length, lines, timing)
     dry, wet = stage_voice(voices, lines, timing, length) if voices else (np.zeros_like(music), np.zeros_like(music))
     spans = [(t["start"] + t["lead"], t["start"] + t["lead"] + t["voice"]) for t, line in zip(timing, lines) if voices and not line.get("silent")]
