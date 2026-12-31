@@ -13,7 +13,7 @@ from pathlib import Path
 API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 MODELS = ["gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"]
 ASK = """당신은 냉정한 숏폼 연출 분석가입니다. 이 영상을 처음부터 끝까지 화면과 소리로 보고 한국어로 분석하세요. 보거나 듣지 못한 것은 지어내지 말고 '확인 못 함'이라고 쓰세요. 대사는 그대로 옮기지 말고 내용만 요약하세요.
-JSON으로만 답하세요: {"hook":"첫 3초의 화면과 소리, 궁금증","beats":[{"at":"0:00","what":"화면, 사건, 감정"}],"rule":"세계의 규칙과 그 규칙이 쓰이는 방식","cause":"사건들이 원인과 결과로 이어지는 방식, 억지스러운 곳","twist":"반전과 앞에 깔아 둔 단서","ending":"마지막 그림과 감정","camera":"장면 전환 횟수(대략), 구도, 움직임","acting":"표정과 몸짓, 물건 쓰임","voices":"등장인물마다 목소리의 나이, 높이, 말투, 감정과 그림에 어울리는지","sound":"음악과 효과음","strong":["보게 만드는 점"],"weak":["지루하거나 납득이 안 되는 점"],"scores":{"hook":1-10,"story":1-10,"emotion":1-10,"voice":1-10,"visual":1-10},"fix":["가장 효과가 클 수정 세 가지"]}"""
+JSON으로만 답하세요: {"hook":"첫 3초의 화면과 소리, 궁금증","beats":[{"at":"0:00","what":"화면, 사건, 감정"}],"rule":"세계의 규칙과 그 규칙이 쓰이는 방식","cause":"사건들이 원인과 결과로 이어지는 방식, 억지스러운 곳","twist":"반전과 앞에 깔아 둔 단서","ending":"마지막 그림과 감정","look":"캐릭터 생김새와 비율, 재질과 질감, 조명 색과 방향, 배경 물건의 밀도, 피사계 심도, 어떤 방식(3D 렌더, 게임 엔진, AI 생성 영상, 실사 등)으로 만든 것으로 보이는지와 그 근거","camera":"장면 전환 횟수(대략), 구도, 움직임","acting":"표정과 몸짓, 물건 쓰임","voices":"등장인물마다 목소리의 나이, 높이, 말투, 감정과 그림에 어울리는지","sound":"음악과 효과음","strong":["보게 만드는 점"],"weak":["지루하거나 납득이 안 되는 점"],"scores":{"hook":1-10,"story":1-10,"emotion":1-10,"voice":1-10,"visual":1-10},"fix":["가장 효과가 클 수정 세 가지"]}"""
 
 
 def ask(parts, temperature=.3):
