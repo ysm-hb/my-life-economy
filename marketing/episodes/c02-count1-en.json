@@ -1,0 +1,2248 @@
+{
+ "id": "c02-count1-en",
+ "channel": "cinema",
+ "look": "film",
+ "title": "One Too Many, Episode 1",
+ "poster": [
+  "One Too Many",
+  "Who is the fake?"
+ ],
+ "summary": "Throw out the fake one before sunrise.\nThrow out a real one, and another gets in.",
+ "hashtags": "#horror #scarystories #animation",
+ "ask": "Who was the fake all along? The clue is in the video.",
+ "covers": [
+  {
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0,
+    2.4,
+    8.8,
+    0,
+    2.75,
+    -1.3,
+    44
+   ],
+   "cold": true,
+   "who": "",
+   "light": {
+    "under": "fake",
+    "glow": 5
+   },
+   "blocks": {
+    "fake": {
+     "at": [
+      0,
+      -1.0
+     ],
+     "act": "still",
+     "eyes": "void",
+     "mouth": 9,
+     "nobreath": true
+    }
+   }
+  },
+  {
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    1.4,
+    12.6,
+    0,
+    5.3,
+    0,
+    56
+   ],
+   "who": "",
+   "tall": {
+    "at": [
+     0.15,
+     1.9
+    ],
+    "bend": 0.9,
+    "reach": 0.55
+   },
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0,
+      4.2
+     ],
+     "ry": 0,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up",
+     "mouth": 6
+    }
+   }
+  },
+  {
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0,
+    10.2,
+    12,
+    0,
+    2.9,
+    -0.6,
+    44
+   ],
+   "who": "",
+   "cold": true,
+   "light": {
+    "bulb": 1
+   },
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      2.5
+     ],
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "haeun": {
+     "at": [
+      -1.7,
+      -0.3
+     ],
+     "ry": 0.1,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "junhyuk": {
+     "at": [
+      1.7,
+      -0.3
+     ],
+     "ry": -0.1,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "jiwoo": {
+     "at": [
+      -1.12,
+      -3.3
+     ],
+     "ry": 0.05,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "siwoo": {
+     "at": [
+      1.12,
+      -3.3
+     ],
+     "ry": -0.05,
+     "eyes": "flat"
+    }
+   }
+  }
+ ],
+ "lines": [
+  {
+   "who": "fake",
+   "text": "(title)",
+   "shot": "set",
+   "act": "set",
+   "on": [],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    4.9,
+    7.4,
+    0.1,
+    5.5,
+    1,
+    42
+   ],
+   "blocks": {},
+   "cold": true,
+   "lens2": [
+    0.05,
+    5.1,
+    6.0,
+    0.12,
+    5.7,
+    1,
+    40
+   ],
+   "title": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "silent": true,
+   "hold": 1.5,
+   "shake": 0.05,
+   "shakefade": true,
+   "tall": {
+    "at": [
+     0.1,
+     -0.2
+    ],
+    "bend": 0.55,
+    "reach": 0.3,
+    "face": 0,
+    "tilt": 0.35,
+    "when": [
+     0,
+     0.9
+    ]
+   },
+   "depth": 5.4,
+   "range": 5,
+   "light": {},
+   "bed": "none",
+   "cue": [
+    [
+     "stinger",
+     0
+    ],
+    [
+     "boom",
+     0
+    ],
+    [
+     "bones",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "taeo",
+   "text": "Count off. One.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "taeo",
+    "glow": 8
+   },
+   "focus": "taeo",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "head": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "poweroff",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "haeun",
+   "text": "Two!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "haeun",
+    "glow": 8
+   },
+   "focus": "haeun",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "head": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "beat",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "junhyuk",
+   "text": "Three!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "junhyuk"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "junhyuk": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "junhyuk",
+    "glow": 8
+   },
+   "focus": "junhyuk",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "head": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "beat",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "jiwoo",
+   "text": "Four.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "jiwoo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "jiwoo",
+    "glow": 8
+   },
+   "focus": "jiwoo",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "head": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "bed": "none",
+   "cue": [
+    [
+     "beat",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "siwoo",
+   "text": "...Five.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "siwoo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "siwoo": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "siwoo",
+    "glow": 8
+   },
+   "focus": "siwoo",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "head": [
+    "One Too Many",
+    "Episode 1"
+   ],
+   "bed": "none",
+   "hold": 0.45,
+   "cue": [
+    [
+     "boom",
+     0
+    ],
+    [
+     "breath",
+     0.6
+    ]
+   ],
+   "speed": 0.85
+  },
+  {
+   "who": "haeun",
+   "text": "Wait. There were only four of us.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "jiwoo",
+    "siwoo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0,
+    10.2,
+    11.6,
+    0,
+    1.9,
+    -0.6,
+    44
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      2.5
+     ],
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "haeun": {
+     "at": [
+      -1.7,
+      -0.3
+     ],
+     "ry": 0.1,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "junhyuk": {
+     "at": [
+      1.7,
+      -0.3
+     ],
+     "ry": -0.1,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "jiwoo": {
+     "at": [
+      -1.12,
+      -3.3
+     ],
+     "ry": 0.05,
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "siwoo": {
+     "at": [
+      1.12,
+      -3.3
+     ],
+     "ry": -0.05,
+     "eyes": "flat"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0,
+    9.8,
+    11.0,
+    0,
+    1.9,
+    -0.6,
+    44
+   ],
+   "light": {
+    "bulb": "on"
+   },
+   "bed": "tension",
+   "cue": [
+    [
+     "poweron",
+     0.25
+    ],
+    [
+     "stinger_soft",
+     0.3
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "lens": [
+      -1.9,
+      2.2,
+      5.6,
+      -1.7,
+      2.2,
+      -0.3,
+      38
+     ],
+     "lens2": [
+      -1.9,
+      2.2,
+      4.9,
+      -1.7,
+      2.2,
+      -0.3,
+      38
+     ],
+     "light": {
+      "bulb": 1
+     },
+     "focus": "haeun",
+     "range": 4,
+     "blocks": {
+      "haeun": {
+       "at": [
+        -1.7,
+        -0.3
+       ],
+       "ry": 0.05,
+       "act": "still",
+       "eyes": "wide",
+       "brow": "up"
+      },
+      "jiwoo": {
+       "at": [
+        -3.4,
+        -3.3
+       ],
+       "ry": 0.3
+      }
+     }
+    }
+   ],
+   "cap": "Wait.|There were only four of us."
+  },
+  {
+   "who": "junhyuk",
+   "text": "Four bus tickets. So why are there five of us?",
+   "shot": "set",
+   "act": "set",
+   "on": [],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0,
+    3.05,
+    8.6,
+    0,
+    2.8,
+    0,
+    40
+   ],
+   "blocks": {},
+   "cold": true,
+   "lens2": [
+    0,
+    3.05,
+    7.8,
+    0,
+    2.8,
+    0,
+    40
+   ],
+   "tickets": [
+    0,
+    0,
+    0
+   ],
+   "light": {
+    "bulb": 1
+   },
+   "bed": "tension",
+   "depth": 8,
+   "range": 5,
+   "cue": [
+    [
+     "paper",
+     0.02
+    ],
+    [
+     "heart",
+     0.3
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.45,
+     "tickets": false,
+     "lens": [
+      0.7,
+      10,
+      11.4,
+      0,
+      1.9,
+      -0.6,
+      44
+     ],
+     "lens2": [
+      -0.4,
+      10,
+      11.2,
+      0,
+      1.9,
+      -0.6,
+      44
+     ],
+     "blocks": {
+      "taeo": {
+       "at": [
+        0,
+        2.5
+       ],
+       "act": "think"
+      },
+      "haeun": {
+       "at": [
+        -1.7,
+        -0.3
+       ],
+       "ry": 0.1,
+       "turn": 0.6,
+       "eyes": "wide",
+       "brow": "up"
+      },
+      "junhyuk": {
+       "at": [
+        1.7,
+        -0.3
+       ],
+       "ry": -0.1,
+       "eyes": "wide",
+       "brow": "up",
+       "turn": -0.4
+      },
+      "jiwoo": {
+       "at": [
+        -1.12,
+        -3.3
+       ],
+       "ry": 0.05,
+       "turn": 0.5,
+       "eyes": "wide",
+       "brow": "up"
+      },
+      "siwoo": {
+       "at": [
+        1.12,
+        -3.3
+       ],
+       "ry": -0.05,
+       "eyes": "open"
+      }
+     }
+    }
+   ],
+   "cap": "Four bus tickets.|So why are there five of us?"
+  },
+  {
+   "who": "siwoo",
+   "text": "Why are you staring at me? We grew up together!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "siwoo",
+    "haeun",
+    "junhyuk"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    1.0,
+    2.2,
+    5.6,
+    1.0,
+    2.3,
+    -1,
+    42
+   ],
+   "blocks": {
+    "siwoo": {
+     "at": [
+      1.0,
+      -0.8
+     ],
+     "act": "shock",
+     "brow": "sad"
+    },
+    "haeun": {
+     "at": [
+      -0.9,
+      -2.4
+     ],
+     "ry": 0.4,
+     "act": "still"
+    },
+    "junhyuk": {
+     "at": [
+      2.9,
+      -2.4
+     ],
+     "ry": -0.5,
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    1.0,
+    2.2,
+    4.9,
+    1.0,
+    2.3,
+    -1,
+    42
+   ],
+   "light": {
+    "bulb": 1
+   },
+   "focus": "siwoo",
+   "range": 3.4,
+   "bed": "tension",
+   "cap": "Why are you staring at me?|We grew up together!"
+  },
+  {
+   "who": "haeun",
+   "text": "I know. I remember all five of us. That's what scares me.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    -0.2,
+    2.2,
+    4.9,
+    -0.1,
+    2.25,
+    -1,
+    40
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      -0.1,
+      -1
+     ],
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up",
+     "mouth": 5
+    }
+   },
+   "cold": true,
+   "lens2": [
+    -0.2,
+    2.2,
+    4.1,
+    -0.1,
+    2.25,
+    -1,
+    40
+   ],
+   "light": {
+    "bulb": 1
+   },
+   "focus": "haeun",
+   "range": 3.4,
+   "bokeh": 4,
+   "quiet": true,
+   "bed": "tension",
+   "cue": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "cap": "I know. I remember all five of us.|That's what scares me."
+  },
+  {
+   "who": "manbok",
+   "text": "So. One of them got in.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "manbok"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    4.6,
+    3.0,
+    3.8,
+    5.9,
+    3.0,
+    -5,
+    44
+   ],
+   "blocks": {
+    "manbok": {
+     "at": [
+      6,
+      0.95,
+      -5.9
+     ],
+     "act": "limp",
+     "eyes": "wide",
+     "brow": "mad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    5.4,
+    3.2,
+    0.9,
+    5.95,
+    3.05,
+    -5,
+    42
+   ],
+   "snap": 0.35,
+   "flash": 0,
+   "shake": 0.07,
+   "shakefade": true,
+   "light": {
+    "bulb": "flicker"
+   },
+   "focus": "manbok",
+   "range": 5,
+   "bed": "dread",
+   "cue": [
+    [
+     "thunder",
+     0
+    ],
+    [
+     "stinger",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "manbok",
+   "text": "Throw out the fake before sunrise.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "manbok"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    5.5,
+    3.2,
+    0.4,
+    5.95,
+    3.05,
+    -5,
+    40
+   ],
+   "blocks": {
+    "manbok": {
+     "at": [
+      6,
+      0.95,
+      -5.9
+     ],
+     "act": "wag",
+     "brow": "mad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    5.6,
+    3.25,
+    -0.4,
+    5.95,
+    3.05,
+    -5,
+    40
+   ],
+   "light": {
+    "bulb": 0.4
+   },
+   "focus": "manbok",
+   "range": 5,
+   "bed": "dread",
+   "cap": "Throw out the fake|before sunrise."
+  },
+  {
+   "who": "manbok",
+   "text": "Throw out a real one, and another gets in.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "manbok"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    5.6,
+    3.2,
+    0.6,
+    5.95,
+    3.1,
+    -5,
+    40
+   ],
+   "blocks": {
+    "manbok": {
+     "at": [
+      6,
+      0.95,
+      -5.9
+     ],
+     "act": "still",
+     "eyes": "wide",
+     "brow": "mad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    5.75,
+    3.25,
+    -0.2,
+    5.95,
+    3.1,
+    -5,
+    40
+   ],
+   "light": {
+    "bulb": 0.15,
+    "under": "manbok",
+    "glow": 6
+   },
+   "focus": "manbok",
+   "range": 5,
+   "speed": 0.9,
+   "hold": 0.35,
+   "bed": "dread",
+   "cue": [
+    [
+     "boom",
+     0.55
+    ]
+   ],
+   "cap": "Throw out a real one,|and another gets in."
+  },
+  {
+   "who": "taeo",
+   "text": "Show me your hands. The fake one's hands are cold.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0.3,
+    1.8,
+    5.2,
+    0.1,
+    2.25,
+    -1,
+    42
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0.1,
+      -1
+     ],
+     "act": "present",
+     "brow": "mad",
+     "eyes": "open"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.3,
+    1.8,
+    4.4,
+    0.1,
+    2.25,
+    -1,
+    42
+   ],
+   "light": {
+    "bulb": 0.6,
+    "under": "taeo",
+    "glow": 5
+   },
+   "focus": "taeo",
+   "range": 3.4,
+   "bed": "tension",
+   "cue": [
+    [
+     "heart",
+     0
+    ]
+   ],
+   "cap": "Show me your hands.|The fake one's hands are cold."
+  },
+  {
+   "who": "haeun",
+   "text": "Jenny... your hands are like ice.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun",
+    "jiwoo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    -0.1,
+    2.1,
+    8.4,
+    0,
+    2.3,
+    -1,
+    42
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      -1.05,
+      -0.9
+     ],
+     "ry": 0.75,
+     "act": "present",
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "jiwoo": {
+     "at": [
+      1.05,
+      -1
+     ],
+     "ry": -0.7,
+     "act": "stun"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    -0.1,
+    2.1,
+    7.4,
+    0,
+    2.3,
+    -1,
+    42
+   ],
+   "light": {
+    "bulb": 0.8
+   },
+   "focus": "jiwoo",
+   "range": 6,
+   "bed": "none",
+   "cue": [
+    [
+     "stinger_soft",
+     0.55
+    ]
+   ],
+   "cap": "Jenny...|your hands are like ice."
+  },
+  {
+   "who": "jiwoo",
+   "text": "My hands are always cold! Hannah, you know that!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "jiwoo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0.2,
+    2.1,
+    4.9,
+    0.1,
+    2.25,
+    -1,
+    40
+   ],
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0.1,
+      -1
+     ],
+     "act": "shock",
+     "brow": "sad",
+     "eyes": "wide"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.1,
+    4.0,
+    0.1,
+    2.25,
+    -1,
+    40
+   ],
+   "shake": 0.012,
+   "light": {
+    "bulb": 0.8
+   },
+   "focus": "jiwoo",
+   "range": 3,
+   "bokeh": 4,
+   "bed": "tension",
+   "cap": "My hands are always cold!|Hannah, you know that!"
+  },
+  {
+   "who": "taeo",
+   "text": "On the count of three, point at the fake.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "siwoo",
+    "jiwoo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0,
+    6.6,
+    10.6,
+    0,
+    1.9,
+    -0.7,
+    46
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      -1.9
+     ],
+     "act": "still",
+     "brow": "mad"
+    },
+    "haeun": {
+     "at": [
+      -1.6,
+      -1.2
+     ],
+     "ry": 0.9,
+     "act": "sad"
+    },
+    "junhyuk": {
+     "at": [
+      -2.5,
+      0.2
+     ],
+     "ry": 1.2
+    },
+    "siwoo": {
+     "at": [
+      2.5,
+      0.2
+     ],
+     "ry": -1.2
+    },
+    "jiwoo": {
+     "at": [
+      1.6,
+      -1.2
+     ],
+     "ry": -0.9,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0,
+    6.0,
+    9.8,
+    0,
+    1.9,
+    -0.7,
+    46
+   ],
+   "light": {
+    "bulb": 0.7
+   },
+   "bed": "tension",
+   "cue": [
+    [
+     "heart",
+     0
+    ],
+    [
+     "swell",
+     0.4
+    ]
+   ],
+   "cap": "On the count of three,|point at the fake."
+  },
+  {
+   "who": "jiwoo",
+   "text": "Jake? You too?",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "jiwoo",
+    "taeo",
+    "siwoo",
+    "haeun",
+    "junhyuk"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0,
+    6.6,
+    8.2,
+    0,
+    1.6,
+    -0.9,
+    48
+   ],
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0,
+      0
+     ],
+     "act": "stun",
+     "brow": "sad",
+     "eyes": "wide"
+    },
+    "taeo": {
+     "at": [
+      -1.15,
+      -2.6
+     ],
+     "ry": 0.4,
+     "act": "accuse",
+     "brow": "mad"
+    },
+    "siwoo": {
+     "at": [
+      1.2,
+      -2.6
+     ],
+     "ry": -0.4,
+     "act": "accuse"
+    },
+    "haeun": {
+     "at": [
+      -2.5,
+      -0.9
+     ],
+     "ry": 1.2,
+     "act": "accuse",
+     "eyes": "flat",
+     "brow": "sad"
+    },
+    "junhyuk": {
+     "at": [
+      2.5,
+      -0.9
+     ],
+     "ry": -1.2,
+     "act": "accuse",
+     "brow": "sad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0,
+    5.4,
+    6.8,
+    0,
+    1.9,
+    -0.6,
+    44
+   ],
+   "light": {
+    "bulb": 0.8
+   },
+   "focus": "jiwoo",
+   "range": 6,
+   "quiet": true,
+   "tear": false,
+   "bed": "none",
+   "hold": 0.4,
+   "cue": [
+    [
+     "stinger",
+     0
+    ],
+    [
+     "boom",
+     0
+    ]
+   ],
+   "cap": "Jake?|You too?"
+  },
+  {
+   "who": "jiwoo",
+   "text": "Open the door! I'm real! I'm the real one!",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "jiwoo"
+   ],
+   "set": "villa",
+   "mood": "chase",
+   "lens": [
+    3.6,
+    2.7,
+    -1.4,
+    0.1,
+    2.3,
+    -6,
+    44
+   ],
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0,
+      0.35,
+      -6.0
+     ],
+     "ry": 2.1,
+     "turn": -0.75,
+     "act": "slam",
+     "loud": true,
+     "brow": "sad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    3.2,
+    2.6,
+    -2.1,
+    0.1,
+    2.3,
+    -6,
+    42
+   ],
+   "shake": 0.03,
+   "loud": true,
+   "light": {
+    "bulb": 0
+   },
+   "focus": "jiwoo",
+   "range": 5,
+   "bed": "panic",
+   "cue": [
+    [
+     "shut",
+     0
+    ],
+    [
+     "rattle",
+     0.05
+    ]
+   ],
+   "cap": "Open the door!|I'm real! I'm the real one!"
+  },
+  {
+   "who": "jiwoo",
+   "text": "(It comes closer)",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "jiwoo"
+   ],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    1.5,
+    12.4,
+    0,
+    4.0,
+    0,
+    52
+   ],
+   "blocks": {
+    "jiwoo": {
+     "at": [
+      0,
+      4.2
+     ],
+     "ry": 0,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up",
+     "mouth": 6
+    }
+   },
+   "cold": true,
+   "silent": true,
+   "hold": 1.5,
+   "lens2": [
+    0,
+    1.4,
+    11.6,
+    0,
+    4.2,
+    0,
+    54
+   ],
+   "tall": {
+    "at": [
+     0.2,
+     -4.2
+    ],
+    "to": [
+     0.15,
+     1.9
+    ],
+    "bend": [
+     0,
+     0.9
+    ],
+    "reach": [
+     0,
+     0.55
+    ],
+    "when": [
+     0,
+     0.8
+    ]
+   },
+   "focus": "jiwoo",
+   "range": 8,
+   "bokeh": 1.6,
+   "bed": "none",
+   "cue": [
+    [
+     "heart",
+     0
+    ],
+    [
+     "bones",
+     0.25
+    ],
+    [
+     "bones",
+     0.6
+    ]
+   ]
+  },
+  {
+   "who": "fake",
+   "text": "I'm... real.",
+   "shot": "set",
+   "act": "set",
+   "on": [],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    4.6,
+    8.6,
+    0.1,
+    6.2,
+    1,
+    42
+   ],
+   "blocks": {},
+   "cold": true,
+   "lens2": [
+    0.05,
+    5.2,
+    6.6,
+    0.15,
+    6.3,
+    1,
+    40
+   ],
+   "tall": {
+    "at": [
+     0.1,
+     -0.2
+    ],
+    "bend": 0.55,
+    "reach": 0.3,
+    "face": 0.34,
+    "tilt": 0.35,
+    "when": [
+     0.3,
+     0.9
+    ]
+   },
+   "speed": 0.74,
+   "pitch": 0.82,
+   "hold": 0.8,
+   "depth": 6,
+   "range": 6,
+   "light": {},
+   "bed": "none",
+   "cue": [
+    [
+     "bones",
+     0.02
+    ],
+    [
+     "stinger",
+     0.34
+    ]
+   ],
+   "mist": 0.5
+  },
+  {
+   "who": "junhyuk",
+   "text": "It went quiet.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "siwoo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    1.2,
+    6.8,
+    11.4,
+    0,
+    2.2,
+    -1,
+    44
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      0.6
+     ],
+     "act": "still"
+    },
+    "haeun": {
+     "at": [
+      -1.6,
+      -1
+     ],
+     "ry": 0.15,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "sad"
+    },
+    "junhyuk": {
+     "at": [
+      1.6,
+      -1
+     ],
+     "ry": -0.15,
+     "act": "still",
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "siwoo": {
+     "at": [
+      0,
+      -2.8
+     ],
+     "ry": -0.2,
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.6,
+    6.8,
+    11.0,
+    0,
+    2.2,
+    -1,
+    44
+   ],
+   "light": {
+    "bulb": 0.7
+   },
+   "black": [
+    0,
+    0.14
+   ],
+   "quiet": true,
+   "bed": "none",
+   "hold": 0.3
+  },
+  {
+   "who": "taeo",
+   "text": "See? Just the four of us now. One.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "taeo"
+   ],
+   "set": "hall",
+   "mood": "hall",
+   "lens": [
+    0,
+    2.1,
+    5.4,
+    0,
+    2.3,
+    -0.4,
+    40
+   ],
+   "blocks": {
+    "taeo": {
+     "at": [
+      0,
+      -0.4
+     ],
+     "act": "warm"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0,
+    2.1,
+    4.8,
+    0,
+    2.3,
+    -0.4,
+    40
+   ],
+   "light": {
+    "bulb": "die"
+   },
+   "focus": "taeo",
+   "range": 3,
+   "bed": "tension",
+   "cue": [
+    [
+     "buzz",
+     0
+    ],
+    [
+     "poweroff",
+     0.35
+    ]
+   ],
+   "cap": "See? Just the four of us now.|One."
+  },
+  {
+   "who": "haeun",
+   "text": "Two.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still",
+     "brow": "sad"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "haeun",
+    "glow": 8
+   },
+   "focus": "haeun",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "bed": "none",
+   "cue": [
+    [
+     "beat",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "junhyuk",
+   "text": "Three.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "junhyuk"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "junhyuk": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "junhyuk",
+    "glow": 8
+   },
+   "focus": "junhyuk",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "bed": "none",
+   "cue": [
+    [
+     "beat",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "siwoo",
+   "text": "Four.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "siwoo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.15,
+    2.0,
+    7.4,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "blocks": {
+    "siwoo": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "still"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.1,
+    2.05,
+    6.7,
+    0,
+    2.35,
+    0,
+    40
+   ],
+   "light": {
+    "under": "siwoo",
+    "glow": 8
+   },
+   "focus": "siwoo",
+   "range": 3,
+   "bokeh": 4,
+   "hand": 0.025,
+   "bed": "none",
+   "hold": 0.75,
+   "cue": [
+    [
+     "beat",
+     0
+    ],
+    [
+     "breath",
+     0.55
+    ]
+   ]
+  },
+  {
+   "who": "fake",
+   "text": "Five.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "fake"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0.1,
+    2.0,
+    7.4,
+    0,
+    1.9,
+    0,
+    40
+   ],
+   "blocks": {
+    "fake": {
+     "at": [
+      0,
+      0.2
+     ],
+     "act": "limp",
+     "eyes": "void",
+     "mouth": 9,
+     "brow": "flat",
+     "nobreath": true
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0.05,
+    2.1,
+    4.9,
+    0,
+    1.75,
+    0,
+    40
+   ],
+   "snap": 0.3,
+   "shake": 0.05,
+   "shakefade": true,
+   "light": {
+    "under": "fake",
+    "glow": 8
+   },
+   "focus": "fake",
+   "range": 3,
+   "speed": 0.82,
+   "hold": 0.5,
+   "bed": "none",
+   "cue": [
+    [
+     "stinger",
+     0
+    ],
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "fake",
+   "text": "You forgot to count me.",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "fake",
+    "taeo",
+    "haeun",
+    "junhyuk",
+    "siwoo"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    0,
+    5.2,
+    11.4,
+    0,
+    2.1,
+    -0.6,
+    44
+   ],
+   "blocks": {
+    "fake": {
+     "at": [
+      0,
+      -0.6
+     ],
+     "act": "still",
+     "eyes": "void",
+     "mouth": 9,
+     "nobreath": true
+    },
+    "taeo": {
+     "at": [
+      -1.0,
+      -3.0
+     ],
+     "ry": 0.2,
+     "act": "still",
+     "eyes": "flat"
+    },
+    "haeun": {
+     "at": [
+      -1.95,
+      -1.7
+     ],
+     "ry": 0.8,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "junhyuk": {
+     "at": [
+      1.95,
+      -1.7
+     ],
+     "ry": -0.8,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up"
+    },
+    "siwoo": {
+     "at": [
+      1.0,
+      -3.0
+     ],
+     "ry": -0.3,
+     "act": "fear",
+     "eyes": "wide",
+     "brow": "up"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    0,
+    4.2,
+    9.0,
+    0,
+    2.1,
+    -0.6,
+    42
+   ],
+   "light": {
+    "bulb": "flicker",
+    "under": "fake",
+    "glow": 4
+   },
+   "focus": "fake",
+   "range": 8,
+   "speed": 0.9,
+   "hold": 0.3,
+   "bed": "dread",
+   "cue": [
+    [
+     "buzz",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "haeun",
+   "text": "Then... who is that outside?",
+   "shot": "set",
+   "act": "set",
+   "on": [
+    "haeun"
+   ],
+   "set": "hall",
+   "mood": "cellar",
+   "lens": [
+    -0.5,
+    2.2,
+    5.4,
+    -0.6,
+    2.3,
+    -0.6,
+    40
+   ],
+   "blocks": {
+    "haeun": {
+     "at": [
+      -0.6,
+      -0.6
+     ],
+     "act": "accuse",
+     "eyes": "wide",
+     "brow": "up"
+    }
+   },
+   "cold": true,
+   "lens2": [
+    -0.5,
+    2.2,
+    4.8,
+    -0.6,
+    2.3,
+    -0.6,
+    40
+   ],
+   "light": {
+    "bulb": 0.5,
+    "under": "haeun",
+    "glow": 3
+   },
+   "focus": "haeun",
+   "range": 3.4,
+   "hold": 1.1,
+   "speed": 0.94,
+   "bed": "dread",
+   "cue": [
+    [
+     "slaps",
+     0.45
+    ],
+    [
+     "swell",
+     0.6
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.45,
+     "mood": "chase",
+     "lens": [
+      4.7,
+      3.1,
+      3.0,
+      6,
+      3.45,
+      -5,
+      44
+     ],
+     "lens2": [
+      5.8,
+      3.4,
+      -1.0,
+      6,
+      3.55,
+      -5,
+      40
+     ],
+     "light": {
+      "bulb": 0.25,
+      "under": "jiwoo",
+      "glow": 5
+     },
+     "focus": "jiwoo",
+     "range": 6,
+     "shake": 0.02,
+     "blocks": {
+      "jiwoo": {
+       "at": [
+        6,
+        0.95,
+        -5.75
+       ],
+       "act": "slam",
+       "eyes": "wide",
+       "brow": "sad",
+       "mouth": 8
+      }
+     },
+     "tall": {
+      "at": [
+       6.5,
+       -7.4
+      ],
+      "bend": 0.5,
+      "reach": 0.2,
+      "s": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "Who was the fake all along?",
+  "silent": true,
+  "tail": 1.7,
+  "lines": [
+   "Who was the fake all along?",
+   "The clue is in this video.",
+   "Episode 2 is coming"
+  ],
+  "set": "villa",
+  "mood": "dread",
+  "bed": "dread",
+  "on": []
+ },
+ "lang": "en",
+ "upload": "4 of us came. We counted 5. 😨 One Too Many Ep.1",
+ "pin": "Who's the fake? Tell me why 👀"
+}

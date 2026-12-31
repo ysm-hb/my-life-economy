@@ -19,7 +19,8 @@ ROOT = Path(__file__).parent
 
 def cast_of(episode):
     """채널마다 배우가 다르다"""
-    return json.loads((ROOT / ("cast-cinema.json" if episode.get("channel") == "cinema" else "cast.json")).read_text("utf-8"))
+    cast = json.loads((ROOT / ("cast-cinema.json" if episode.get("channel") == "cinema" else "cast.json")).read_text("utf-8"))
+    return {k: {**v, "lang": episode.get("lang", "ko")} if isinstance(v, dict) else v for k, v in cast.items()}
 
 
 def trim(voice, rate):
@@ -62,7 +63,7 @@ def say(tts, text, role, speed=1):
     """pitch로 목소리 높이를 바꾸고, 그만큼 말 빠르기를 되돌려 원래 빠르기를 지킨다."""
     own, pitch = ROOT / "voices" / f"{role['voice']}.json", role.get("pitch", 1)
     style = tts.get_voice_style_from_path(str(own)) if own.exists() else tts.get_voice_style(voice_name=role["voice"])
-    wav, _ = tts.synthesize(text, voice_style=style, total_steps=12, speed=role["speed"] * speed / pitch, lang="ko")
+    wav, _ = tts.synthesize(text, voice_style=style, total_steps=12, speed=role["speed"] * speed / pitch, lang=role.get("lang", "ko"))
     return act_out(trim(wav, round(tts.sample_rate * pitch)), role)
 
 

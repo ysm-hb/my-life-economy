@@ -47,7 +47,10 @@ def check_cinema(ep):
             problems.append(at + ": 없는 소리입니다")
         if [c["at"] for c in line.get("cuts", [{"at": 0}])] != sorted(c["at"] for c in line.get("cuts", [{"at": 0}])) or line.get("cuts", [{"at": 0}])[0]["at"] != 0:
             problems.append(at + ": 컷은 0에서 시작해 차례로 이어져야 합니다")
-        if not line.get("silent") and (not line.get("en") or len(line["en"].split("|")) != len(line.get("cap", line["text"]).split("|"))):
+        if ep.get("lang") == "en":  # 영어판은 화면에 한국어가 남으면 안 된다
+            if re.search("[가-힣]", " ".join(str(line.get(k, "")) for k in ("text", "cap", "head", "title", "say"))):
+                problems.append(at + ": 영어판에 한국어가 남아 있습니다")
+        elif not line.get("silent") and (not line.get("en") or len(line["en"].split("|")) != len(line.get("cap", line["text"]).split("|"))):
             problems.append(at + ": 한국어와 영어 자막의 토막 수가 다릅니다")
     words = " ".join([ep["title"], ep["summary"]] + [str(l.get(k, "")) for l in lines for k in ("text", "en", "tag", "head")])
     if hit := re.search(RIGHTS, words):

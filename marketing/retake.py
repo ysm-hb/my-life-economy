@@ -75,7 +75,7 @@ def main():
     def listen(takes, which):
         mix(takes)
         timing = json.loads((out / "timing.json").read_text("utf-8"))
-        return dict(zip(which, hear(model, out / "sound.wav", [timing[i] for i in which])))
+        return dict(zip(which, hear(model, out / "sound.wav", [timing[i] for i in which], episode.get("lang", "ko"))))
 
     def read(i, text, speed):
         if not made:

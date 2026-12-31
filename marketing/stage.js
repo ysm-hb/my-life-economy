@@ -218,7 +218,7 @@ function shootFilm(line, mood, t, place) { // 영화 화면으로 찍는다: 빛
 async function setupCinema() {
   CIN = makeCinema({ scene, box, mat, cam, GOLD, INK }); TXT = cinemaText(ctx, W, H); Object.assign(sets, CIN.sets); FILM = makeFilm(gl, scene, cam, W, H); outline.visible = false; Object.keys(CIN.sets).forEach(k => MOODS[k] = { ...MOODS.night }); for (const k of ['dread', 'chase']) MOODS[k] = { ...MOODS.night };
   Object.values(cast).forEach(p => p.body && [p.body, p.legs, p.sleeve ?? p.body, p.accent, p.hair, p.skin].forEach(mat)); const words = JSON.stringify([ep, cast]) + 'AI로 만든 이야기와 목소리예요지하실시외버스 승차권안개골 별장편도 1명0123456789.'; await Promise.all(['800 60px "Nanum Myeongjo"', '500 60px "Noto Sans KR"', '700 60px "Noto Sans KR"'].map(f => document.fonts.load(f, words)));
-  actors = {}; for (const id of Object.keys(cast)) if (cast[id].body) actors[id] = person(id, cast[id]); CIN.plate(); texturize(mats, cast);
+  actors = {}; for (const id of Object.keys(cast)) if (cast[id].body) actors[id] = person(id, cast[id]); CIN.plate(ep.lang); texturize(mats, cast);
   if (ep.photo) { drawStage({ ...ep.photo, on: Object.keys(ep.photo.blocks), who: '', shot: 'set' }, 0, 1, 2, 0, 3); const { canvas: c, texture } = CIN.photo, g = c.getContext('2d'); g.fillStyle = '#e9dfc6'; g.fillRect(0, 0, 1000, 760); g.filter = 'sepia(.75) contrast(.92) brightness(1.25)'; const h = 620 / 920 * W; g.drawImage(gl.domElement, 0, ep.photo.top ?? 620, W, h, 40, 34, 920, 620); g.filter = 'none'; g.fillStyle = '#4b2c20'; g.font = '800 62px "Nanum Myeongjo"'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(ep.photo.date, 940, 706); texture.needsUpdate = true; ctx.clearRect(0, 0, W, H); }
 }
 window.setup = async (episode, castData, times) => {
@@ -465,7 +465,7 @@ window.draw = t => {
   let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time;
   if (i >= ep.lines.length) return CIN ? TXT.end(ep, local) : endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
-  drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
+  drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur, ep.lang); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
   if (FILM && i === ep.lines.length - 1) { // 마지막 장면은 천천히 어두워지고, 이어지는 이야기면 다음 편을 알린다
     const left = time.dur - local, show = ep.next ? 1.3 : .1, k = clamp((show + .5 - left) / .5); ctx.globalAlpha = k; ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H);
     if (ep.next) { center(); ctx.globalAlpha = clamp((show - left) / .35); ctx.font = '92px "Black Han Sans"'; ctx.fillStyle = '#ffe3a0'; ctx.fillText(ep.next, W / 2, H * .45); } ctx.globalAlpha = 1;
@@ -477,7 +477,7 @@ window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프
 };
 // 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
 window.covers = () => {
-  if (CIN) return ep.covers.map(c => { ctx.clearRect(0, 0, W, H); drawStage({ ...c, on: Object.keys(c.blocks), shot: 'set' }, 0, 1, 2, c.voice ?? 0, 40); TXT.captions({ head: ep.poster, silent: true }, 1, { lead: 0, voice: 1 }, 9); return out.toDataURL('image/jpeg', .93); });
+  if (CIN) return ep.covers.map(c => { ctx.clearRect(0, 0, W, H); drawStage({ ...c, on: Object.keys(c.blocks), shot: 'set' }, 0, 1, 2, c.voice ?? 0, 40); TXT.captions({ head: ep.poster, silent: true }, 1, { lead: 0, voice: 1 }, 9, ep.lang); return out.toDataURL('image/jpeg', .93); });
   const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
   return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];
 };

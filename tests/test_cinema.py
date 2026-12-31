@@ -24,6 +24,14 @@ class Cinema(unittest.TestCase):
         ep["lines"][1]["who"] = "starter"
         self.assertEqual(len(review_desk.check(ep, "", True)), 2)
 
+    def test_english_edition(self):
+        from marketing.listen import plain
+        self.assertEqual(plain("4 of us. ONE!"), plain("four of us, one"))
+        self.assertEqual(plain("차표도 4장"), "차표도4장")  # 한국어 숫자는 그대로 둔다
+        ep = json.loads((ROOT / "episodes/c02-count1-en.json").read_text("utf-8"))
+        ep["lines"][1]["cap"] = "번호 세자"
+        self.assertEqual(len(review_desk.check(ep, "", True)), 1)
+
     def test_every_set_has_a_room(self):
         from marketing.audio.mixer import ROOMS
         self.assertEqual({s for s in review_desk.SETS} - set(ROOMS), set())  # 울림이 없는 무대가 있으면 소리가 멈춘다

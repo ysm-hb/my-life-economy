@@ -28,6 +28,27 @@ def credit(ep):
 
 def cinema(ep):
     """클리셰 극장은 다른 계정에 올리므로 '내 생에 경제' 안내를 넣지 않는다"""
+    if ep.get("lang") == "en":
+        return f"""# {ep['title']}
+
+**Title**
+```
+{ep['upload']}
+```
+**Description**
+```
+{ep['summary']}
+
+{ep['ask']}
+Story and voices made with AI. All characters and events are fictional.
+
+{ep['hashtags']}
+```
+**Pinned comment**
+```
+{ep['pin']}
+```
+"""
     tags = "\n".join(f"{l['tag'][0]}. {l['tag'][1]}" for l in ep["lines"] if l.get("tag"))
     about = f"이 영상에 나온 클리셰\n{tags}\n\n" if tags else ""
     return f"""# {ep['title']}
