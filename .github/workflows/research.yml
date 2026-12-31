@@ -8,6 +8,9 @@ on:
       ids:
         description: "watch에서 볼 유튜브 영상 ID (띄어쓰기로 구분)"
         default: ""
+      topic:
+        description: "search에서 볼 갈래. cinema면 두 번째 계정(영화, 공포, 연재)"
+        default: ""
       ours:
         description: "watch에서 함께 볼 우리 영상 이름"
         default: ""
@@ -18,6 +21,7 @@ env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   IDS: ${{ inputs.ids }}
   OURS: ${{ inputs.ours }}
+  TOPIC: ${{ inputs.topic }}
 jobs:
   search:
     if: inputs.job == 'search'
@@ -27,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python3 -m marketing.company.research_desk research.json
+        run: python3 -m marketing.company.research_desk research.json $TOPIC
       - run: gh release upload shorts research.json --clobber  # 주인만 보는 초안 보관함
   watch:
     if: inputs.job == 'watch'
