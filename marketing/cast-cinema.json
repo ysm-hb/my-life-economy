@@ -1,9 +1,159 @@
 {
- "narrator": { "name": "", "voice": "M3", "speed": 1.1 },
- "taeo": { "name": "강태오", "stage": "겁 없는 애", "voice": "M5", "speed": 1.12, "pitch": 1.03, "build": [1.08, 1.05], "body": "#7a2436", "sleeve": "#e6d9bd", "legs": "#2c3550", "skin": "#eebd90", "hair": "#4b2d1c", "accent": "#e6d9bd", "shoes": "#f0ebe0", "iris": "#6b431f" },
- "haeun": { "name": "박하은", "stage": "규칙을 지키는 애", "voice": "F1", "speed": 1.14, "pitch": 1.03, "build": [0.92, 0.93], "body": "#d9a531", "legs": "#46506e", "skin": "#ffdcc2", "hair": "#1c1a26", "accent": "#22304f", "shoes": "#3a2a26", "iris": "#4a3020", "woman": true },
- "junhyuk": { "name": "오준혁", "stage": "뭐든 찍는 애", "voice": "M4", "speed": 1.2, "pitch": 1.02, "build": [1.18, 0.9], "body": "#3f7d58", "legs": "#57483a", "skin": "#f5c79c", "hair": "#2a2018", "accent": "#e2703a", "shoes": "#d8d2c4", "iris": "#3d5a3a" },
- "jiwoo": { "name": "서지우", "stage": "늘 느낌이 안 좋은 애", "voice": "F3", "speed": 0.98, "build": [0.9, 1.0], "body": "#8f86b8", "legs": "#2b2a38", "skin": "#fbe3d6", "hair": "#8d6a55", "accent": "#c94f6d", "shoes": "#2b2a38", "iris": "#5f6fa0", "woman": true },
- "manbok": { "name": "조만복", "stage": "별장 관리인", "voice": "M2", "speed": 0.98, "pitch": 0.86, "tremor": 0.5, "build": [0.98, 0.9], "body": "#5d4a35", "sleeve": "#8c8470", "legs": "#3b3a36", "skin": "#d9a67e", "hair": "#dcd9d2", "accent": "#6d6a48", "shoes": "#2a2420", "iris": "#6d7880", "old": true },
- "yeoni": { "name": "연이", "stage": "지하실 귀신", "voice": "F2", "speed": 1.12, "pitch": 1.06, "build": [0.9, 0.95], "body": "#e9ebe6", "legs": "#cfd6d4", "skin": "#cfe0e4", "hair": "#0f0d14", "accent": "#a32638", "iris": "#4b6f8a", "woman": true, "pale": true }
+ "narrator": {
+  "name": "",
+  "voice": "M3",
+  "speed": 1.1
+ },
+ "taeo": {
+  "name": "강태오",
+  "stage": "겁 없는 애",
+  "voice": "M5",
+  "speed": 1.12,
+  "pitch": 1.03,
+  "build": [
+   1.08,
+   1.05
+  ],
+  "body": "#7a2436",
+  "sleeve": "#e6d9bd",
+  "legs": "#2c3550",
+  "skin": "#eebd90",
+  "hair": "#4b2d1c",
+  "accent": "#e6d9bd",
+  "shoes": "#f0ebe0",
+  "iris": "#6b431f"
+ },
+ "haeun": {
+  "name": "박하은",
+  "stage": "규칙을 지키는 애",
+  "voice": "F1",
+  "speed": 1.14,
+  "pitch": 1.03,
+  "build": [
+   0.92,
+   0.93
+  ],
+  "body": "#d9a531",
+  "legs": "#46506e",
+  "skin": "#ffdcc2",
+  "hair": "#1c1a26",
+  "accent": "#22304f",
+  "shoes": "#3a2a26",
+  "iris": "#4a3020",
+  "woman": true
+ },
+ "junhyuk": {
+  "name": "오준혁",
+  "stage": "뭐든 찍는 애",
+  "voice": "M4",
+  "speed": 1.2,
+  "pitch": 1.02,
+  "build": [
+   1.18,
+   0.9
+  ],
+  "body": "#3f7d58",
+  "legs": "#57483a",
+  "skin": "#f5c79c",
+  "hair": "#2a2018",
+  "accent": "#e2703a",
+  "shoes": "#d8d2c4",
+  "iris": "#3d5a3a"
+ },
+ "jiwoo": {
+  "name": "서지우",
+  "stage": "늘 느낌이 안 좋은 애",
+  "voice": "F3",
+  "speed": 0.98,
+  "build": [
+   0.9,
+   1.0
+  ],
+  "body": "#8f86b8",
+  "legs": "#2b2a38",
+  "skin": "#fbe3d6",
+  "hair": "#8d6a55",
+  "accent": "#c94f6d",
+  "shoes": "#2b2a38",
+  "iris": "#5f6fa0",
+  "woman": true
+ },
+ "manbok": {
+  "name": "조만복",
+  "stage": "별장 관리인",
+  "voice": "M2",
+  "speed": 0.98,
+  "pitch": 0.86,
+  "tremor": 0.5,
+  "build": [
+   0.98,
+   0.9
+  ],
+  "body": "#5d4a35",
+  "sleeve": "#8c8470",
+  "legs": "#3b3a36",
+  "skin": "#d9a67e",
+  "hair": "#dcd9d2",
+  "accent": "#6d6a48",
+  "shoes": "#2a2420",
+  "iris": "#6d7880",
+  "old": true
+ },
+ "yeoni": {
+  "name": "연이",
+  "stage": "지하실 귀신",
+  "voice": "F2",
+  "speed": 1.12,
+  "pitch": 1.06,
+  "build": [
+   0.9,
+   0.95
+  ],
+  "body": "#e9ebe6",
+  "legs": "#cfd6d4",
+  "skin": "#cfe0e4",
+  "hair": "#0f0d14",
+  "accent": "#a32638",
+  "iris": "#4b6f8a",
+  "woman": true,
+  "pale": true
+ },
+ "siwoo": {
+  "name": "백시우",
+  "stage": "아무도 안 쳐다보던 애",
+  "voice": "M1",
+  "speed": 1.08,
+  "pitch": 1.04,
+  "build": [
+   0.94,
+   1.08
+  ],
+  "body": "#4b5563",
+  "legs": "#22262e",
+  "skin": "#f1cfb4",
+  "hair": "#23262f",
+  "accent": "#7f8ea3",
+  "shoes": "#8b2f2f",
+  "iris": "#4a5568"
+ },
+ "fake": {
+  "name": "서지우",
+  "stage": "늘 느낌이 안 좋은 애",
+  "voice": "F3",
+  "speed": 0.92,
+  "build": [
+   0.9,
+   1.0
+  ],
+  "body": "#8f86b8",
+  "legs": "#2b2a38",
+  "skin": "#fbe3d6",
+  "hair": "#8d6a55",
+  "accent": "#c94f6d",
+  "shoes": "#2b2a38",
+  "iris": "#5f6fa0",
+  "woman": true,
+  "like": "jiwoo",
+  "pitch": 0.97
+ }
 }

@@ -201,7 +201,35 @@ def shutter(track, at, end):
     put(track, at + .52, hit(kit("impactMetal_medium", 3), loud=.8, speed=.6)), boom(track, at + .52, end, .4)
 
 
+def beat(track, at, end):
+    """번호 하나마다 떨어지는 낮은 한 방"""
+    from .foley import sub
+    put(track, at, sub(.5, 60, 40, .5)), put(track, at, hit("fx/tick_001.ogg", loud=.2, speed=.6))
+
+
+def bones(track, at, end):
+    """마디가 하나씩 꺾이는 소리"""
+    rng = np.random.default_rng(int(at * 100))
+    for _ in range(9):
+        n = int(rng.uniform(.012, .03) * RATE)
+        put(track, at + rng.uniform(0, .75), both(tones(rng.normal(0, 1, n + 400), ((900, 3800, 1), (200, 500, .8))) * np.exp(-np.arange(n + 400) / 160), rng.uniform(.15, .4), rng.uniform(-.3, .3)))
+    put(track, at, play("cellos_trem", 37, 1.2, .5))
+
+
+def slaps(track, at, end):
+    """손바닥으로 유리를 두드린다"""
+    k = 0
+    while at < end - .15:
+        put(track, at, hit(kit("impactPlate_light", k), loud=.3, speed=.55, pan=.35)), put(track, at, hit(kit("impactSoft_heavy", k), loud=.4, speed=.9, pan=.35))
+        k, at = k + 1, at + (.16 if k % 3 else .34)
+
+
+def shut(track, at, end):
+    put(track, at, hit(kit("impactWood_medium", 2), loud=1, speed=.55)), boom(track, at, end, .5)
+
+
 CUES = {
+    "beat": beat, "bones": bones, "slaps": slaps, "shut": shut, "paper": lambda t, a, e: put(t, a, both(tones(np.random.default_rng(2).normal(0, 1, int(.25 * RATE)), ((1800, 7000, 1),)) * np.sin(np.pi * np.linspace(0, 1, int(.25 * RATE))) ** 2, .14)),
     "squeak": squeak(), "squeak_far": squeak(.09), "puff": puff, "shutter": shutter,
     "creak": creak, "meow": meow, "stinger": stinger, "stinger_soft": lambda t, a, e: stinger(t, a, e, .5), "boom": boom, "scream": scream, "thunder": thunder, "heart": heart, "breath": breath,
     "run": scatter, "zip": zip_, "steps_stone": walk("concrete", .42, .5), "steps_slow": walk("concrete", .72, .75, None, .8, (-.7, -.2)), "steps_stop": walk("concrete", .62, .95, 3, .75, (-.2, .3)),
