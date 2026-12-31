@@ -6,10 +6,15 @@ on:
         default: "128"
       spp:
         default: "20"
+      keep:
+        description: "이미 그린 실행 번호. 적으면 다시 그리지 않고 보관함에만 옮긴다"
+        default: ""
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   draw:
+    if: inputs.keep == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -28,3 +33,19 @@ jobs:
           name: look-${{ matrix.part }}
           path: out
           retention-days: 3
+  keep:
+    needs: draw
+    if: ${{ !cancelled() && needs.draw.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: look-*
+          merge-multiple: true
+          path: out
+          run-id: ${{ inputs.keep || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: tar cf look.tar -C out . && gh release upload shorts look.tar --clobber -R $GITHUB_REPOSITORY  # 주인만 보는 초안 보관함
+        env:
+          GH_TOKEN: ${{ github.token }}
