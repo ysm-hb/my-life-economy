@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from listen import hear, plain
-from sound import RATE, ROOT, cast_of, load_tts, say
+from sound import RATE, ROOT, cast_of, load_tts, role_of, say
 
 POOR, GOOD = .75, .88
 TRIES = ((.92, 0), (.86, 1), (.8, 0), (1, 2), (.92, 2), (.86, 0))  # (빠르기, 읽는 법)
@@ -80,7 +80,7 @@ def main():
     def read(i, text, speed):
         if not made:
             made.append(load_tts())
-        return say(made[0], text, cast[lines[i].get("voice_as", lines[i]["who"])], speed)
+        return say(made[0], text, role_of(lines[i], cast), speed)
 
     mix(improve(lines, voices, listen, read, room))
 

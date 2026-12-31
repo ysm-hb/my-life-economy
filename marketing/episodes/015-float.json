@@ -1,0 +1,609 @@
+{
+ "id": "015-float",
+ "look": "film",
+ "title": "돈을 빌리면 몸이 뜨는 마을",
+ "names": {
+  "student": "최도윤"
+ },
+ "ask": "멀리 있는 가족에게, 오늘 뭐라고 하고 싶으세요?",
+ "villain": "저울이",
+ "villain_color": [
+  "#3f7f8c",
+  "#1f454f"
+ ],
+ "summary": "이자만 내면 빌린 원금은 그대로 남아요. 빚을 다른 빚으로 옮겨도 사라지는 것은 아니니, 낸 돈에서 원금이 얼마나 줄었는지 확인하세요.",
+ "todo": "이번 달 갚은 돈 가운데 원금이 얼마 줄었는지 보기",
+ "disclaimer": "금융 상식: 이자와 원금의 차이. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "student",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 돈을 빌리면 몸이 뜬다.",
+   "shot": "wide",
+   "on": [
+    "student",
+    "starter",
+    "family"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "day",
+   "voice_as": "student",
+   "rise": {
+    "student": [
+     0,
+     1.3
+    ]
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.7,
+     "zoom": 1.15
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "빌려준 쪽은, 그만큼 무거워지고!",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "day",
+   "size": {
+    "monster": [
+     0.8,
+     1.1
+    ]
+   },
+   "cue": [
+    [
+     "boom",
+     0.6
+    ]
+   ]
+  },
+  {
+   "who": "student",
+   "text": "할머니, 아빠는 산 너머에서 언제 와?",
+   "shot": "pair",
+   "on": [
+    "student",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그럴 때마다 할머니는, 산이 아니라 하늘을 봤다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "look",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "student",
+   "quiet": true,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "지붕에 동전이 또 떨어졌네. 새가 물어 왔나.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "think",
+   "set": "town",
+   "mood": "night",
+   "fx": "coins"
+  },
+  {
+   "who": "student",
+   "text": "높이 뜨면, 산 너머 아빠가 보일 거야!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "day"
+  },
+  {
+   "who": "student",
+   "text": "저울이님! 제일 많이 빌려주세요!",
+   "shot": "chest",
+   "on": [
+    "student"
+   ],
+   "act": "jump",
+   "set": "bank",
+   "mood": "evil",
+   "open": true
+  },
+  {
+   "who": "monster",
+   "text": "내려오려면 갚아야 해. 이자까지, 싹 다.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "bank",
+   "mood": "evil"
+  },
+  {
+   "who": "student",
+   "text": "한 푼도 안 쓸 거예요. 보고 바로 갚을게요!",
+   "shot": "pair",
+   "on": [
+    "student",
+    "starter"
+   ],
+   "act": "nod",
+   "set": "town",
+   "mood": "day",
+   "rise": {
+    "student": [
+     0,
+     1.0
+    ]
+   },
+   "sack": {
+    "at": "ground",
+    "size": 0.5
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "지붕을 지나, 구름 위까지 올라갔다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "day",
+   "voice_as": "student",
+   "sky": true,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "student",
+   "text": "산 너머가… 그냥 바다잖아. 아빠가 없어.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "sky": true,
+   "quiet": true,
+   "hold": 0.5
+  },
+  {
+   "who": "student",
+   "text": "어? 안 빌렸는데 왜 또 올라가지?",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "sunset",
+   "sky": true,
+   "rise": {
+    "student": [
+     -0.4,
+     0.4
+    ]
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "하루 지났잖아! 이자만큼 더 뜨는 거지!",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "size": {
+    "monster": 1.15
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "그때, 내 머리 위에서 누가 불렀다.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "look",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "student",
+   "sky": true,
+   "quiet": true,
+   "hold": 0.4,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "도윤아… 네가 왜, 여기까지 와.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "tear": true,
+   "quiet": true,
+   "speed": 0.88,
+   "hold": 0.8
+  },
+  {
+   "who": "student",
+   "text": "아빠? 산 너머에서 돈 번다며!",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "rise": {
+    "student": -0.3,
+    "midlife": 0.4
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "벌어서 매일 던졌지. 근데, 이자밖에 안 돼.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "fx": "coins",
+   "quiet": true
+  },
+  {
+   "who": "student",
+   "text": "그 동전… 새가 아니라, 아빠였어?",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "tear": true,
+   "quiet": true,
+   "hold": 0.6,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "이자만 내니까, 몇 년째 늘 이 높이야.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "heads": {
+    "midlife": "그대로"
+   }
+  },
+  {
+   "who": "monster",
+   "text": "둘 다 내 손님이네! 더, 더 올라가라!",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "student",
+   "text": "잠깐. 나, 빌린 돈 하나도 안 썼어!",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night",
+   "sky": true
+  },
+  {
+   "who": "midlife",
+   "text": "안 돼. 그걸 나한테 쓰면, 네가 못 내려와.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "shake",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "rise": {
+    "student": 0,
+    "midlife": 0.3
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "midlife"
+    }
+   ]
+  },
+  {
+   "who": "student",
+   "text": "아빠가 밑에서, 나 붙잡아 주면 되지.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "night",
+   "sky": true,
+   "quiet": true,
+   "hold": 0.4
+  },
+  {
+   "who": "narrator",
+   "text": "그 돈을 다 던지자, 아빠가 내려갔다.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "student",
+   "sky": true,
+   "rise": {
+    "student": 0.2,
+    "midlife": [
+     0.4,
+     -3.2
+    ]
+   },
+   "fx": "coins",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "영수야… 산 너머가, 이제야 끝났구나.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "midlife"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "tear": true,
+   "quiet": true,
+   "speed": 0.9,
+   "hold": 0.6,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "senior"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "빚은 안 사라졌다. 그래서 같이 갚기로 했다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "day",
+   "voice_as": "student",
+   "rise": {
+    "student": 1.1
+   },
+   "rope": [
+    "midlife",
+    "student"
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "zoom": 1.12
+    }
+   ]
+  },
+  {
+   "who": "student",
+   "text": "아빠! 오늘은 세 뼘이나 내려왔어!",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "day",
+   "rise": {
+    "student": 0.75
+   },
+   "rope": [
+    "midlife",
+    "student"
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "마지막 한 냥을 갚던 날, 발이 땅에 닿았다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "student",
+   "rise": {
+    "student": [
+     0.5,
+     0
+    ]
+   },
+   "rope": [
+    "midlife",
+    "student"
+   ],
+   "quiet": true,
+   "hold": 0.7,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "어, 어? 왜 내가 뜨지? 누가 좀 빌려 가!",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "cry",
+   "set": "town",
+   "mood": "day",
+   "rise": {
+    "monster": [
+     0,
+     1.0
+    ]
+   },
+   "size": {
+    "monster": [
+     0.8,
+     0.55
+    ]
+   },
+   "hold": 0.5,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

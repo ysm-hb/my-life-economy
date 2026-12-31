@@ -66,11 +66,17 @@ def say(tts, text, role, speed=1):
     return act_out(trim(wav, round(tts.sample_rate * pitch)), role)
 
 
+def role_of(line, cast):
+    """말하는 배우. pitch를 적은 줄은 나이에 맞춰 목소리 높이를 바꾼다"""
+    role = cast[line.get("voice_as", line["who"])]
+    return {**role, "pitch": role.get("pitch", 1) * line.get("pitch", 1)}
+
+
 def speak(lines, cast):
     tts, out = load_tts(), []
     for line in lines:  # say: 자막과 다르게 읽을 말 (0원 → 빵 원)
         out.append(np.zeros(int(RATE * .05)) if line.get("silent") else
-                   say(tts, line.get("say", line["text"]), cast[line.get("voice_as", line["who"])], line.get("speed", 1)))
+                   say(tts, line.get("say", line["text"]), role_of(line, cast), line.get("speed", 1)))
     return out
 
 

@@ -24,11 +24,15 @@ def spoken(ep):
                      + [str(row) for l in lines if isinstance(l, dict) for row in (l.get("board") or []) + (l.get("letter") or [])])
 
 
+def cues():
+    """대본에서 부를 수 있는 소리 이름"""
+    return set(re.findall(r'"(\w+)": ', (Path(__file__).parent.parent / "audio/scary.py").read_text("utf-8").split("CUES = {")[1]))
+
+
 def check_cinema(ep):
     """클리셰 극장: 배우, 무대, 소리가 모두 있는 이름인지, 남의 작품으로 보일 말이 없는지 본다"""
     here = Path(__file__).parent.parent  # 이 단계에는 소리 도구가 아직 없어 파일에서 이름만 읽는다
     cast, problems = set(json.loads((here / "cast-cinema.json").read_text("utf-8"))), []
-    CUES = set(re.findall(r'"(\w+)": ', (here / "audio/scary.py").read_text("utf-8").split("CUES = {")[1]))
     lines = ep.get("lines") or []
     if not 10 <= len(lines) <= 30:
         problems.append("lines: 10~30개여야 합니다")
@@ -39,7 +43,7 @@ def check_cinema(ep):
             problems.append(at + ": 배우 명단에 없는 이름입니다")
         if any(s.get("set", "hall") not in ("villa", "hall", "cellar") or s.get("mood", "hall") not in ("dread", "hall", "cellar", "chase") for s in shots) or len(line.get("lens") or []) not in (6, 7):
             problems.append(at + ": 무대, 빛, 카메라 값이 잘못됐습니다")
-        if any(name not in CUES or not 0 <= when <= 1 for name, when in line.get("cue", [])):
+        if any(name not in cues() or not 0 <= when <= 1 for name, when in line.get("cue", [])):
             problems.append(at + ": 없는 소리입니다")
         if [c["at"] for c in line.get("cuts", [{"at": 0}])] != sorted(c["at"] for c in line.get("cuts", [{"at": 0}])) or line.get("cuts", [{"at": 0}])[0]["at"] != 0:
             problems.append(at + ": 컷은 0에서 시작해 차례로 이어져야 합니다")
@@ -133,6 +137,11 @@ def check(ep, original, knowledge=False):
             problems.append(at + ".sack: at은 monster나 ground, size는 0.2~2.5입니다")
         if any(k in line and line[k] not in on for k in ("reveal", "away", "calm", "crier")) or not isinstance(line.get("ghost", []), list) or any(g not in on for g in line.get("ghost", [])):
             problems.append(at + ": reveal, away, calm, crier, ghost는 화면에 있는 인물이어야 합니다")
+        rise = line.get("rise", {})
+        if not isinstance(rise, dict) or any(k not in on for k in rise) or any(x not in on for x in [*(line["shoe"] if isinstance(line.get("shoe"), list) else [line["shoe"]] if "shoe" in line else []), *line.get("rope", [])]):
+            problems.append(at + ": rise(떠오르는 높이), shoe(신발), rope(줄)는 화면에 있는 인물이어야 합니다")
+        if "pitch" in line and not .8 <= line["pitch"] <= 1.35 or any(name not in cues() or not 0 <= when <= 1 for name, when in line.get("cue", [])):
+            problems.append(at + ": pitch는 0.8~1.35, cue는 audio/scary.py에 있는 소리입니다")
         letter = line.get("letter")
         if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
             problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")

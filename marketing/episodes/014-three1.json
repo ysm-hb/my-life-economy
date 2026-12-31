@@ -1,0 +1,718 @@
+{
+ "id": "014-three1",
+ "look": "film",
+ "title": "하루에 삼 년 1편",
+ "names": {
+  "starter": "정다온"
+ },
+ "ask": "신발 속에 뭐가 들었는지, 아빠한테 알려 주실래요?",
+ "villain": "하루꾼",
+ "villain_color": [
+  "#a5552c",
+  "#5c2c18"
+ ],
+ "summary": "밀린 돈은 시간이 지날수록 불어나기 쉬워요. 더 벌 기회를 고를 때는 받을 돈만 보지 말고, 대신 내주는 시간이 얼마인지도 함께 적어 보세요.",
+ "todo": "일을 더 맡기 전에, 받을 돈 옆에 쓰는 시간 적어 보기",
+ "disclaimer": "금융 상식: 돈과 시간을 함께 셈하기. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "family",
+  "act": "stun"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 하루 새 딸이 아빠를 잊는다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "size": {
+    "starter": 0.56
+   },
+   "heads": {
+    "starter": "4살"
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "zoom": 1.2
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "아저씨, 누구세요?",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "sunset",
+   "nobaby": true,
+   "heads": {
+    "starter": "4살"
+   },
+   "hold": 0.4,
+   "size": {
+    "starter": 0.56
+   },
+   "pitch": 1.22,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "어제까지 다온이는, 한 살 아기였다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "flashback",
+   "voice_as": "family",
+   "shoe": "family",
+   "heads": {
+    "family": "어제"
+   },
+   "cue": [
+    [
+     "squeak",
+     0.1
+    ],
+    [
+     "squeak",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 집세가 밀려서, 내일이면 쫓겨날 판.",
+   "shot": "board",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "day",
+   "voice_as": "family",
+   "board": [
+    "밀린 집세",
+    "내일까지",
+    "못 내면 비울 것"
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "family"
+    }
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "나랑 하루만 일해. 하루에, 삼 년이야.",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "office",
+   "mood": "evil"
+  },
+  {
+   "who": "family",
+   "text": "하루에 삼 년 치를 줘요? 갈게요!",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "jump",
+   "set": "office",
+   "mood": "evil",
+   "shoe": "family"
+  },
+  {
+   "who": "narrator",
+   "text": "삼 년 치 돈인 줄만 알았다. 시간인 줄은 몰랐다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "size": {
+    "starter": 0.56
+   },
+   "heads": {
+    "starter": [
+     "1살",
+     "4살"
+    ]
+   },
+   "cue": [
+    [
+     "boom",
+     0.55
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.8,
+     "shot": "ecu",
+     "focus": "family"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 나는, 주머니 속 신발을 눌렀다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "idle",
+   "set": "home",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "size": {
+    "starter": 0.56
+   },
+   "shoe": "family",
+   "hold": 0.3,
+   "cue": [
+    [
+     "squeak",
+     0.9
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "zoom": 1.25
+    }
+   ],
+   "heads": {
+    "starter": "4살"
+   }
+  },
+  {
+   "who": "starter",
+   "text": "그 소리… 아빠?",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "nobaby": true,
+   "shoe": [
+    "family",
+    "starter"
+   ],
+   "tear": true,
+   "quiet": true,
+   "hold": 0.8,
+   "cue": [
+    [
+     "squeak",
+     0.75
+    ]
+   ],
+   "size": {
+    "starter": 0.56
+   },
+   "pitch": 1.22,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "그 문은 해 질 때만 열려. 놓치면 또 삼 년이다.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset"
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 삼 년 새, 빚도 같이 자라 있었다.",
+   "shot": "board",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "shock",
+   "set": "home",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "board": [
+    "밀린 집세",
+    "세 배로 불어남",
+    "오늘까지"
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "family"
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "하루만. 딱 하루만 더.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "sunset",
+   "nobaby": true,
+   "shoe": "family",
+   "hold": 0.3,
+   "cue": [
+    [
+     "shutter",
+     0.7
+    ]
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "새 신발 작아도 괜찮아. 발 접으면 돼.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "nobaby": true,
+   "heads": {
+    "starter": "7살"
+   },
+   "quiet": true,
+   "hold": 0.5,
+   "size": {
+    "starter": 0.7
+   },
+   "pitch": 1.12,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "빚은 다 갚았다. 거기서 멈춰야 했다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true
+  },
+  {
+   "who": "monster",
+   "text": "나흘만 더 하면, 저 큰 집이 네 거야.",
+   "shot": "giant",
+   "on": [
+    "family",
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "nobaby": true,
+   "size": {
+    "starter": 0.7
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "아빠 신발 속에, 편지 넣어 놔야지.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "night",
+   "shoe": "starter",
+   "note": "starter",
+   "quiet": true,
+   "size": {
+    "starter": 0.7
+   },
+   "pitch": 1.12,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "열아홉 살 되면, 내가 데리러 갈게!",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "sunset",
+   "nobaby": true,
+   "shoe": [
+    "family",
+    "starter"
+   ],
+   "heads": {
+    "starter": "7살"
+   },
+   "cue": [
+    [
+     "squeak",
+     0.8
+    ]
+   ],
+   "size": {
+    "starter": 0.7
+   },
+   "pitch": 1.12,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "나는 웃었다. 나이 셈을, 안 해 봤다.",
+   "shot": "back",
+   "on": [
+    "family"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "hold": 0.3,
+   "cue": [
+    [
+     "shutter",
+     0.7
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "애 나이는 세지 마. 세면, 못 버텨.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true
+  },
+  {
+   "who": "family",
+   "text": "어? 신발이 왜 소리가 안 나지. 고장인가.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true,
+   "shoe": "family",
+   "cue": [
+    [
+     "puff",
+     0.15
+    ],
+    [
+     "puff",
+     0.7
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "zoom": 1.3
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "나흘 만에, 집이 생겼다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "family",
+   "nobaby": true,
+   "lurk": "starter",
+   "cue": [
+    [
+     "squeak_far",
+     0.6
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "다온아! 우리 집 생겼어!",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "jump",
+   "set": "home",
+   "mood": "sunset",
+   "nobaby": true
+  },
+  {
+   "who": "senior",
+   "text": "왜 혼자 와? 다온이, 오늘 열아홉이잖니.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "sunset",
+   "nobaby": true,
+   "quiet": true
+  },
+  {
+   "who": "senior",
+   "text": "너 데리러, 방금 그 문으로 뛰어갔는데.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "shock",
+   "set": "home",
+   "mood": "sunset",
+   "quiet": true,
+   "hold": 0.6
+  },
+  {
+   "who": "family",
+   "text": "아까 스친 그 소리가… 너였어?",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "flashback",
+   "offscreen": true,
+   "shoe": "starter",
+   "heads": {
+    "starter": "19살"
+   },
+   "cue": [
+    [
+     "squeak",
+     0.6
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "열어 줘요! 안에 내 딸이 있어요!",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "evil",
+   "nobaby": true,
+   "cue": [
+    [
+     "rattle",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "내일 열어 줄게. 너한텐, 삼 년 뒤.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil",
+   "cue": [
+    [
+     "shutter",
+     0.75
+    ]
+   ]
+  },
+  {
+   "who": "family",
+   "text": "다온아! 아빠 여기 있어… 제발.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "nobaby": true,
+   "shoe": "family",
+   "note": "family",
+   "tear": true,
+   "quiet": true,
+   "speed": 0.9,
+   "hold": 2,
+   "cue": [
+    [
+     "squeak_far",
+     0.04
+    ],
+    [
+     "puff",
+     0.36
+    ],
+    [
+     "puff",
+     0.48
+    ],
+    [
+     "puff",
+     0.6
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.35,
+     "shot": "ecu"
+    },
+    {
+     "at": 0.62,
+     "zoom": 1.35
+    }
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ },
+ "next": "2편에서 계속"
+}

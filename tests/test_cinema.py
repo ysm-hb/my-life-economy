@@ -24,6 +24,10 @@ class Cinema(unittest.TestCase):
         ep["lines"][1]["who"] = "starter"
         self.assertEqual(len(review_desk.check(ep, "", True)), 2)
 
+    def test_every_set_has_a_room(self):
+        from marketing.audio.mixer import ROOMS
+        self.assertEqual({s for s in review_desk.SETS} - set(ROOMS), set())  # 울림이 없는 무대가 있으면 소리가 멈춘다
+
     def test_every_sound_plays(self):
         from marketing.audio.scary import CUES
         for name, make in CUES.items():

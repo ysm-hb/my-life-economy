@@ -68,7 +68,7 @@ def room(seconds, dark, seed, early=6):
     return low_cut(tail / np.sqrt((tail ** 2).sum(0)), 180)
 
 
-ROOMS = {"home": (.35, 5200, 1), "town": (.55, 4200, 2), "market": (.6, 4600, 3), "bank": (1.7, 3800, 4), "hallway": (.8, 4400, 9), "villa": (.7, 3600, 7), "cellar": (2.3, 3000, 8), "hall": (2.6, 5200, 5), "memory": (2.2, 3600, 6)}
+ROOMS = {"home": (.35, 5200, 1), "town": (.55, 4200, 2), "market": (.6, 4600, 3), "bank": (1.7, 3800, 4), "hallway": (.8, 4400, 9), "office": (.5, 5200, 11), "villa": (.7, 3600, 7), "cellar": (2.3, 3000, 8), "hall": (2.6, 5200, 5), "memory": (2.2, 3600, 6)}
 
 
 def wet(x, name):

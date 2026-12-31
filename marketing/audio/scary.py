@@ -177,7 +177,32 @@ def drip(track, at, end):
         put(track, at + k, both(np.sin(2 * np.pi * (1300 + 5200 * t) * t) * np.exp(-t * 45), .16, .5))
 
 
+def squeak(loud=.3, long=1.0):
+    """삑삑이 신발. 눌릴 때 올라가고 놓을 때 내려온다"""
+    def make(track, at, end):
+        d = .2 * long
+        t = np.arange(int(d * RATE)) / RATE
+        f = np.interp(t, [0, d * .35, d], [1500, 2350, 1750])
+        x = (np.sin(2 * np.pi * np.cumsum(f) / RATE) + .35 * np.sin(4 * np.pi * np.cumsum(f) / RATE)) * np.interp(t, [0, .015, d * .6, d], [0, 1, .7, 0])
+        put(track, at, both(x, loud, .1))
+    return make
+
+
+def puff(track, at, end):
+    """막힌 신발에서 바람만 새는 소리"""
+    n = int(.22 * RATE)
+    put(track, at, both(tones(np.random.default_rng(8).normal(0, 1, n), ((250, 900, 1),)) * np.sin(np.pi * np.linspace(0, 1, n)), .16, .1))
+
+
+def shutter(track, at, end):
+    """무거운 철문이 내려온다"""
+    for k in range(9):
+        put(track, at + k * .055, hit(kit("impactMetal_light", k), loud=.22, speed=.7 - k * .02))
+    put(track, at + .52, hit(kit("impactMetal_medium", 3), loud=.8, speed=.6)), boom(track, at + .52, end, .4)
+
+
 CUES = {
+    "squeak": squeak(), "squeak_far": squeak(.09), "puff": puff, "shutter": shutter,
     "creak": creak, "meow": meow, "stinger": stinger, "stinger_soft": lambda t, a, e: stinger(t, a, e, .5), "boom": boom, "scream": scream, "thunder": thunder, "heart": heart, "breath": breath,
     "run": scatter, "zip": zip_, "steps_stone": walk("concrete", .42, .5), "steps_slow": walk("concrete", .72, .75, None, .8, (-.7, -.2)), "steps_stop": walk("concrete", .62, .95, 3, .75, (-.2, .3)),
     "buzz": buzz, "poweroff": hum(False), "poweron": hum(True), "switch": click, "crash": crash, "rattle": rattle, "pass": through, "bell": bell, "tag": tag, "fleeing": fleeing, "musicbox": musicbox,
