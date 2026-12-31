@@ -143,6 +143,75 @@
  ],
  "lines": [
   {
+   "who": "fake",
+   "text": "(제목)",
+   "shot": "set",
+   "act": "set",
+   "on": [],
+   "set": "villa",
+   "mood": "dread",
+   "lens": [
+    0,
+    4.9,
+    7.4,
+    0.1,
+    5.5,
+    1,
+    42
+   ],
+   "blocks": {},
+   "cold": true,
+   "lens2": [
+    0.05,
+    5.1,
+    6.0,
+    0.12,
+    5.7,
+    1,
+    40
+   ],
+   "title": [
+    "한 명이 더 있다",
+    "One Too Many  ·  EP.1"
+   ],
+   "silent": true,
+   "hold": 1.5,
+   "shake": 0.05,
+   "shakefade": true,
+   "tall": {
+    "at": [
+     0.1,
+     -0.2
+    ],
+    "bend": 0.55,
+    "reach": 0.3,
+    "face": 0,
+    "tilt": 0.35,
+    "when": [
+     0,
+     0.9
+    ]
+   },
+   "depth": 5.4,
+   "range": 5,
+   "light": {},
+   "bed": "none",
+   "cue": [
+    [
+     "stinger",
+     0
+    ],
+    [
+     "boom",
+     0
+    ],
+    [
+     "bones",
+     0.3
+    ]
+   ]
+  },
+  {
    "who": "taeo",
    "text": "번호 세자. 하나.",
    "shot": "set",
