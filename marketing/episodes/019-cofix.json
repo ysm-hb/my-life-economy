@@ -1,0 +1,499 @@
+{
+ "id": "019-cofix",
+ "format": "study",
+ "look": "film",
+ "day": 29,
+ "badge": "은행 면접 D-29 · 코픽스",
+ "title": "내 이자를 정하는 15일",
+ "word": "코픽스",
+ "summary": "코픽스는 은행 8곳이 예금 같은 방법으로 돈을 구할 때 든 평균 비용이에요. 코픽스에 연동된 변동금리 대출은 여기에 은행 몫인 가산금리를 더해 금리가 정해져요.",
+ "todo": "대출 서류에서 코픽스 종류와 금리가 바뀌는 날 찾아보기",
+ "ask": "여러분 대출 서류에는 어떤 코픽스가 적혀 있나요?",
+ "next": "다음 단어: 소비자물가",
+ "disclaimer": "자료: 은행연합회 2026년 12월 15일 COFIX 공시 (2027.01.01 확인)",
+ "facts": [
+  {
+   "text": "COFIX는 정보제공은행 8곳의 자금조달금리를 가중평균한 자금조달비용지수다. 매월 15일(공휴일이면 다음 영업일) 오후 3시에 공시한다. 신규취급액기준은 한 달 동안 새로 취급한 수신상품, 잔액기준은 월말 보유 잔액의 가중평균금리다.",
+   "source": "은행연합회 COFIX 개요, 공시일자",
+   "url": "https://portal.kfb.or.kr/compare/cofix_overview.php",
+   "checked": "2027-01-01"
+  },
+  {
+   "text": "2026년 12월 15일 공시: 신규취급액기준 COFIX 3.74%, 잔액기준 COFIX 3.38%. 다음 공시일 2027년 1월 15일.",
+   "source": "은행연합회 COFIX 공시",
+   "url": "https://portal.kfb.or.kr/compare/cofix.php",
+   "checked": "2027-01-01"
+  },
+  {
+   "text": "한국은행 기준금리 3.25% (2026년 11월 26일).",
+   "source": "한국은행 기준금리 추이",
+   "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+   "checked": "2027-01-01"
+  },
+  {
+   "text": "계산: 코픽스 3.74% + 가산금리 1.5% = 5.24%. 가산금리 1.5%는 이해를 돕는 예시이고 은행과 사람마다 다르다.",
+   "source": "직접 계산",
+   "url": "",
+   "checked": "2027-01-01"
+  }
+ ],
+ "cover": {
+  "who": "family",
+  "act": "shock"
+ },
+ "end": {
+  "who": "narrator",
+  "text": "매일 뉴스 단어 공부, 내 생에 경제."
+ },
+ "lines": [
+  {
+   "who": "family",
+   "text": "기준금리는 3.25인데, 내 대출은 왜 5.24야?",
+   "shot": "study",
+   "on": [
+    "family"
+   ],
+   "act": "shock",
+   "set": "home",
+   "mood": "day",
+   "say": "기준금리는 삼 점 이오인데, 내 대출은 왜 오 점 이사야?",
+   "heads": {
+    "family": "5.24%"
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "family",
+     "act": "sad",
+     "heads": {}
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "범인은 둘이에요. 하나는, 코픽스!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "family",
+     "act": "stun"
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "코… 뭐요? 감기약이에요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "home",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "은행이 돈을 구할 때 든, 평균 비용이에요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "home",
+   "mood": "day",
+   "card": {
+    "kind": "term",
+    "word": "코픽스",
+    "rows": [
+     "은행 8곳이 돈을 구한",
+     "평균 비용 지수"
+    ]
+   }
+  },
+  {
+   "who": "family",
+   "text": "은행도 돈을 구해 와요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "stun",
+   "set": "home",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "그럼요. 할머니 예금도, 은행이 빌려 온 돈이에요.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "talk",
+   "set": "market",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "senior",
+     "act": "shock"
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "내가 은행에, 돈을 빌려준 거였어?",
+   "shot": "study",
+   "on": [
+    "senior"
+   ],
+   "act": "jump",
+   "set": "market",
+   "mood": "day",
+   "heads": {
+    "senior": "예금 이자 ▲"
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "예금 이자를 더 주면, 코픽스가 오르고…",
+   "shot": "study",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "talk",
+   "set": "market",
+   "mood": "day",
+   "card": {
+    "kind": "flow",
+    "head": "할머니 이자에서 내 이자까지",
+    "rows": [
+     "예금 이자 ▲",
+     "코픽스 ▲",
+     "변동금리 대출 ▲"
+    ],
+    "n": 2
+   }
+  },
+  {
+   "who": "starter",
+   "text": "코픽스를 따르는 변동금리 대출도, 따라 올라요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "market",
+   "mood": "day",
+   "card": {
+    "kind": "flow",
+    "head": "할머니 이자에서 내 이자까지",
+    "rows": [
+     "예금 이자 ▲",
+     "코픽스 ▲",
+     "변동금리 대출 ▲"
+    ]
+   }
+  },
+  {
+   "who": "family",
+   "text": "할머니가 웃으면, 내가 우는 거네…",
+   "shot": "pair",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "senior",
+     "act": "warm"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "범인이 둘이라면서요. 나머지 하나는요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "은행이 더하는 몫, 가산금리예요. 사람마다 달라요.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "talk",
+   "set": "bank",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "3.74에 1.5를 더하면, 5.24퍼센트!",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "say": "삼 점 칠사에 일 점 오를 더하면, 오 점 이사 퍼센트!",
+   "card": {
+    "kind": "case",
+    "head": "내 대출금리 뜯어보기",
+    "ask": "코픽스 3.74% + 가산 1.5%",
+    "big": "5.24%",
+    "note": "은행연합회, 가산금리는 예시"
+   }
+  },
+  {
+   "who": "family",
+   "text": "그럼 이건, 언제 또 바뀌어요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "office",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "코픽스는 매달 15일쯤, 오후 3시에 나와요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "office",
+   "mood": "day",
+   "say": "코픽스는 매달 십오일쯤, 오후 세 시에 나와요.",
+   "heads": {
+    "starter": "매달 15일"
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "근데 내 금리는, 계약서에 적힌 날에 바뀌어요.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "point",
+   "set": "office",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "family",
+     "act": "stun"
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "그래서 서류에서, 종류와 바뀌는 날을 보세요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "office",
+   "mood": "day",
+   "card": {
+    "kind": "check",
+    "head": "대출 서류에서 볼 것",
+    "rows": [
+     "코픽스 종류",
+     "금리 바뀌는 날"
+    ]
+   }
+  },
+  {
+   "who": "family",
+   "text": "종류? 신규취급액… 잔액… 뭐가 달라요?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "office",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "신규는 이번 달 새 돈만 봐서, 빨리 움직여요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "office",
+   "mood": "day",
+   "heads": {
+    "starter": "신규 빨리",
+    "family": "잔액 느림"
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "잔액은 쌓인 돈 전체라, 천천히 움직이고요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "nod",
+   "set": "office",
+   "mood": "day",
+   "heads": {
+    "starter": "신규 빨리",
+    "family": "잔액 느림"
+   },
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "코픽스는 은행의 원가, 내 금리는 원가 더하기 몫!",
+   "shot": "study",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "card": {
+    "kind": "answer",
+    "head": "면접 한 줄 답",
+    "rows": [
+     "코픽스는 은행의 원가",
+     "내 금리는 원가+은행 몫"
+    ],
+    "mark": [
+     1
+    ],
+    "stamp": "통과"
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "원가가 오르면 값도 오른다… 그럼 물가는요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "hold": 1.2,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "starter",
+     "act": "stun"
+    }
+   ]
+  }
+ ]
+}
