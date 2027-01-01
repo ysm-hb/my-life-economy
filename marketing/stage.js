@@ -175,6 +175,7 @@ function writeLetter(rows, k) { // 글씨가 써지듯 나타난다
   rows.forEach((r, i) => { const last = i === rows.length - 1; c.font = '92px Jua'; c.textAlign = last ? 'right' : 'left'; c.fillText(r.slice(0, Math.max(0, left)), last ? 1000 : 100, 310 + i * 150 + (last ? 150 : 0)); left -= r.length; }); lt.needsUpdate = true;
 }
 // ---- 소품: 돈자루, 어릴 적 사진, 노란 우산, 비
+const walkers = [...Array(6)].map(() => { const g = new THREE.Group(), crate = new THREE.Group(), bag = new THREE.Group(); scene.add(g); g.add(crate, bag); box(1.15, .95, .95, '#b98046', 0, .78, 0, crate, { r: .08, line: .05 }); box(1.2, .16, 1, '#e8d2a4', 0, .8, 0, crate, { r: .04 }); box(.24, .98, 1, '#e8d2a4', 0, .78, 0, crate, { r: .04 }); box(1.1, 1, .95, '#c99f62', 0, .8, 0, bag, { r: .32, line: .05 }); box(.42, .32, .4, '#c99f62', 0, 1.42, 0, bag, { r: .12, line: .04 }); box(.52, .12, .5, '#7d4f2c', 0, 1.3, 0, bag, { r: .05 }); { const m = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .08, 24), mat(GOLD)); m.rotation.x = Math.PI / 2; m.position.set(0, .8, .5); bag.add(m); } const legs = [-.28, .28].map(x => { const l = new THREE.Group(); l.position.set(x, .36, 0); g.add(l); box(.2, .36, .2, '#7d4f2c', 0, -.18, 0, l, { r: .06 }); box(.24, .13, .36, '#5c3a20', 0, -.38, .06, l, { r: .05 }); return l; }); return { g, crate, sack: bag, legs }; });
 const sack = new THREE.Group(); scene.add(sack); box(1.9, 1.7, 1.5, '#c99f62', 0, .9, 0, sack, { r: .5, line: .07 }); box(.7, .5, .6, '#c99f62', 0, 1.95, 0, sack, { r: .18, line: .06 }); box(.86, .16, .76, '#7d4f2c', 0, 1.76, 0, sack, { r: .07 }); { const m = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .1, 28), mat(GOLD)); m.rotation.x = Math.PI / 2; m.position.set(0, .95, .78); sack.add(m); box(.3, .1, .06, INK, 0, .95, .85, sack, { r: .02 }); }
 const photos = [...Array(6)].map(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 360; const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.5), new THREE.MeshBasicMaterial({ map: x, side: THREE.DoubleSide })); m.c = c; scene.add(m); return m; });
 function printPhotos() { // 이마에 동전 구멍이 있는 꼬마 수빈
@@ -325,6 +326,13 @@ function drawView(line, idx, t, dur, voiceEnd) { // 누구의 눈으로 보는 �
 }
 function props(line, idx, t, dur, voiceEnd) {
   const s = line.sack; sack.visible = !!s; if (s) { const v = Array.isArray(s.size) ? s.size[0] + (s.size[1] - s.size[0]) * ease((t / dur - CHANGE) / .2) : s.size; sack.scale.setScalar(v); const m = actors.monster.g; if (s.at === 'monster') { sack.position.set(m.position.x - .9 * m.scale.x, m.position.y + 1.7 * m.scale.x, m.position.z - 1.5 * m.scale.x - v * .4); sack.rotation.set(-.12, 0, .16); } else { sack.position.set(line.shot === 'close' ? 1.7 : 0, 0, line.shot === 'close' ? -.9 : -1.7); sack.rotation.set(0, -.2, 0); } }
+  walkers.forEach((w, k) => { // 걸어가는 물건: walk {what: box|sack, n: 몇 개, from, to: 가로 자리, z}
+    const q = line.walk; w.g.visible = !!q && k < (q.n ?? 1); if (!w.g.visible) return;
+    const sk = q.what === 'sack', u = Math.min(1, Math.max(0, t / dur - k * .05)), a = q.from ?? 0, b = q.to ?? a, go = a !== b, side = Math.sign(b - a) || 1, st = t * 11 + k * 1.7;
+    w.crate.visible = !sk; w.sack.visible = sk; const gap = (q.n ?? 1) > 1 ? (k - ((q.n - 1) / 2)) * 1.25 : 0;
+    w.g.position.set(a + (b - a) * u + gap, go ? .16 + Math.abs(Math.sin(st)) * .13 : .16, (q.z ?? 2.3) + (k % 2) * .5); w.g.rotation.set(0, go ? side * .95 : -.25, go ? Math.sin(st) * .11 : 0); w.g.scale.setScalar(q.size ?? .85);
+    w.legs.forEach((l, n) => l.rotation.x = go ? Math.sin(st + n * Math.PI) * .75 : 0);
+  });
   if (line.box) { chest.visible = true; gold.visible = false; glow.intensity = 0; lid.rotation.x = 0; chest.scale.setScalar(line.shot === 'monster' ? .52 : .62); chest.position.set(line.shot === 'monster' ? -.35 : 0, 0, line.shot === 'monster' ? 2.5 : 2.1); chest.rotation.y = -.15; } else chest.scale.setScalar(1);
   photos.forEach((m, i) => { m.visible = !!line.photos; const k = ease((t - .45 - i * .13) / .9); m.position.set((i % 3 - 1) * 1.12 * k, 1.1 + k * (i < 3 ? 1.3 : 2.6) + Math.sin(t * 1.6 + i) * .06, 1.4 + k * .5); m.rotation.set(0, (1 - k) * 5, (rnd(i + 2) - .5) * .4); m.scale.setScalar(Math.max(.001, k * .8)); });
   const u = line.umbrella, a = u && actors[u.who]; umbrella.visible = !!a && a.g.visible && !(u.gone && t > dur * CHANGE);
@@ -348,7 +356,7 @@ function drawHeads(line, t, dur) {
   }
 }
 function drawCinema(line, t, dur, voiceEnd, global) {
-  [chest, table, letter, riser, board, counter, sack, umbrella, shoe, shoe2, rope, note, wet, tear, drip, drip2, ...photos, ...pets, ...drops, ...coins, ...papers].forEach(g => g.visible = false); torch.intensity = 0; Object.entries(sets).forEach(([k, g]) => g.visible = k === line.set && !line.photo);
+  [...walkers.map(w => w.g), chest, table, letter, riser, board, counter, sack, umbrella, shoe, shoe2, rope, note, wet, tear, drip, drip2, ...photos, ...pets, ...drops, ...coins, ...papers].forEach(g => g.visible = false); torch.intensity = 0; Object.entries(sets).forEach(([k, g]) => g.visible = k === line.set && !line.photo);
   CIN.stage({ line, t, dur, voiceEnd, global, actors, pose }); const h = line.hand ?? .012; cam.position.x += (Math.sin(global * 1.7) + Math.sin(global * 2.9 + 1)) * h; cam.position.y += (Math.sin(global * 2.1 + 2) + Math.sin(global * 3.7)) * h * .7;
   shootFilm(line, line.mood, global, line.set === 'villa' ? 'town' : line.set); ctx.drawImage(gl.domElement, 0, 0); lightShafts(line, MOODS[line.mood], line.set !== 'villa', global);
   if (line.flash !== undefined) { const q = t / dur - line.flash; if (q >= 0 && q < .09) { ctx.globalAlpha = .75 * (1 - q / .09); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } }

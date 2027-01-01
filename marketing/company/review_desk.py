@@ -145,6 +145,9 @@ def check(ep, original, knowledge=False):
             problems.append(at + ": rise(떠오르는 높이), shoe(신발), rope(줄)는 화면에 있는 인물이어야 합니다")
         if "pitch" in line and not .8 <= line["pitch"] <= 1.35 or any(name not in cues() or not 0 <= when <= 1 for name, when in line.get("cue", [])):
             problems.append(at + ": pitch는 0.8~1.35, cue는 audio/scary.py에 있는 소리입니다")
+        walk = line.get("walk")
+        if walk is not None and (not isinstance(walk, dict) or walk.get("what") not in ("box", "sack") or walk.get("n", 1) not in range(1, 7) or any(type(walk.get(k, 0)) not in (int, float) or not -9 <= walk.get(k, 0) <= 9 for k in ("from", "to", "z"))):
+            problems.append(at + ".walk: what은 box나 sack, n은 1~6, from과 to는 -9~9입니다")
         letter = line.get("letter")
         if (shot == "letter") != (letter is not None) or (letter is not None and (not isinstance(letter, list) or not 2 <= len(letter) <= 5 or any(not isinstance(b, str) or not 1 <= len(b) <= 12 for b in letter))):
             problems.append(at + ".letter: 편지 화면에만 1~12자 글 2~5줄을 넣습니다")

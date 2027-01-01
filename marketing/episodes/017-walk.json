@@ -1,0 +1,648 @@
+{
+ "id": "017-walk",
+ "look": "film",
+ "title": "제값 안 낸 물건이 걸어가는 마을",
+ "names": {
+  "student": "최도윤"
+ },
+ "ask": "알면서 모르는 척해 준 어른, 떠오르는 분 있으세요?",
+ "villain": "헐값이",
+ "villain_color": [
+  "#6b7f3a",
+  "#39461c"
+ ],
+ "summary": "시세보다 지나치게 싼 물건에는 이유가 있을 수 있어요. 개인끼리 사고팔 때는 물건을 직접 확인하고, 돈을 먼저 보내라고 재촉하면 한 번 멈춰 보세요.",
+ "todo": "사고 싶은 물건의 보통 가격을 두세 곳에서 견줘 보기",
+ "disclaimer": "금융 상식: 지나치게 싼 거래 살펴보기. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "midlife",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 제값 안 낸 물건이 집으로 걸어간다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "midlife",
+   "walk": {
+    "what": "box",
+    "n": 1,
+    "from": -4,
+    "to": 2.6
+   },
+   "cue": [
+    [
+     "steps_slow",
+     0
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "student",
+   "text": "아빠! 어제 판 상자가, 또 돌아왔어!",
+   "shot": "pair",
+   "on": [
+    "student",
+    "midlife"
+   ],
+   "act": "shock",
+   "set": "market",
+   "mood": "night",
+   "walk": {
+    "what": "box",
+    "n": 1,
+    "from": 3.4,
+    "to": 0
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.65,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "쉿. 저게, 우리 가게 살린다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "사흘 뒤면 가게를 뺏긴다. 그래서 꾀를 냈다.",
+   "shot": "board",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "day",
+   "voice_as": "midlife",
+   "board": [
+    "가게 비우는 날",
+    "사흘 뒤",
+    "못 갚으면 끝"
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "midlife"
+    }
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "반값에 팔아 봐. 밤에 돌아오면, 또 파는 거지!",
+   "shot": "monster",
+   "on": [
+    "midlife",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "market",
+   "mood": "evil"
+  },
+  {
+   "who": "midlife",
+   "text": "반값이요! 오늘만, 전부 반값!",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "jump",
+   "set": "market",
+   "mood": "day",
+   "counter": true
+  },
+  {
+   "who": "starter",
+   "text": "엄마 생신 선물, 이걸로 할래요!",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "jump",
+   "set": "market",
+   "mood": "day",
+   "walk": {
+    "what": "box",
+    "n": 1,
+    "from": 0,
+    "to": 0
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "밤마다 상자는 돌아왔고, 나는 또 팔았다.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "nod",
+   "set": "market",
+   "mood": "night",
+   "voice_as": "midlife",
+   "fx": "coins",
+   "cue": [
+    [
+     "steps_slow",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "또 없어졌어… 벌써 세 개째야.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "quiet": true,
+   "hold": 0.3
+  },
+  {
+   "who": "student",
+   "text": "아빠, 근데 사탕 하나가 비어. …쥐인가?",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.45,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "쥐는 무슨. 야, 그 오르골은 만지지 마!",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "shake",
+   "set": "market",
+   "mood": "day",
+   "box": true,
+   "cue": [
+    [
+     "musicbox",
+     0.1
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "zoom": 1.15
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "어릴 때, 순자 할머니 가게에서 훔친 거니까.",
+   "shot": "pair",
+   "on": [
+    "senior",
+    "midlife"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "flashback",
+   "voice_as": "midlife",
+   "size": {
+    "midlife": 0.6
+   },
+   "box": true,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "midlife"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 이것만은, 사십 년째 안 걸어갔다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "think",
+   "set": "market",
+   "mood": "night",
+   "voice_as": "midlife",
+   "box": true,
+   "quiet": true,
+   "cue": [
+    [
+     "musicbox",
+     0.1
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "zoom": 1.2
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "이튿날 밤. 이번엔, 돈이 일어나 걸어갔다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "stun",
+   "set": "market",
+   "mood": "night",
+   "voice_as": "midlife",
+   "walk": {
+    "what": "sack",
+    "n": 3,
+    "from": -2.5,
+    "to": 3
+   },
+   "cue": [
+    [
+     "steps_slow",
+     0.2
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "어디 가! 그거 내가 번 돈이야!",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "night",
+   "cue": [
+    [
+     "run",
+     0
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "물건을 안 줬잖아. 그 돈도, 제값이 아니지!",
+   "shot": "monster",
+   "on": [
+    "midlife",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "헐값에 들인 내 물건까지, 몽땅 걸어 나갔다.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "shock",
+   "set": "market",
+   "mood": "night",
+   "voice_as": "midlife",
+   "walk": {
+    "what": "box",
+    "n": 6,
+    "from": -4,
+    "to": 4
+   },
+   "cue": [
+    [
+     "steps_slow",
+     0
+    ],
+    [
+     "run",
+     0.1
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "마지막 밤. 텅 빈 가게에, 오르골만 남았다.",
+   "shot": "chest",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "night",
+   "voice_as": "midlife",
+   "box": true,
+   "quiet": true,
+   "hold": 0.5,
+   "cue": [
+    [
+     "musicbox",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "넌 왜 안 가. 너야말로, 내가 훔쳤는데.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "stun",
+   "set": "market",
+   "mood": "night",
+   "box": true,
+   "tear": true,
+   "quiet": true,
+   "hold": 0.4
+  },
+  {
+   "who": "midlife",
+   "text": "할머니. 이거… 제가 훔친 거예요.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "night",
+   "box": true,
+   "kneel": "midlife",
+   "quiet": true,
+   "hold": 0.4,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "senior"
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "알지. 그날, 내가 다 봤는걸.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "night",
+   "quiet": true,
+   "hold": 0.5
+  },
+  {
+   "who": "senior",
+   "text": "그래서, 너 주기로 했어. 선물은 안 걸어가거든.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "sunset",
+   "quiet": true,
+   "tear": true,
+   "speed": 0.92,
+   "hold": 0.7,
+   "cue": [
+    [
+     "musicbox",
+     0.5
+    ]
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "감동은 끝났고! 이제 이 가게는, 내 거다!",
+   "shot": "monster",
+   "on": [
+    "midlife",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "market",
+   "mood": "evil",
+   "cue": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "student",
+   "text": "아저씨. 그럼 이 가게, 제값 내고 사는 거죠?",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "point",
+   "set": "market",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "그날 밤, 그놈이 헐값에 뺏은 게 다 걸어 나왔다.",
+   "shot": "pair",
+   "on": [
+    "student",
+    "starter"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "midlife",
+   "walk": {
+    "what": "box",
+    "n": 6,
+    "from": -4.5,
+    "to": 4.5
+   },
+   "cue": [
+    [
+     "steps_slow",
+     0
+    ],
+    [
+     "run",
+     0.1
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "수빈 씨. 이번엔 제값이에요. 안 돌아와요.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "starter"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "day",
+   "walk": {
+    "what": "box",
+    "n": 1,
+    "from": 0,
+    "to": 0
+   },
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "student",
+   "text": "아빠… 사탕 그거, 쥐 아니야. 내가 먹었어.",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "sad",
+   "set": "market",
+   "mood": "sunset",
+   "quiet": true,
+   "hold": 0.3
+  },
+  {
+   "who": "midlife",
+   "text": "알아. 다 봤다. …그건, 선물이야.",
+   "shot": "pair",
+   "on": [
+    "midlife",
+    "student"
+   ],
+   "act": "warm",
+   "set": "market",
+   "mood": "sunset",
+   "quiet": true,
+   "speed": 0.9,
+   "hold": 1.4,
+   "cue": [
+    [
+     "musicbox",
+     0.4
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "student"
+    },
+    {
+     "at": 0.78,
+     "zoom": 1.15
+    }
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ }
+}

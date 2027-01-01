@@ -37,6 +37,7 @@ jobs:
           mkdir -p "out/$EPISODE" && cd "out/$EPISODE"
           gh release download shorts -p "$EPISODE.mp4" -p "$EPISODE.timing.json" -p "$EPISODE.cuts.json"
           for f in timing cuts; do [ -f "$EPISODE.$f.json" ] && mv "$EPISODE.$f.json" "$f.json"; done; true
+          [ -f "$GITHUB_WORKSPACE/marketing/episodes/$EPISODE.json" ] || gh release download shorts -p "$EPISODE.json" -D "$GITHUB_WORKSPACE/marketing/episodes"  # 그날 즉석에서 쓴 대본은 저장소에 없다
       - name: 검수표와 자막 파일
         run: |
           timeout 35m python3 -u -m studio "$EPISODE" --screen || echo "[시사·평론팀] 끝까지 보지 못했습니다. 본 데까지만 저장합니다."

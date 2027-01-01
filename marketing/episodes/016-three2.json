@@ -1,0 +1,744 @@
+{
+ "id": "016-three2",
+ "look": "film",
+ "title": "하루에 삼 년 2편",
+ "names": {
+  "starter": "정다온"
+ },
+ "ask": "편지 뒷장에는, 뭐라고 쓰여 있을까요?",
+ "villain": "하루꾼",
+ "villain_color": [
+  "#a5552c",
+  "#5c2c18"
+ ],
+ "summary": "이미 쓴 시간과 돈은 무엇을 골라도 돌아오지 않아요. 계속할지 그만둘지는 지나간 것 말고, 앞으로 얻고 잃을 것만 놓고 정해 보세요.",
+ "todo": "아까워서 못 놓는 일 하나, 앞으로 얻고 잃을 것만 적어 보기",
+ "disclaimer": "금융 상식: 이미 쓴 돈(매몰비용) 셈하기. 이야기 속 상황은 지어낸 거예요.",
+ "cover": {
+  "who": "starter",
+  "act": "shock"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "이 마을에서는, 하루 새 아빠가 세 살 늙는다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "starter",
+   "nobaby": true,
+   "heads": {
+    "family": [
+     "36살",
+     "39살"
+    ],
+    "starter": "19살"
+   },
+   "cue": [
+    [
+     "boom",
+     0.6
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "zoom": 1.2
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "아빠! 나 데리러 왔어! …어? 없네.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "shock",
+   "set": "office",
+   "mood": "evil",
+   "shoe": "starter",
+   "heads": {
+    "starter": "19살"
+   },
+   "cue": [
+    [
+     "shutter",
+     0
+    ]
+   ]
+  },
+  {
+   "who": "monster",
+   "text": "방금 나갔는데! 문 앞에서, 딱 엇갈렸네.",
+   "shot": "monster",
+   "on": [
+    "starter",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "office",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "나는 하룻밤을 기다렸다. 밖에선, 삼 년이 갔다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "starter",
+   "nobaby": true,
+   "heads": {
+    "family": [
+     "36살",
+     "39살"
+    ]
+   },
+   "rain": true,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "zoom": 1.15
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "민재야. 삼 년째, 문 앞에서 뭐 하니.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "senior"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night",
+   "nobaby": true
+  },
+  {
+   "who": "family",
+   "text": "다온이 나오면, 제일 먼저 보려고요.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "night",
+   "nobaby": true,
+   "shoe": "family",
+   "quiet": true,
+   "hold": 0.4,
+   "cue": [
+    [
+     "squeak",
+     0.8
+    ]
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "문이 열리던 날, 그놈이 아빠한테 속삭였다.",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "evil",
+   "voice_as": "starter",
+   "nobaby": true
+  },
+  {
+   "who": "monster",
+   "text": "네 딸? 안 나온대. 직접 데려가시지.",
+   "shot": "close",
+   "on": [
+    "monster"
+   ],
+   "act": "loom",
+   "set": "town",
+   "mood": "evil"
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 아빠는 들어갔다. 그때, 나는 나왔다.",
+   "shot": "back",
+   "on": [
+    "starter"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "sunset",
+   "voice_as": "starter",
+   "lurk": "family",
+   "hold": 0.3,
+   "cue": [
+    [
+     "squeak_far",
+     0.25
+    ],
+    [
+     "shutter",
+     0.75
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "할머니! 우리 아빠는요?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "jump",
+   "set": "town",
+   "mood": "sunset",
+   "shoe": "starter"
+  },
+  {
+   "who": "senior",
+   "text": "너 데리러… 방금, 그 문으로 들어갔는데.",
+   "shot": "close",
+   "on": [
+    "senior"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "sunset",
+   "quiet": true,
+   "hold": 0.6
+  },
+  {
+   "who": "starter",
+   "text": "또 엇갈렸어? 왜 자꾸 엇갈려!",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "shock",
+   "set": "town",
+   "mood": "sunset",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "ecu"
+    }
+   ]
+  },
+  {
+   "who": "midlife",
+   "text": "저놈이 엇갈리게 하는 거야. 그래야 둘 다 일하지.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "midlife",
+   "text": "나도 겨우 나왔어. 안엔, 아기 엄마도 하나 있더라.",
+   "shot": "close",
+   "on": [
+    "midlife"
+   ],
+   "act": "sad",
+   "set": "town",
+   "mood": "night"
+  },
+  {
+   "who": "narrator",
+   "text": "나는 그 문으로 달려가다, 멈췄다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "starter",
+   "cue": [
+    [
+     "run",
+     0
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "길 잃으면, 제자리. 아빠가 그렇게 가르쳤잖아.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "warm",
+   "set": "home",
+   "mood": "flashback",
+   "nobaby": true,
+   "size": {
+    "starter": 0.56
+   },
+   "heads": {
+    "starter": "4살"
+   },
+   "pitch": 1.0,
+   "quiet": true,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "starter"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그래서 문 앞에 서서, 매일 신발을 눌렀다.",
+   "shot": "close",
+   "on": [
+    "starter"
+   ],
+   "act": "idle",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "starter",
+   "shoe": "starter",
+   "rain": true,
+   "heads": {
+    "starter": [
+     "19살",
+     "22살"
+    ]
+   },
+   "cue": [
+    [
+     "squeak",
+     0.3
+    ],
+    [
+     "squeak",
+     0.55
+    ],
+    [
+     "squeak",
+     0.8
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "zoom": 1.25
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "무슨 소리지? 쉬지를 않고 삑삑대네.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true,
+   "cue": [
+    [
+     "squeak_far",
+     0.0
+    ],
+    [
+     "squeak_far",
+     0.1
+    ],
+    [
+     "squeak_far",
+     0.2
+    ],
+    [
+     "squeak_far",
+     0.3
+    ],
+    [
+     "squeak_far",
+     0.4
+    ],
+    [
+     "squeak_far",
+     0.5
+    ],
+    [
+     "squeak_far",
+     0.6
+    ],
+    [
+     "squeak_far",
+     0.7
+    ],
+    [
+     "squeak_far",
+     0.8
+    ],
+    [
+     "squeak_far",
+     0.9
+    ]
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "밖에서 삼 년 누른 소리가, 안에선 하루에 다 들렸다.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "stun",
+   "set": "office",
+   "mood": "evil",
+   "voice_as": "starter",
+   "nobaby": true,
+   "cue": [
+    [
+     "squeak_far",
+     0.0
+    ],
+    [
+     "squeak_far",
+     0.08333333333333333
+    ],
+    [
+     "squeak_far",
+     0.16666666666666666
+    ],
+    [
+     "squeak_far",
+     0.25
+    ],
+    [
+     "squeak_far",
+     0.3333333333333333
+    ],
+    [
+     "squeak_far",
+     0.4166666666666667
+    ],
+    [
+     "squeak_far",
+     0.5
+    ],
+    [
+     "squeak_far",
+     0.5833333333333334
+    ],
+    [
+     "squeak_far",
+     0.6666666666666666
+    ],
+    [
+     "squeak_far",
+     0.75
+    ],
+    [
+     "squeak_far",
+     0.8333333333333334
+    ],
+    [
+     "squeak_far",
+     0.9166666666666666
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "ecu"
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "잠깐. 신발 속에, 뭐가 있었네?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "think",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true,
+   "shoe": "family",
+   "note": "family",
+   "cue": [
+    [
+     "paper",
+     0.5
+    ]
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "아빠는 길 잘 잃으니까, 소리 나는 데로 와.",
+   "shot": "letter",
+   "on": [],
+   "act": "idle",
+   "set": "office",
+   "mood": "flashback",
+   "letter": [
+    "아빠는",
+    "길 잘 잃으니까",
+    "소리 나는",
+    "데로 와",
+    "(뒷장에 계속)"
+   ],
+   "pitch": 1.12,
+   "echo": true,
+   "quiet": true,
+   "hold": 0.6
+  },
+  {
+   "who": "monster",
+   "text": "나가면, 그 큰 집은 도로 내 거야!",
+   "shot": "monster",
+   "on": [
+    "family",
+    "monster"
+   ],
+   "act": "loom",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true
+  },
+  {
+   "who": "family",
+   "text": "가져가요. 그 집엔, 다온이가 없더라고요.",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "nod",
+   "set": "office",
+   "mood": "evil",
+   "nobaby": true,
+   "hold": 0.3,
+   "shoe": "family"
+  },
+  {
+   "who": "starter",
+   "text": "아빠! 여기! 소리 나는 데!",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "run",
+   "set": "town",
+   "mood": "sunset",
+   "nobaby": true,
+   "offscreen": true,
+   "cue": [
+    [
+     "shutter",
+     0
+    ],
+    [
+     "squeak",
+     0.35
+    ],
+    [
+     "squeak",
+     0.6
+    ],
+    [
+     "squeak",
+     0.85
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "우리 딸… 언제 이렇게 컸어.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "sunset",
+   "nobaby": true,
+   "heads": {
+    "family": "39살",
+    "starter": "22살"
+   },
+   "tear": true,
+   "quiet": true,
+   "speed": 0.9,
+   "hold": 0.7,
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "shot": "react",
+     "focus": "family"
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "신발 두 짝, 이제 다 모였다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "warm",
+   "set": "town",
+   "mood": "sunset",
+   "nobaby": true,
+   "shoe": [
+    "family",
+    "starter"
+   ],
+   "quiet": true,
+   "hold": 0.3,
+   "cue": [
+    [
+     "squeak",
+     0.75
+    ]
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "그런데 그때. 닫힌 문 안에서, 또 소리가 났다.",
+   "shot": "pair",
+   "on": [
+    "family",
+    "starter"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "voice_as": "starter",
+   "nobaby": true,
+   "shoe": [
+    "family",
+    "starter"
+   ],
+   "hold": 0.5,
+   "cue": [
+    [
+     "boom",
+     0.1
+    ],
+    [
+     "squeak_far",
+     0.85
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.5,
+     "zoom": 1.2
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "두 짝 다 여기 있는데… 누가 누른 거야?",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "stun",
+   "set": "town",
+   "mood": "night",
+   "nobaby": true,
+   "shoe": "family",
+   "note": "family",
+   "quiet": true,
+   "speed": 0.92,
+   "hold": 1.6,
+   "cue": [
+    [
+     "squeak_far",
+     0.7
+    ],
+    [
+     "squeak_far",
+     0.85
+    ]
+   ],
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.45,
+     "shot": "ecu"
+    },
+    {
+     "at": 0.72,
+     "zoom": 1.3
+    }
+   ]
+  }
+ ],
+ "end": {
+  "who": "narrator",
+  "text": "더 많은 정보는, 내 생에 경제."
+ },
+ "next": "3편에서 계속"
+}
