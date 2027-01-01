@@ -87,7 +87,7 @@ def study(ep):
 
 **제목**
 ```
-{ep['title']} | 은행 면접 D-{ep['day']}
+{ep.get('headline', ep['title'])} | 은행 면접 D-{ep['day']}
 ```
 **설명**
 ```
@@ -101,14 +101,14 @@ def study(ep):
 ```
 **고정 댓글**
 ```
-{ep['ask']} 다음 단어는 {ep['next'].split(': ')[-1]}예요.
+{ep['ask']} 다음 단어는 {(w := ep['next'].split(': ')[-1])}{'이에요' if (ord(w[-1]) - 0xAC00) % 28 else '예요'}.
 ```
 
 ## 인스타그램 릴스
 
 **본문**
 ```
-{ep['title']}
+{ep.get('headline', ep['title'])}
 
 {body}
 

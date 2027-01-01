@@ -104,7 +104,7 @@ def check_study(ep):
     if len({l.get("set") for l in lines}) < 2:
         problems.append("무대를 두 곳 이상 쓰세요")
     cards = [str(v) for l in lines for c in [l.get("card") or {}] for v in [c.get("word", ""), c.get("head", ""), c.get("ask", ""), c.get("big", ""), c.get("note", ""), *c.get("rows", [])]]
-    whole = "\n".join([spoken(ep), *cards, *(str(v) for l in lines for v in l.get("heads", {}).values()), *(str(x) for s in ep.get("steps", []) for x in s), ep.get("steps_note", "")])
+    whole = "\n".join([spoken(ep), ep.get("headline", ""), *cards, *(str(v) for l in lines for v in l.get("heads", {}).values()), *(str(x) for s in ep.get("steps", []) for x in s), ep.get("steps_note", "")])
     if bad := unsupported_numbers(whole, " ".join(f.get("text", "") + " " + f.get("checked", "").replace("-", "년 ") for f in facts) + " 3번 3가지"):
         problems.append("근거에 없는 숫자: " + ", ".join(bad))
     for pattern in BANNED + [RIGHTS, HYPE, ADVICE] + (BANNED_PRODUCT if PRODUCT.search(whole) else []):
