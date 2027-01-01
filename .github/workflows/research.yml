@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "search(인기 영상 찾기), watch(영상 직접 보기), audition(목소리 오디션)"
+        description: "search(인기 영상 찾기), instagram(인스타 계정 게시물 목록), watch(영상 직접 보기), audition(목소리 오디션)"
         default: search
       ids:
         description: "watch에서 볼 유튜브 영상 ID (띄어쓰기로 구분)"
@@ -33,6 +33,16 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 -m marketing.company.research_desk research.json "$TOPIC"
       - run: gh release upload shorts research.json --clobber  # 주인만 보는 초안 보관함
+  instagram:
+    if: inputs.job == 'instagram'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: python3 -m marketing.company.instagram_desk instagram.json "$TOPIC"
+      - run: gh release upload shorts instagram.json --clobber  # 주인만 보는 초안 보관함
   watch:
     if: inputs.job == 'watch'
     runs-on: ubuntu-latest

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LIGHT, filmFace, filmMonster, filmSky, hairdo, makeFilm, texturize } from './film.js';
 import { cinemaText, makeCinema } from './cinema.js';
+import { arm, flow, gait, joints, loosen, rest, shot } from './motion.js';
 
 const W = 1080, H = 1920, INK = '#1b1941', GOLD = '#ffd338', RED = '#e0402c';
 const out = document.getElementById('out'); out.width = W; out.height = H;
@@ -112,9 +113,9 @@ function face(kind, eyes, mouth, brow) {
 }
 function person(id, d) {
   const g = new THREE.Group(), p = { id, g }, body = p.body = new THREE.Group(); g.add(body);
-  p.legs = [-1, 1].map(s => { const l = new THREE.Group(); l.position.set(s * .27, .66, 0); box(.46, .62, .5, d.legs, 0, -.3, 0, l, L); box(.52, .2, .7, d.shoes ?? '#fff', 0, -.56, .08, l, L); body.add(l); return l; });
+  p.legs = [-1, 1].map(s => { const l = new THREE.Group(); l.position.set(s * .27, .66, 0); box(.46, .42, .5, d.legs, 0, -.13, 0, l, L); const shin = new THREE.Group(), foot = new THREE.Group(); shin.position.y = -.3; l.add(shin); box(.43, .36, .46, d.legs, 0, -.1, 0, shin, L); foot.position.y = -.24; shin.add(foot); box(.52, .2, .7, d.shoes ?? '#fff', 0, -.02, .08, foot, L); l.shin = shin; l.foot = foot; body.add(l); return l; }); p.shins = p.legs.map(l => l.shin); p.feet = p.legs.map(l => l.foot);
   box(1.12, .98, .7, d.body, 0, 1.1, 0, body, { ...L, r: .16 });
-  p.arms = [-1, 1].map(s => { const a = new THREE.Group(); a.position.set(s * .72, 1.46, 0); box(.34, .64, .42, d.sleeve ?? d.body, 0, -.24, 0, a, { ...L, r: .13 }); box(.32, .28, .38, d.skin, 0, -.66, 0, a, { ...L, r: .12 }); body.add(a); return a; });
+  p.arms = [-1, 1].map(s => { const a = new THREE.Group(); a.position.set(s * .72, 1.46, 0); box(.34, .46, .42, d.sleeve ?? d.body, 0, -.13, 0, a, { ...L, r: .13 }); const f = a.fore = new THREE.Group(), w = a.hand = new THREE.Group(); f.position.y = -.28; a.add(f); box(.33, .4, .4, d.sleeve ?? d.body, 0, -.1, 0, f, { ...L, r: .13 }); w.position.y = -.27; f.add(w); box(.32, .28, .36, d.skin, 0, -.11, 0, w, { ...L, r: .12 }); box(.13, .2, .15, d.skin, s * -.16, -.08, .13, w, { ...L, r: .05 }); body.add(a); return a; }); p.fore = p.arms.map(a => a.fore); p.hands = p.arms.map(a => a.hand); loosen(p);
   const h = p.head = new THREE.Group(); h.position.y = 1.58; body.add(h); const hair = d.hair;
   box(1.52, 1.34, 1.28, d.skin, 0, .68, 0, h, { ...L, r: .24 }); for (const s of [-1, 1]) box(.16, .34, .3, d.skin, s * .8, .6, .02, h, { ...L, r: .08 });
   p.face = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ transparent: true })); p.face.position.set(0, .6, .662); h.add(p.face);
@@ -213,7 +214,7 @@ function shootFilm(line, mood, t, place) { // 영화 화면으로 찍는다: 빛
   blades.forEach(b => { if (b.isLight) b.intensity = dark ? 13 : mood === 'sunset' ? 9 : 0; }); for (const [c, day, night] of [['#ffe9b0', .6, 3], ['#fff3b8', .15, 3], ['#7ecbf2', 0, .85]]) { const m = mats[c]; if (!m) continue; m.emissive.set(c === '#7ecbf2' ? '#ff9f45' : '#ffc872'); m.emissiveIntensity = dark ? night : mood === 'sunset' ? night * .4 : day; if (c === '#7ecbf2') m.color.set(dark ? '#5a3a20' : '#6b9db8'); }
   scene.background = filmSky(mood, t, inside); scene.fog ??= new THREE.Fog('#fff', 20, 75); scene.fog.color.set({ day: '#c9dfe8', evil: '#4a2140', night: '#1c2c55', sunset: '#e7a17a', flashback: '#f0dcb0', dread: '#16282f', hall: '#17120c', cellar: '#0a1113', chase: '#1c0a0a' }[mood]); if (CIN) { scene.fog.near = mood === 'dread' ? 12 : 14; scene.fog.far = mood === 'dread' ? 46 : 40; }
   const hero = actors[line.focus ?? (actors[line.who]?.g.visible ? line.who : line.on.find(x => actors[x]?.g.visible))]; let focus = cam.position.length(); if (hero) { hero.g.updateWorldMatrix(true, true); hero.face.getWorldPosition(heart); focus = cam.position.distanceTo(heart); }
-  const tight = ['ecu', 'react', 'over', 'close'].includes(line.shot); FILM.render(mood, line.depth ?? focus, line.range ?? (tight ? 3.2 : 9), line.bokeh ?? (line.shot === 'giant' ? 1 : tight ? 4.5 : 2.4));
+  Object.values(actors).forEach(joints); const tight = ['ecu', 'react', 'over', 'close'].includes(line.shot); FILM.render(mood, line.depth ?? focus, line.range ?? (tight ? 3.2 : 9), line.bokeh ?? (line.shot === 'giant' ? 1 : tight ? 4.5 : 2.4));
 }
 
 async function setupCinema() {
@@ -231,54 +232,61 @@ window.setup = async (episode, castData, times) => {
 };
 
 // 연기팀: 아무도 굳어 있지 않게 한다. 말에 힘이 들어가는 순간(beats) 몸이 먼저 웅크렸다 펴지고, 손짓은 툭 바뀐 뒤 머문다.
-let NOW = null;
-const HANDS = [[-.9, .2, -.1, -.12], [-1.45, .55, -.35, -.2], [-.5, .15, -1.05, -.3], [-1.2, .1, -1.2, -.1], [-.25, .3, -.2, -.3]], spring = x => x <= 0 ? 0 : 1 - Math.exp(-x * 11) * Math.cos(x * 19);
+let NOW = null, BEFORE = null;
+const HANDS = [[-.3, .28, 1.25, -.3, .28, 1.2], [-.7, .3, 1.35, -.1, .14, .5], [-.35, -.3, 1.6, -.1, .16, .35], [-.15, .16, .55, -.6, .28, 1.4], [-.2, .2, .9, -.2, .22, .95]], spring = x => x <= 0 ? 0 : 1 - Math.exp(-x * 11) * Math.cos(x * 19);
 function alive(p, line, t, i, speaker, talking) {
   const { g, body, arms, head } = p, mon = p.id === 'monster', beats = (NOW?.beats ?? []).map(b => b + (NOW?.lead ?? 0)), n = beats.filter(b => b <= t).length, last = n ? t - beats[n - 1] : 9, next = n < beats.length ? beats[n] - t : 9, acts = line.act;
   if (speaker && talking) {
     const hit = Math.exp(-last * 9) * Math.cos(last * 24), wind = next < .1 ? (1 - next / .1) : 0; body.scale.y *= 1 + hit * .055 - wind * .04; body.scale.x *= 1 - hit * .03 + wind * .025; head.rotation.x += hit * -.09 + wind * .06; head.rotation.z += (n % 2 ? 1 : -1) * .05 * spring(last);
-    if (['idle', 'talk'].includes(acts) && !mon) { const a = HANDS[(n + i) % HANDS.length], b = HANDS[(n + i + 4) % HANDS.length], k = spring(last), m = j => b[j] + (a[j] - b[j]) * k; arms[1].rotation.set(m(0), 0, m(1)); arms[0].rotation.set(m(2), 0, m(3)); }
+    if (['idle', 'talk'].includes(acts) && !mon) { const a = HANDS[(n + i) % HANDS.length], b = HANDS[(n + i + 4) % HANDS.length], k = spring(last), m = j => b[j] + (a[j] - b[j]) * k; arm(p, 1, m(0), m(1), m(2)); arm(p, 0, m(3), m(4), m(5)); p.duck += Math.max(0, hit) * .035; body.rotation.y += (n % 2 ? 1 : -1) * .07 * k; head.rotation.y -= (n % 2 ? 1 : -1) * .04 * k; }
   } else if (!mon) { const nod = Math.sin(clamp((t - (NOW ? NOW.lead + NOW.voice * .6 : 1)) / .3) * Math.PI); if (!speaker && !['stun', 'shock', 'run'].includes(acts)) head.rotation.x += nod * .09; head.rotation.y += Math.sin(t * .9 + i * 2) * .05; }
   if (['jump', 'point', 'shock', 'stun'].includes(acts) && speaker && t < .5) { const k = t < .09 ? -t / .09 * .1 : .1 * Math.exp(-(t - .09) * 9) * Math.cos((t - .09) * 26); g.scale.y *= 1 + k; g.scale.x *= 1 - k * .5; g.scale.z *= 1 - k * .5; }
 }
 // 연기: 대사마다 정한 동작(act)과 듣는 사람의 반응
 function pose(p, line, t, dur, i, voiceEnd) {
+  p.done = p.kneel = false; if (!p.fore) return act0(p, line, t, dur, i, voiceEnd); let from = null; const was = NOW && BEFORE?.line !== line && BEFORE;
+  if (t < .5 && was && was.line.on?.includes(p.id) && !CIN) { const now = NOW; NOW = was.time; act0(p, was.line, was.time.dur - .02, was.time.dur, Math.max(0, was.line.on.indexOf(p.id)), was.time.lead + was.time.voice); from = shot(p); NOW = now; }
+  flow(p, x => act0(p, line, x, dur, i, voiceEnd), t, from);
+}
+function act0(p, line, t, dur, i, voiceEnd) {
   const { g, body, arms, legs, head } = p, mon = p.id === 'monster', w = t * 4.6 + i * 1.7, act = line.act, speaker = line.who === p.id, me = speaker || (act === 'run' && line.who === 'narrator' && i === 0), talking = speaker && t > .1 && t < voiceEnd;
-  g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); body.rotation.set(0, 0, 0); body.position.set(0, 0, 0); head.rotation.set(0, 0, 0); if (!mon) head.scale.setScalar(1);
+  g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); if (!mon) { head.position.y = 1.58; arms.forEach(a => a.position.y = 1.46); } body.rotation.set(0, 0, 0); body.position.set(0, 0, 0); head.rotation.set(0, 0, 0); if (!mon) head.scale.setScalar(1);
   arms.forEach((a, k) => a.rotation.set(Math.sin(w + k * 3) * .08, 0, (k ? 1 : -1) * .1)); legs.forEach(l => l.rotation.set(0, 0, 0)); const br = Math.sin(w) * .014; body.scale.set(1 - br, 1 + br, 1 - br);
+  if (!mon) { loosen(p); if (!['run', 'jump'].includes(act)) rest(p, t, i); }
   let eyes = (t + i * .9 + .5) % 2.9 < .11 ? 'blink' : 'open', mouth = 0, brow = 'flat';
-  const both = (x, z) => arms.forEach((a, k) => a.rotation.set(x, 0, (k ? 1 : -1) * z));
+  const both = (x, z, e = null, f = 0) => arms.forEach((a, k) => mon ? a.rotation.set(x, 0, (k ? 1 : -1) * z) : arm(p, k, x, z, e, f));
   if (mon) {
     mouth = FILM ? 0 : 3; brow = 'mad'; arms.forEach((a, k) => a.rotation.set(-.45 + Math.sin(t * 5 + k) * .25, 0, (k ? 1 : -1) * .4));
     if (act === 'drop') { const k = clamp(t / .42); g.position.y = 13 * (1 - k * k); if (k === 1) { const s = Math.exp(-(t - .42) * 6) * Math.cos((t - .42) * 20) * .3; g.scale.set(1 + s, 1 - s, 1 + s); } }
     if (act === 'loom') { g.scale.setScalar(1 + ease(t / dur) * .14); g.rotation.x = .1; } if (act === 'cry') { mouth = 4; brow = 'sad'; g.scale.setScalar(1 - ease(t / dur) * .35); }
   } else if (me) {
-    if (act === 'shock') { eyes = 'wide'; brow = 'up'; g.position.y = Math.sin(clamp(t / .35) * Math.PI) * .7; both(0, 2.4 + Math.sin(t * 30) * .08); body.position.x = Math.sin(t * 55) * .02; }
-    if (act === 'jump') { const j = Math.abs(Math.sin(t * 6)); g.position.y = j * .9; body.scale.y *= .9 + j * .14; both(0, 2.6 + Math.sin(t * 12) * .25); eyes = 'happy'; brow = 'up'; }
-    if (act === 'shake') { head.rotation.y = Math.sin(t * 8) * .38 * Math.exp(-t * .7); arms[1].rotation.set(-1.5, 0, Math.sin(t * 8) * .45); eyes = 'flat'; }
-    if (act === 'think') { arms[1].rotation.set(-2.2, 0, -.5); arms[0].rotation.set(-1, 0, .7); head.rotation.z = .13; head.rotation.x = -.06; brow = 'up'; }
-    if (act === 'shrug') { both(-.6, 1 + Math.sin(t * 5) * .15); head.rotation.z = .16; brow = 'sad'; }
-    if (act === 'nod') { head.rotation.x = Math.sin(t * 6) * .13; arms[0].rotation.set(-1.1 + Math.sin(t * 5) * .2, 0, -.2); eyes = 'happy'; }
-    if (act === 'point') { arms[1].rotation.set(-1.75 + Math.sin(t * 9) * .1, 0, .25); body.rotation.y = -.15; brow = 'up'; head.rotation.x = Math.sin(t * 9) * .05; }
-    if (act === 'run') { legs.forEach((l, k) => l.rotation.x = Math.sin(t * 17 + k * Math.PI)); arms.forEach((a, k) => a.rotation.x = Math.sin(t * 17 + k * Math.PI + Math.PI) * 1.2); g.position.y = Math.abs(Math.sin(t * 17)) * .15; body.rotation.x = .14; }
-    if (['idle', 'talk'].includes(act)) { arms[1].rotation.set(-.9 + Math.sin(t * 7) * .35, 0, .2); head.rotation.x = Math.sin(t * 11) * .045; }
+    if (act === 'shock') { eyes = 'wide'; brow = 'up'; const up = Math.sin(clamp((t - .07) / .33) * Math.PI); g.position.y = up * .6; p.duck = Math.max(0, 1 - Math.abs(t - .04) / .07) * .2 + Math.exp(-Math.max(0, t - .42) * 9) * (t > .4 ? .18 : 0); p.knee = [up * .9, up * .6]; both(0, 1.75 + Math.sin(t * 30) * .05, .2, .65); body.position.x = Math.sin(t * 55) * .02; }
+    if (act === 'jump') { const j = Math.abs(Math.sin(t * 6)); g.position.y = j * .9; body.scale.y *= .95 + j * .07; p.duck = clamp(.3 - j) * .75; p.knee = [clamp(j - .3) * 1.5, clamp(j - .3) * 1.1]; both(0, 1.5 + j * .6, .2, .5 + Math.sin(t * 12) * .2); eyes = 'happy'; brow = 'up'; }
+    if (act === 'shake') { head.rotation.y = Math.sin(t * 8) * .38 * Math.exp(-t * .7); arm(p, 1, -.75, .15, .95, Math.sin(t * 8) * .5); body.rotation.y = Math.sin(t * 8 - .5) * .07 * Math.exp(-t * .7); eyes = 'flat'; }
+    if (act === 'think') { arm(p, 1, -.75, -.42, 1.3); arm(p, 0, -.5, -.5, 1.15); head.rotation.z = .1 + Math.sin(t * 1.3) * .03; body.rotation.z += .03; head.rotation.x = -.06; brow = 'up'; }
+    if (act === 'shrug') { const s = Math.sin(clamp(t / .7) * Math.PI); both(-.3, .5 + s * .15, 1.3, .35); arms.forEach(a => a.position.y = 1.46 + s * .09); head.rotation.z = .14; head.position.y = 1.58 - s * .05; brow = 'sad'; }
+    if (act === 'nod') { head.rotation.x = Math.sin(t * 6) * .13; arm(p, 0, -.45, .15, 1.25 + Math.sin(t * 6) * .2); body.rotation.x = .03 + Math.sin(t * 6) * .025; eyes = 'happy'; }
+    if (act === 'point') { const w = clamp(t / .16), jab = Math.sin(t * 9) * .1; arm(p, 1, w < 1 ? .35 : -1.5 + jab, .2, w < 1 ? 1.6 : .08 - jab); arm(p, 0, .15, .2, .9); body.rotation.y = w < 1 ? .18 : -.16; body.rotation.x = .05; brow = 'up'; head.rotation.x = Math.sin(t * 9) * .05; }
+    if (act === 'run') { gait(p, t * 14.5, { step: .85, lift: 1.5, swing: 1, bend: 1.35, lean: .17, hop: .12 }); }
+    if (['idle', 'talk'].includes(act)) { arm(p, 1, -.35 + Math.sin(t * 3) * .1, .2, 1.1); head.rotation.x = Math.sin(t * 5) * .03; }
   } else if (act !== 'wave') { // 듣는 사람
     const scared = line.calm !== p.id && line.on.includes('monster') && (act !== 'drop' || t > .4);
-    if (scared) { eyes = 'wide'; brow = 'sad'; mouth = act === 'drop' ? 2 : 4; body.rotation.x = -.12; body.position.x = Math.sin(t * 46) * .022; if (act === 'drop') { g.position.y = Math.sin(clamp((t - .42) / .35) * Math.PI) * .7; both(0, 2.3); } else both(-1.3, -.25); }
+    if (scared) { eyes = 'wide'; brow = 'sad'; mouth = act === 'drop' ? 2 : 4; body.rotation.x = -.12; body.position.x = Math.sin(t * 46) * .022; if (act === 'drop') { const up = Math.sin(clamp((t - .42) / .35) * Math.PI); g.position.y = up * .6; p.knee = [up, up * .7]; both(0, 1.7, .2, .6); } else { both(-.6, -.2, 1.25); p.knee = [.25, .25].map((v, k) => v + Math.sin(t * 40 + k * 2) * .07); p.duck = .05; } }
     else if (act === 'shake') { eyes = 'open'; brow = 'sad'; mouth = t > .5 ? 4 : 0; } else if (act === 'jump') { eyes = 'flat'; mouth = 5; } else head.rotation.y = (i ? -1 : 1) * .12;
   }
+  if (!mon && line.who && !me && act !== 'wave') body.rotation.x += .035; // 듣는 쪽으로 살짝 기운다
   if (act === 'look') { g.rotation.y = Math.PI + (i ? -.3 : .3); head.rotation.x = -.12; }
-  if (act === 'wave') { arms[1].rotation.set(0, 0, 2.6 + Math.sin(t * 9 + i) * .35); eyes = 'happy'; mouth = 3; brow = 'up'; g.position.y = Math.abs(Math.sin(t * 4.5 + i * .8)) * .2; }
+  if (act === 'wave') { arm(p, 1, 0, 1.95, .1, .55 + Math.sin(t * 9 + i) * .5); arm(p, 0, -.1, .2, .5); eyes = 'happy'; mouth = 3; brow = 'up'; const b = Math.sin(t * 4.5 + i * .8); g.position.y = Math.max(0, b) * .14; p.duck = Math.max(0, -b) * .07; }
   const hush = muteStart(line, voiceEnd); if (line.mute?.who === p.id && t > hush && t < hush + 1) { mouth = [2, 1, 2, 0][Math.floor((t - hush) * 9) % 4]; eyes = act === 'warm' ? 'happy' : 'open'; brow = act === 'warm' ? 'mad' : 'sad'; }
   else if (talking && FILM && NOW?.mouth && !mon) mouth = +(NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0);
   else if (talking && FILM && NOW?.mouth) mouth = { 0: 0, 1: 1, 2: 3, 6: 6, 7: 7 }[NOW.mouth[Math.floor((t - NOW.lead) * 24)] ?? 0];
   else if (talking) { const m = Math.floor(t * 10 + i); mouth = [1, 2, mon || eyes === 'happy' ? 3 : 1, 2, 0][m % 5]; }
   else if (me && !mon) mouth = act === 'shock' ? 2 : ['jump', 'nod', 'run', 'point'].includes(act) ? 3 : 0;
-  if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .16; both(0, .06); }
-  if (!mon && act === 'stun') { eyes = 'wide'; brow = 'up'; if (!talking) mouth = 1; both(-.35, .15); } // 숨이 멎은 얼굴
+  if (!mon && act === 'sad') { eyes = me ? 'blink' : 'open'; brow = 'sad'; if (!talking || mouth === 0) mouth = 4; head.rotation.x = .17 + Math.sin(t * 1.4) * .02; body.rotation.x = .09; both(-.08, .04, .15); }
+  if (!mon && act === 'stun') { eyes = 'wide'; brow = 'up'; if (!talking) mouth = 1; both(-.15, .16, .7); body.rotation.x = -.05; } // 숨이 멎은 얼굴
   if (!mon && ['night', 'evil'].includes(line.mood) && mouth === 0 && !talking && eyes !== 'happy') mouth = 5; // 심각한 밤에는 웃지 않는다
   if (!mon && act === 'run' && !speaker && ['night', 'evil'].includes(line.mood)) { eyes = 'wide'; brow = 'sad'; mouth = 4; } // 급하게 뛰는 얼굴
-  if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; arms[1].rotation.set(-1.2, 0, -.35); }
+  if (!mon && act === 'warm') { eyes = 'happy'; if (!talking) mouth = 0; head.rotation.z = Math.sin(t * 1.6 + i) * .06; if (mon) arms[1].rotation.set(-1.2, 0, -.35); else arm(p, 1, -.5, -.38, 1.55); }
   if (mon && line.shot === 'giant') { if (!FILM) mouth = 3; both(-.3, .5); }
   p.face.material.map = faceOf(p, eyes, mouth, brow); p.face.material.needsUpdate = true;
   if (talking && mouth === 0 && !mon && (act === 'stun' || ['night', 'evil'].includes(line.mood))) mouth = 5;
@@ -336,8 +344,8 @@ function props(line, idx, t, dur, voiceEnd) {
   if (line.box) { chest.visible = true; gold.visible = false; glow.intensity = 0; lid.rotation.x = 0; chest.scale.setScalar(line.shot === 'monster' ? .52 : .62); chest.position.set(line.shot === 'monster' ? -.35 : 0, 0, line.shot === 'monster' ? 2.5 : 2.1); chest.rotation.y = -.15; } else chest.scale.setScalar(1);
   photos.forEach((m, i) => { m.visible = !!line.photos; const k = ease((t - .45 - i * .13) / .9); m.position.set((i % 3 - 1) * 1.12 * k, 1.1 + k * (i < 3 ? 1.3 : 2.6) + Math.sin(t * 1.6 + i) * .06, 1.4 + k * .5); m.rotation.set(0, (1 - k) * 5, (rnd(i + 2) - .5) * .4); m.scale.setScalar(Math.max(.001, k * .8)); });
   const u = line.umbrella, a = u && actors[u.who]; umbrella.visible = !!a && a.g.visible && !(u.gone && t > dur * CHANGE);
-  if (umbrella.visible) { const right = u.who === line.on[0] ? 1 : -1; /* 두 사람 사이에 든다 */ opened.visible = !!u.open; closed.visible = !u.open; umbrella.position.set(a.g.position.x + right * (u.open ? .78 : .98), a.g.position.y + (u.open ? 1.75 : 1.15), a.g.position.z + .55); umbrella.rotation.set(0, 0, u.open ? 0 : -.25 * right); a.arms[right > 0 ? 1 : 0].rotation.set(-1.15, 0, .25 * right); }
-  [shoe, shoe2].forEach((o, k) => { const id = [line.shoe].flat()[k], h = id && actors[id]; o.visible = !!h && h.g.visible; if (!o.visible) return; const z = h.g.scale.x, side = id === line.on[0] ? 1 : -1; h.arms[side > 0 ? 1 : 0].rotation.set(-1.25, 0, -.2 * side); o.position.set(h.g.position.x + side * .72 * z, h.g.position.y + 1.05 * z, h.g.position.z + 1.05 * z); o.rotation.set(.12, -1.15 * side, 0); const q = Math.max(0, ...(line.cue ?? []).filter(c => /squeak|puff/.test(c[0])).map(c => { const d = t - c[1] * dur; return d > 0 && d < .24 ? Math.sin(d / .24 * Math.PI) : 0; })); o.scale.set(1 + q * .15, 1 - q * .4, 1 + q * .1); });
+  if (umbrella.visible) { const right = u.who === line.on[0] ? 1 : -1; /* 두 사람 사이에 든다 */ opened.visible = !!u.open; closed.visible = !u.open; umbrella.position.set(a.g.position.x + right * (u.open ? .78 : .98), a.g.position.y + (u.open ? 1.75 : 1.15), a.g.position.z + .55); umbrella.rotation.set(0, 0, u.open ? 0 : -.25 * right); arm(a, right > 0 ? 1 : 0, -.35, .12, 1.15); }
+  [shoe, shoe2].forEach((o, k) => { const id = [line.shoe].flat()[k], h = id && actors[id]; o.visible = !!h && h.g.visible; if (!o.visible) return; const z = h.g.scale.x, side = id === line.on[0] ? 1 : -1; arm(h, side > 0 ? 1 : 0, -.4, -.05, 1); o.position.set(h.g.position.x + side * .72 * z, h.g.position.y + 1.05 * z, h.g.position.z + .88 * z); o.rotation.set(.12, -1.15 * side, 0); const q = Math.max(0, ...(line.cue ?? []).filter(c => /squeak|puff/.test(c[0])).map(c => { const d = t - c[1] * dur; return d > 0 && d < .24 ? Math.sin(d / .24 * Math.PI) : 0; })); o.scale.set(1 + q * .15, 1 - q * .4, 1 + q * .1); });
   rope.visible = !!line.rope; if (line.rope) { const [a, b] = line.rope.map(id => actors[id].g.position), dx = b.x - a.x - .45 * Math.sign(b.x - a.x), y0 = a.y + 1.0, dy = b.y + .25 - y0, z = Math.max(a.z, b.z) + .4; rope.position.set(a.x + .45 * Math.sign(b.x - a.x) + dx / 2, y0 + dy / 2, z); rope.scale.y = Math.hypot(dx, dy); rope.rotation.z = Math.atan2(-dx, dy); }
   const dry = line.shot === 'dry'; wet.visible = dry; drops.forEach((d, i) => { d.visible = !!line.rain; if (!line.rain) return; const q = (t * (1.25 + rnd(i) * .5) + rnd(i + 40)) % 1, x = (rnd(i + 9) - .5) * 11, z = (rnd(i + 20) - .5) * 11 + 1; d.position.set(x, 8.6 - q * 8.6, z); if ((dry && Math.hypot(x, z - 1.6) < 1.75) || (u?.open && umbrella.visible && Math.hypot(x - umbrella.position.x, z - umbrella.position.z) < 1.95 && d.position.y < 4.2)) d.visible = false; });
   if (line.lurk) { const a = actors[line.lurk]; a.g.visible = true; pose(a, { act: 'idle', on: [], who: '' }, t, dur, 1, 0); a.g.position.set(line.act === 'run' ? -1.35 : 1.7, 0, -4.6); a.g.rotation.y = line.act === 'run' ? .3 : -.3; } // 멀리서 지켜보는 사람
@@ -369,7 +377,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst && !line.sky);
   const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
   if (!FILM) burst ? rays(t) : sky(mood, global, inside);
-  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = !(line.ghost?.includes(id) || (line.reveal === id && t < revealAt(line, dur, voiceEnd))); pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (a.baby) a.baby.visible = !line.nobaby; if (line.rise?.[id] !== undefined || line.sky) { const h = line.rise?.[id] ?? 0, k = ease((t / dur - .15) / .6); a.g.position.y += (Array.isArray(h) ? h[0] + (h[1] - h[0]) * k : h) + Math.sin(global * 1.7 + i) * .07; a.legs?.forEach((l, n) => l.rotation.x = Math.sin(global * 2.3 + n * 2.4) * .28); } if (line.kneel === id) { a.legs.forEach(l => { l.rotation.x = 1.35; l.position.z = -.1; }); a.g.position.y = -.62 * ease((t - .2) / .8); } };
+  const put = (id, x, z, ry = 0, s = 1) => { const a = actors[id], i = Math.max(0, on.indexOf(id)); a.g.visible = !(line.ghost?.includes(id) || (line.reveal === id && t < revealAt(line, dur, voiceEnd))); pose(a, line, t, dur, i, voiceEnd); a.g.position.x += x; a.g.position.z = z; a.g.rotation.y += ry; a.g.scale.multiplyScalar(s * sizeOf(line, id, t, dur)); if (a.baby) a.baby.visible = !line.nobaby; if (line.rise?.[id] !== undefined || line.sky) { const h = line.rise?.[id] ?? 0, k = ease((t / dur - .15) / .6); a.g.position.y += (Array.isArray(h) ? h[0] + (h[1] - h[0]) * k : h) + Math.sin(global * 1.7 + i) * .07; a.legs?.forEach((l, n) => { l.rotation.x = -.15 + Math.sin(global * 2.3 + n * 2.4) * .28; if (a.knee) a.knee[n] = .5 + Math.sin(global * 2.3 + n * 2.4 - .9) * .35; }); a.air = 1; } if (line.kneel === id) { const k = ease((t - .2) / .8); a.kneel = true; a.duck = 0; a.legs.forEach((l, n) => { l.rotation.x = -.12 * k; a.knee[n] = 1.62 * k; }); a.body.rotation.x += .1 * k; a.g.position.y = -.26 * k; } };
   const small = Math.min(1, ...on.map(id => sizeOf(line, id, t, dur))), low = (1 - small) * .75; // 작아진 인물이 자막에 가리지 않게 카메라를 낮춘다
   const push = ease((line.ct ?? t) / (line.cdur ?? dur)), drift = (line.ct ?? t) / (line.cdur ?? dur) - .5, side = idx % 2 ? 1 : -1;
   if (line.shot === 'chest') { chest.visible = true; chest.position.set(0, 0, .6); chest.rotation.y = -.28 + drift * .3; const open = line.open ? ease((t - .25) / .6) : 0; lid.rotation.x = -open * 1.9; gold.visible = !!line.open && !line.empty; glow.intensity = line.empty ? 0 : open * (line.mood === 'flashback' ? 7 : 12) + (line.open ? 0 : 5 + Math.sin(t * 4) * 2); on.forEach((id, i) => put(id, i ? 1.5 : -1.5, -1.5, i ? -.3 : .3, .95)); look(drift * 1.6, 3.6 - push * .5, (on.length ? 15.6 : 12.6) - push * 2.2, 0, on.length ? 2 : 1.2, 0); }
@@ -384,7 +392,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'giant') { put('monster', 0, -17, 0, 4.6); actors.monster.g.position.y = -15 + ease(t / (dur * .7)) * 14.5; on.filter(x => x !== 'monster').forEach((id, i, a) => { put(id, (i - (a.length - 1) / 2) * 1.6, 2.4, Math.PI, .72); }); look(drift * .8, 1.1, 14.6 - push * .8, 0, 4.4, -4, t < dur * .7 ? .05 : 0, t); }
   else if (line.shot === 'table') { const n = line.bowls ?? 1, feast = !!line.spoons; table.visible = true; table.position.set(0, 0, 2.6); bowls.forEach((b, i) => { b.visible = i < n; const k = n > 1 ? pop((t - .15 - i * .16) / .25) : 1; b.scale.setScalar(Math.max(.001, k * (n > 1 ? .8 : feast ? 1.05 : 1.45))); b.position.set((i - (n - 1) / 2) * .98 + (line.slide ? -1 + 1.9 * ease((t - .9) / 1.3) : 0), 1.16, 0); }); spoons.forEach((s, i) => { s.visible = feast; const a = pop((t - .3 - i * .22) / .25); s.position.set((i - 2) * .17, 1.55 + (1 - a) * 1.6, .05); s.rotation.z = -(i - 2) * .3; s.scale.setScalar(Math.max(.001, clamp(a) * .72)); }); steam.forEach((s, i) => { const q = (t * .5 + i / 9) % 1; s.position.set((i % 3 - 1) * .35 * (n > 1 ? 4 : 1) + Math.sin(q * 5 + i) * .12 + (line.slide ? bowls[0].position.x : 0), 1.9 + q * 1.5, 0); s.material.opacity = (FILM ? .035 : .32) * (1 - q); s.scale.setScalar((FILM ? 1.1 : .7) + q); });
     const many = on.length > 3; on.forEach((id, i) => { const k = i - (on.length - 1) / 2, back = many && i % 2; put(id, k * (many ? (back ? 1.3 : 1.12) : on.length === 3 ? 1.5 : 1.95), back ? -.9 : .7, -k * .1); if (back) actors[id].g.position.y += 1.25; else if (many) actors[id].g.position.y += .35; }); look(drift * 1.1 * side, many ? 5.2 : 3.3, (many ? 20 : 14.6) - push * 1.6, 0, many ? 2.5 : 2.2, 0); }
-  else if (line.shot === 'search') { on.forEach((id, i) => { put(id, (i ? 1.15 : -1.15) + Math.sin(t * 1.4 + i) * .35, i ? .2 : 1.2, Math.sin(t * 1.4 + i * 2) * .7, .95); actors[id].arms[1].rotation.set(-1.5, 0, 0); }); torch.intensity = (FILM ? .22 : 1) * 48; torch.position.set(Math.sin(t * 1.4) * .4, 3.2, 6.5); torch.target.position.set(Math.sin(t * 1.9) * 2.6, 2 + Math.cos(t * 1.3) * .6, -2); look(drift * 1.6 * side, 2.6, 13.2 - push * 1.3, 0, 2.1, 0); }
+  else if (line.shot === 'search') { on.forEach((id, i) => { put(id, (i ? 1.15 : -1.15) + Math.sin(t * 1.4 + i) * .35, i ? .2 : 1.2, Math.sin(t * 1.4 + i * 2) * .7, .95); arm(actors[id], 1, -.9, .05, .6); }); torch.intensity = (FILM ? .22 : 1) * 48; torch.position.set(Math.sin(t * 1.4) * .4, 3.2, 6.5); torch.target.position.set(Math.sin(t * 1.9) * 2.6, 2 + Math.cos(t * 1.3) * .6, -2); look(drift * 1.6 * side, 2.6, 13.2 - push * 1.3, 0, 2.1, 0); }
   else if (line.shot === 'wide') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2, back = i % 2; put(id, k * (n > 3 ? (back ? 1.3 : 1.12) : 1.9), n > 3 && back ? -1 : 1.7, -k * .06); if (n > 3 && back) actors[id].g.position.y += 1.05; }); if (n > 3) riser.visible = true; look(drift * 1 * side, 3.7, 20.4 - push * 1.6, 0, 2.6, 0); }
   else if (line.shot === 'monster') { const hero = on.find(x => x !== 'monster'); put('monster', .85, -1.3, -.14, 1.2); if (hero) put(hero, -1.35, 2.1, line.act === 'drop' ? .2 : .5, .8); const hit = line.act === 'drop' && t > .42 ? Math.exp(-(t - .42) * 5) * .4 : 0; look(-.7 + drift * .6, 1.75, 13.2 - push * 1.1, .12, 2.45, 0, hit, t); }
   else if (line.shot === 'board') { board.position.set(0, 0, -1.6); on.slice(0, 2).forEach((id, i) => put(id, i ? 1.2 : -1.2, 2.3, 0, .74)); look(drift * .9 * side, 2.6, 16.4 - push * 1.4, 0, 2.7, 0); }
@@ -470,7 +478,7 @@ function endCard(t, dur, global) {
   center(); ctx.font = '32px Jua'; outlined(ep.source ? `출처: ${ep.source.org} ${ep.source.date.replaceAll('-', '.')} 발표 (${ep.source.license})` : ep.disclaimer, W / 2, 1470, '#fff', 9); outlined('AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요.', W / 2, 1520, '#fff', 9);
 }
 window.draw = t => {
-  let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time;
+  let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time; BEFORE = i && ep.lines[i - 1] ? { line: ep.lines[i - 1], time: timing[i - 1] } : null;
   if (i >= ep.lines.length) return CIN ? TXT.end(ep, local) : endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
   drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur, ep.lang); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
@@ -493,7 +501,7 @@ window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(�
   const banner = kind === 'banner', w = banner ? 2560 : 1024, h = banner ? 1440 : 1024; out.width = w; out.height = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sun.shadow.camera.left = -18; sun.shadow.camera.updateProjectionMatrix();
   drawStage({ who: '', act: 'warm', on: ['starter'], shot: 'burst' }, 0, 1, 3, 9, 0); Object.values(actors).forEach(a => a.g.visible = false);
   const line = { who: '', act: 'warm', on: banner ? ['student', 'midlife', 'starter', 'family', 'senior'] : ['student', 'senior'] };
-  const stand = (id, x, y, z, ry, i) => { const a = actors[id]; pose(a, line, 1, 3, i, 0); a.g.visible = true; a.g.position.set(x, y, z); a.g.rotation.y = ry; };
+  const stand = (id, x, y, z, ry, i) => { const a = actors[id]; pose(a, line, 1, 3, i, 0); a.g.visible = true; a.g.position.set(x, y, z); a.g.rotation.y = ry; joints(a); };
   hemi.color.set('#fff1e0'); hemi.intensity = 1.6; sun.color.set('#ffd9a0'); sun.intensity = 2.6; rim.color.set('#ff9a7a'); rim.intensity = 1.6; ctx.clearRect(0, 0, w, h);
   if (banner) {
     sets.town.visible = riser.visible = true; line.on.forEach((id, i) => { const k = i - 2, back = i % 2; stand(id, k * (back ? 1.3 : 1.12), back ? 1.05 : 0, back ? -1 : 1.2, -k * .06, i); });

@@ -48,7 +48,7 @@ def run(get=youtube, days=90, queries=QUERIES):
     return rows
 
 
-def channel(handle, get=youtube, most=150):
+def channel(handle, get=youtube, most=2000):
     """공개 채널 하나의 영상 목록과 조회수를 본다. 영상은 받지 않는다."""
     c = get("channels", part="snippet,statistics,contentDetails", forHandle=handle, maxResults=1)["items"][0]
     ids, page = [], {}

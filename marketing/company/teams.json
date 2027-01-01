@@ -9,6 +9,7 @@
     {"group": "기획", "name": "조사팀", "job": "잘되는 영상의 까닭을 찾습니다", "members": [
       ["트렌드 조사원", "요즘 뜨는 쇼츠의 제목과 길이 조사", "auto", "company/trend_desk.py"],
       ["흥행 분석가", "유난히 잘된 영상과 채널 하나를 통째로 살피기", "call", "company/research_desk.py"],
+      ["인스타 조사원", "계정 하나의 릴스 목록과 조회수 보기", "wait", "company/instagram_desk.py"],
       ["영상 관람원", "참고 영상을 끝까지 보고 듣기", "call", "company/watch_desk.py"],
       ["성과 분석가", "우리 조회 기록을 다음 대본에 반영", "auto", "company/stats_desk.py"]
     ]},
@@ -36,7 +37,7 @@
     {"group": "제작", "name": "연기팀", "job": "인물을 살아 있게 합니다", "members": [
       ["입모양 담당", "실제 목소리와 모음에 입을 맞추기", "auto", "audio/lips.py"],
       ["표정 담당", "놀람, 울음, 웃음, 눈 깜빡임", "auto", "film.js"],
-      ["동작 담당", "말에 힘이 들어갈 때 몸과 손 움직이기", "auto", "stage.js"]
+      ["동작 담당", "팔꿈치, 무릎, 걸음, 무게 옮기기", "auto", "motion.js"]
     ]},
     {"group": "제작", "name": "특수효과팀", "job": "공기와 날씨를 만듭니다", "members": [
       ["날씨 담당", "비, 젖지 않는 자리, 눈물", "auto", "stage.js"],
