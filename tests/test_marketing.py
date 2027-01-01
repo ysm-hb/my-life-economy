@@ -63,8 +63,24 @@ class Marketing(unittest.TestCase):
 
     def test_daily_queue(self):
         stock = sorted(p.stem for p in (Path(__file__).parent.parent / "marketing/episodes").glob("[0-9][0-9][0-9]-*.json"))
-        self.assertEqual(company.daily(set(stock[:3])), [stock[3]])
-        self.assertTrue(all(c.startswith("know:") for c in company.daily(set(stock))))
+        self.assertEqual(company.daily(set()), ["018-base-rate"])  # 예전 상황극은 저절로 만들지 않는다
+        self.assertEqual(company.daily(set(stock)), [])
+
+    def test_study(self):
+        ep = json.loads((Path(__file__).parent.parent / "marketing/episodes/018-base-rate.json").read_text("utf-8"))
+        self.assertEqual(review_desk.check(ep, ""), [])
+        for change, expect in ((lambda e: e["lines"][0].update(text="이자가 999만 원 늘어요?!"), "근거에 없는 숫자"),
+                               (lambda e: e["lines"][2]["card"].update(rows=["금리는 7.7%", "입니다"]), "근거에 없는 숫자"),
+                               (lambda e: e["lines"][7].update(text="지금 이 적금에 가입하세요."), "쓸 수 없는 표현"),
+                               (lambda e: e["lines"][7].update(text="내년에는 금리가 오를 거예요."), "쓸 수 없는 표현"),
+                               (lambda e: e["facts"][0].update(url=""), "facts"),
+                               (lambda e: [l.pop("card") for l in e["lines"] if l.get("card", {}).get("kind") == "flow"], "빠진 쪽지: flow")):
+            bad = copy.deepcopy(ep)
+            change(bad)
+            self.assertIn(expect, "; ".join(review_desk.check(bad, "")))
+        kit = channel_desks.run(ep)
+        for word in ("은행 면접 D-30", "bok.or.kr", "AI로 만든", "코픽스"):
+            self.assertIn(word, kit)
 
     def test_tidy(self):
         def on(who, shot, people):

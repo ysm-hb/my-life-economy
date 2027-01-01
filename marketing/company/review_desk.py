@@ -58,9 +58,62 @@ def check_cinema(ep):
     return problems
 
 
+CARDS = {"term": (2, 3), "flow": (2, 4), "case": None, "check": (2, 4), "answer": (1, 3)}  # 쪽지 종류와 줄 수
+ADVICE = r"(?:가입|매수|매도|대출받|갈아타)(?:하세요|으세요|세요)|사세요|파세요|오를\s*(?:겁|거예|것)|내릴\s*(?:겁|거예|것)|반드시\s*오|추천(?:해|합|드)"
+
+
+def check_study(ep):
+    """경제뉴스 공부 편: 뜻, 내게 오는 길, 누구에게 어떤지, 할 일이 모두 있고 숫자마다 공식 근거가 있는지 본다"""
+    problems, lines, facts = [], ep.get("lines") or [], ep.get("facts") or []
+    for key, low, high in (("title", 6, 22), ("word", 2, 12), ("badge", 6, 24), ("summary", 20, 200), ("todo", 6, 60), ("ask", 6, 60), ("next", 4, 20), ("disclaimer", 10, 70)):
+        if not isinstance(ep.get(key), str) or not low <= len(ep[key]) <= high:
+            problems.append(f"{key}: {low}~{high}자여야 합니다")
+    if not facts or any(not f.get("text") or not f.get("source") or not f.get("checked") or (not f.get("url") and "계산" not in f["source"]) for f in facts):
+        problems.append("facts: 근거마다 text, source, url, checked(확인한 날)가 있어야 합니다")
+    if not 12 <= len(lines) <= 30 or sum(len(l.get("text", "")) for l in lines) > 680:
+        problems.append("lines: 12~30줄, 모두 합쳐 680자 아래여야 합니다")
+    kinds = []
+    for i, line in enumerate(lines):
+        at, card, on, cuts = f"lines[{i}]", line.get("card"), line.get("on") or [], line.get("cuts", [{"at": 0}])
+        if not 4 <= len(line.get("text", "")) <= 38 or line.get("act") not in ACTS or line.get("set") not in SETS or line.get("mood", "day") not in MOODS or line.get("shot") not in ["study", "steps", "close", "pair", "wide", "table", *FILM_SHOTS]:
+            problems.append(at + ": 대사 길이(4~38자)나 act, set, mood, shot이 잘못됐습니다")
+        if not on or set(on) - set(PEOPLE) or (line.get("who") not in on and not line.get("offscreen") and line.get("who") != "narrator"):
+            problems.append(at + ": 말하는 사람이 화면에 없습니다")
+        if cuts[0]["at"] != 0 or [c["at"] for c in cuts] != sorted(c["at"] for c in cuts) or any(c.get("focus", on[0] if on else None) not in on for c in cuts):
+            problems.append(at + ".cuts: 0에서 시작해 차례로, focus는 화면에 있는 사람이어야 합니다")
+        if any(len(str(v)) > 8 for v in line.get("heads", {}).values()) or set(line.get("heads", {})) - set(on):
+            problems.append(at + ".heads: 화면에 있는 사람 머리 위 8자까지입니다")
+        if (line.get("shot") == "steps") != ("steps" in line) or ("steps" in line and not 1 <= line["steps"] <= len(ep.get("steps", [])) <= 4):
+            problems.append(at + ".steps: steps 화면에서 1~4칸이고 맨 위 steps에 값이 있어야 합니다")
+        if card:
+            kinds.append(card.get("kind"))
+            if card.get("kind") not in CARDS or line.get("shot") != "study":
+                problems.append(at + ".card: 없는 쪽지이거나 study 화면이 아닙니다")
+            elif (size := CARDS[card["kind"]]) and not (size[0] <= len(card.get("rows", [])) <= size[1] and all(1 <= len(r) <= 15 for r in card["rows"]) and 0 <= card.get("n", 0) <= len(card["rows"])):
+                problems.append(at + f".card: 1~15자 글 {size[0]}~{size[1]}줄이어야 합니다")
+            elif not size and not all(isinstance(card.get(k), str) and len(card[k]) <= 20 for k in ("head", "ask", "big", "note")):
+                problems.append(at + ".card: head, ask, big, note가 20자 안이어야 합니다")
+    if missing := {"term", "flow", "check", "answer"} - set(kinds):
+        problems.append("빠진 쪽지: " + ", ".join(sorted(missing)))
+    if len({p for l in lines for p in l.get("on", [])} & set(PEOPLE)) < 4:
+        problems.append("누구에게 어떤 영향인지 보이도록 네 명 이상 나와야 합니다")
+    if len({l.get("set") for l in lines}) < 2:
+        problems.append("무대를 두 곳 이상 쓰세요")
+    cards = [str(v) for l in lines for c in [l.get("card") or {}] for v in [c.get("word", ""), c.get("head", ""), c.get("ask", ""), c.get("big", ""), c.get("note", ""), *c.get("rows", [])]]
+    whole = "\n".join([spoken(ep), *cards, *(str(v) for l in lines for v in l.get("heads", {}).values()), *(str(x) for s in ep.get("steps", []) for x in s), ep.get("steps_note", "")])
+    if bad := unsupported_numbers(whole, " ".join(f.get("text", "") + " " + f.get("checked", "").replace("-", "년 ") for f in facts) + " 3번 3가지"):
+        problems.append("근거에 없는 숫자: " + ", ".join(bad))
+    for pattern in BANNED + [RIGHTS, HYPE, ADVICE] + (BANNED_PRODUCT if PRODUCT.search(whole) else []):
+        if hit := re.search(pattern, whole):
+            problems.append(f"쓸 수 없는 표현: {hit.group()}")
+    return problems
+
+
 def check(ep, original, knowledge=False):
     if isinstance(ep, dict) and ep.get("channel") == "cinema":
         return check_cinema(ep)
+    if isinstance(ep, dict) and ep.get("format") == "study":
+        return check_study(ep)
     problems = []
     if not isinstance(ep, dict) or not isinstance(ep.get("lines"), list):
         return ["대본 모양이 아닙니다"]

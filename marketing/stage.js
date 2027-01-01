@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LIGHT, filmFace, filmMonster, filmSky, hairdo, makeFilm, texturize } from './film.js';
 import { cinemaText, makeCinema } from './cinema.js';
+import { makeCards, makeSteps } from './cards.js';
 import { arm, flow, gait, joints, loosen, rest, shot } from './motion.js';
 
 const W = 1080, H = 1920, INK = '#1b1941', GOLD = '#ffd338', RED = '#e0402c';
@@ -225,7 +226,7 @@ async function setupCinema() {
 }
 window.setup = async (episode, castData, times) => {
   ep = episode; cast = castData; if (ep.villain) cast.monster.name = ep.villain; for (const [id, name] of Object.entries(ep.names ?? {})) cast[id].name = name; if (ep.villain_color) [cast.monster.body, cast.monster.dark] = ep.villain_color; timing = times;
-  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
+  await document.fonts.load('60px Jua', JSON.stringify([ep, cast]) + '블록 마을에 숨은 돈 이야기 내 생에 경제 더 많은 정보는 링크는 프로필에서 매일 새 이야기가 올라와요 AI로 만든 이야기예요. 영상이에요 매일 뉴스 단어 하나씩 오늘의 · 중요한 결정 전에는 꼭 확인하세요. 출처 발표 (공공누리 제1유형) 원금 눈에는 실제로는 →0123456789');
   if (ep.channel === 'cinema') return setupCinema();
   if (ep.look === 'film') { FILM = makeFilm(gl, scene, cam, W, H); outline.visible = false; Object.values(cast).forEach(p => p?.body && [p.body, p.legs, p.sleeve ?? p.body, p.accent, p.hair, p.skin].forEach(c => c && mat(c))); await document.fonts.load('60px "Black Han Sans"', JSON.stringify([ep, cast]) + '내 생에 경제 다음 편에 계속 0123456789'); dress(); }
   actors = {}; for (const id of ['student', 'starter', 'family', 'midlife', 'senior']) actors[id] = person(id, cast[id]); actors.monster = monster(cast.monster); if (ep.lines.some(l => l.photos)) printPhotos(); if (FILM) texturize(mats, cast);
@@ -358,7 +359,7 @@ function drawHeads(line, t, dur) {
     const a = actors[id]; if (!a?.g.visible) continue;
     a.head.getWorldPosition(spot); const s = a.g.scale.y, reach = cam.position.distanceTo(spot); spot.y += (id === 'senior' ? 2.45 : 2.2) * s; spot.project(cam);
     const both = Array.isArray(value), turn = t / dur - CHANGE, text = both ? value[turn > 0 ? 1 : 0] : value, k = both && turn > 0 ? 1 + .5 * Math.exp(-turn * dur * 6) : pop((t - .1) / .25), z = clamp(10.5 / reach, .55, 1.15) * k;
-    if (z <= 0) continue; ctx.save(); ctx.font = FILM ? '88px "Black Han Sans"' : '92px Jua'; const half = (ctx.measureText(text).width / 2 + 45) * z; ctx.translate(Math.min(W - half, Math.max(half, (spot.x + 1) / 2 * W)), Math.max(line.view || line.reveal ? 260 : 120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
+    if (z <= 0) continue; ctx.save(); ctx.font = FILM ? '88px "Black Han Sans"' : '92px Jua'; const half = (ctx.measureText(text).width / 2 + 45) * z; ctx.translate(Math.min(W - half, Math.max(half, (spot.x + 1) / 2 * W)), Math.max(ep.badge ? 330 : line.view || line.reveal ? 260 : 120, (1 - spot.y) / 2 * H + Math.sin(t * 2.4) * 6)); ctx.scale(z, z); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '92px Jua'; const w = Math.max(170, ctx.measureText(text).width + 80), zero = /^0/.test(text);
     if (FILM) { ctx.font = '88px "Black Han Sans"'; ctx.lineJoin = 'round'; ctx.lineWidth = 18; ctx.strokeStyle = '#2a1408e6'; ctx.shadowColor = zero ? '#0000' : '#ffb83d'; ctx.shadowBlur = 34; ctx.strokeText(text, 0, 5); ctx.shadowBlur = 0; ctx.fillStyle = zero ? '#cfd2de' : '#ffd766'; ctx.fillText(text, 0, 5); ctx.restore(); continue; }
     pill(-w / 2, -66, w, 132, 44, zero ? '#5a5a72' : GOLD, '#fff'); ctx.fillStyle = zero ? '#fff' : INK; ctx.fillText(text, 0, 5); ctx.restore();
   }
@@ -372,7 +373,7 @@ function drawCinema(line, t, dur, voiceEnd, global) {
 }
 function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (CIN) return drawCinema(line, t, dur, voiceEnd, global);
-  chest.visible = table.visible = letter.visible = riser.visible = false; torch.intensity = 0; Object.values(actors).forEach(a => a.g.visible = false); board.visible = line.shot === 'board'; if (line.board) writeBoard(line.board);
+  stairs.hide(); chest.visible = table.visible = letter.visible = riser.visible = false; torch.intensity = 0; Object.values(actors).forEach(a => a.g.visible = false); board.visible = line.shot === 'board'; if (line.board) writeBoard(line.board);
   const place = line.set ?? 'town', on = line.on, evil = on.includes('monster') && (line.act !== 'drop' || t > .12), inside = place !== 'town' && !line.sky, burst = line.shot === 'burst';
   Object.entries(sets).forEach(([k, g]) => g.visible = k === place && !burst && !line.sky);
   const mood = MOODS[line.shot === 'search' ? 'night' : line.mood ?? (evil ? 'evil' : 'day')]; [[hemi, 'hemi'], [sun, 'sun'], [rim, 'rim']].forEach(([l, k]) => { l.color.set(mood[k][0]); l.intensity = mood[k][1]; });
@@ -384,6 +385,8 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'pets') { const n = on.length; on.forEach((id, i) => put(id, n === 1 ? (line.pets === 1 ? -.7 : 0) : (i - (n - 1) / 2) * 2, .3, n === 1 ? .1 : (i ? -.2 : .2), 1)); n ? look(drift * 1.2 * side, 3.1, 14.2 - push * 1.5, 0, 2.05, 0) : look(drift * 1.4, line.tag ? 1.6 : 2.6, (line.tag ? 14.5 : 13) - push * 2.4, 0, line.tag ? .35 : 1.7, 2); }
   else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5) - (mon ? (big ? .75 : .55) : FILM ? .12 : 0), 0); }
   else if (line.shot === 'over') { const me = on.includes(line.who) ? line.who : on[0], other = on.find(x => x !== me); put(me, -.55 * side, -.6, .12 * side); if (other) put(other, 1.25 * side, 3.3, Math.PI - .25 * side); look(1.05 * side + drift * .4, 2.75, 9.4 - push * .6, -.35 * side, 1.95, 0); }
+  else if (line.shot === 'study') { const n = on.length, d = (n > 2 ? 11.6 : 9.8) - push * .5; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * (n > 2 ? 1.42 : 1.75), id === line.who ? .5 : 0, -k * .2); }); look(drift * .5 * side, 3, d, 0, n > 2 ? 2.45 : n === 1 ? 2.15 : 2.68, 0); }
+  else if (line.shot === 'steps') { const [x, y] = stairs.place(line, BEFORE?.line, t); put(on[0], x, .1, 0, .8); actors[on[0]].g.position.y += y; look(drift * 1.2, 3, 19.4 - push * .8, 0, 1.95, 0); }
   else if (line.shot === 'aerial') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 1.2, 0)); look(drift * 3 + 5, 11 - push * 1.6, 17 - push * 2, 0, 1.2, -1.5); }
   else if (line.shot === 'floor') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.9, i ? -.4 : .8, 0)); look(-1.6 * side + drift * .8, .5, 9.6 - push * .9, .2 * side, 2.5, 0); }
   else if (line.shot === 'back') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 2.2, Math.PI)); look(drift * .8, 2.3, 11.8 + push * 1.6, 0, 2.7, -3); }
@@ -420,9 +423,15 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   if (line.fade && t < .4) { ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = line.fade === 'white' ? '#fff' : '#05060f'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   if (line.view || line.reveal) drawView(line, idx, t, dur, voiceEnd);
   if (line.heads) drawHeads(line, t, dur);
+  if (line.card) cards.draw(line, BEFORE?.line, t);
+  if (line.shot === 'steps') stairs.labels(line, BEFORE?.line, ep.steps, ep.steps_note, t);
   if (line.mute) drawMute(line, t, voiceEnd);
   if (line.act === 'drop' && t > .4 && t < .5) { ctx.fillStyle = '#ffffff99'; ctx.fillRect(0, 0, W, H); }
 }
+
+// ---- 경제뉴스 공부: 신문 쪽지와 금리 계단
+const cards = makeCards(ctx, W), stairs = makeSteps({ THREE, scene, box, cam, ctx, W, H });
+const BADGE = t => ep.badge && cards.badge(ep.badge, (t - 2.5) / .3);
 
 // ---- 빛줄기와 떠다니는 먼지
 function lightShafts(line, mood, inside, t) {
@@ -434,7 +443,7 @@ function lightShafts(line, mood, inside, t) {
 const NOCUT = ['reveal', 'mute', 'photos', 'slide', 'spoons', 'letter', 'silent'];
 const plans = {}; function cutPlan(line, idx, dur) {
   if (plans[idx]) return plans[idx]; if (CIN) return plans[idx] = line.cuts ?? [{ at: 0 }]; if (line.cuts) return plans[idx] = line.cuts; const n = Math.max(1, Math.round(dur / (line.quiet ? 2 : 1.35))), who = line.on.includes(line.who) ? line.who : null, others = line.on.filter(x => x !== line.who); if (n === 1) return plans[idx] = [{ at: 0 }];
-  if (line.shot === 'letter') return plans[idx] = [{ at: 0 }];
+  if (line.shot === 'letter' || line.card || line.shot === 'steps') return plans[idx] = [{ at: 0 }]; // 읽는 동안에는 컷을 나누지 않는다
   if (NOCUT.some(k => line[k]) || Object.values({ ...line.heads, ...line.size }).some(Array.isArray) || ['chest', 'table', 'search', 'dry', 'pets'].includes(line.shot)) return plans[idx] = [{ at: 0 }, { at: .55, zoom: 1.22 }];
   const pool = [], lens = [...Array(n)].map((_, i) => i === n - 1 ? 1.7 : [1.15, .65, .9, .6][(i + idx) % 4]), sum = lens.reduce((a, b) => a + b); let acc = 0; const ats = lens.map(l => { const a = acc / sum; acc += l; return +a.toFixed(3); }); if (who) pool.push({ shot: 'ecu' }); if (others.length) pool.push({ shot: 'react', focus: others[0] }); if (who && others.length) pool.push({ shot: 'over' }); if (who) pool.push({ shot: 'react', focus: who, angle: idx % 2 ? .55 : -.55 }); if (!pool.length) pool.push({ zoom: 1.3 });
   return plans[idx] = [...Array(n)].map((_, i) => ({ at: ats[i], ...(i ? pool[(i - 1 + idx) % pool.length] : {}) }));
@@ -473,15 +482,16 @@ function title(y, k = 1) { center(); const rows = wrap(ep.title, 128, 940); ctx.
 function endCard(t, dur, global) {
   drawStage({ who: '', act: 'wave', on: ['student', 'midlife', 'starter', 'family', 'senior'], shot: 'wide' }, 20, t, dur, 0, global);
   const k = pop(t / .32); ctx.save(); ctx.translate(W / 2, 440); ctx.scale(k, k); pill(-442, -198, 900, 430, 56, INK); pill(-450, -210, 900, 430, 56, '#fff', INK); center();
-  ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText('더 많은 정보는', 0, -138); ctx.font = '146px Jua'; ctx.fillStyle = RED; ctx.fillText('내 생에 경제', 0, -16); const b = 1 + Math.max(0, Math.sin(t * 7)) * .05; ctx.scale(b, b); const call = cast.siteOpen ? '링크는 프로필에서' : '매일 새 이야기가 올라와요'; ctx.font = '52px Jua'; const cw = ctx.measureText(call).width + 90; pill(-cw / 2, 88, cw, 92, 46, GOLD); ctx.fillStyle = INK; ctx.fillText(call, 0, 136); ctx.restore();
+  ctx.font = '52px Jua'; ctx.fillStyle = INK; ctx.fillText('더 많은 정보는', 0, -138); ctx.font = '146px Jua'; ctx.fillStyle = RED; ctx.fillText('내 생에 경제', 0, -16); const b = 1 + Math.max(0, Math.sin(t * 7)) * .05; ctx.scale(b, b); const call = cast.siteOpen ? '링크는 프로필에서' : ep.format === 'study' ? '매일 뉴스 단어 하나씩' : '매일 새 이야기가 올라와요'; ctx.font = '52px Jua'; const cw = ctx.measureText(call).width + 90; pill(-cw / 2, 88, cw, 92, 46, GOLD); ctx.fillStyle = INK; ctx.fillText(call, 0, 136); ctx.restore();
   if (FILM && t < .75) { ctx.globalAlpha = clamp((.75 - t) / .5); ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; } // 여운이 가신 뒤에 안내가 떠오른다
-  center(); ctx.font = '32px Jua'; outlined(ep.source ? `출처: ${ep.source.org} ${ep.source.date.replaceAll('-', '.')} 발표 (${ep.source.license})` : ep.disclaimer, W / 2, 1470, '#fff', 9); outlined('AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요.', W / 2, 1520, '#fff', 9);
+  center(); ctx.font = '32px Jua'; outlined(ep.source ? `출처: ${ep.source.org} ${ep.source.date.replaceAll('-', '.')} 발표 (${ep.source.license})` : ep.disclaimer, W / 2, 1470, '#fff', 9); outlined(ep.format === 'study' ? 'AI로 만든 영상이에요. 중요한 결정 전에는 꼭 확인하세요.' : 'AI로 만든 이야기예요. 중요한 결정 전에는 꼭 확인하세요.', W / 2, 1520, '#fff', 9);
 }
 window.draw = t => {
   let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time; BEFORE = i && ep.lines[i - 1] ? { line: ep.lines[i - 1], time: timing[i - 1] } : null;
   if (i >= ep.lines.length) return CIN ? TXT.end(ep, local) : endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
   drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur, ep.lang); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
+  BADGE(t);
   if (FILM && i === ep.lines.length - 1) { // 마지막 장면은 천천히 어두워지고, 이어지는 이야기면 다음 편을 알린다
     const left = time.dur - local, show = ep.next ? 1.3 : .1, k = clamp((show + .5 - left) / .5); ctx.globalAlpha = k; ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H);
     if (ep.next) { center(); ctx.globalAlpha = clamp((show - left) / .35); ctx.font = '92px "Black Han Sans"'; ctx.fillStyle = '#ffe3a0'; ctx.fillText(ep.next, W / 2, H * .45); } ctx.globalAlpha = 1;
@@ -494,7 +504,7 @@ window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프
 // 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
 window.covers = () => {
   if (CIN) return ep.covers.map(c => { ctx.clearRect(0, 0, W, H); drawStage({ ...c, on: Object.keys(c.blocks), shot: 'set' }, 0, 1, 2, c.voice ?? 0, 40); TXT.captions({ head: ep.poster, silent: true }, 1, { lead: 0, voice: 1 }, 9, ep.lang); return out.toDataURL('image/jpeg', .93); });
-  const hero = ep.cover?.who ?? 'starter', looks = [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
+  const hero = ep.cover?.who ?? 'starter', looks = ep.format === 'study' ? [{ who: 'midlife', act: 'point', on: ['midlife'], shot: 'close', set: 'bank', mood: 'day' }, { who: 'starter', act: 'stun', on: ['starter'], shot: 'close', set: 'bank', mood: 'day' }] : [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
   return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];
 };
 window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(휴대전화에서는 가운데 1546x423만 보임)

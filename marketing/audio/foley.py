@@ -91,6 +91,21 @@ def make(length, lines, timing, scenes):
         elif monster and line.get("shot") == "monster" and act == "idle":
             for k in range(2):
                 put(track, start + .15 + k * .55, hit(kit("impactPunch_heavy", k), loud=.4, speed=.5)), put(track, start + .15 + k * .55, sub(.5, 70, 44, .25))
+        if line.get("card") or line.get("steps"):  # 신문 쪽지: 종이 소리와 줄마다 작은 음. 때는 cards.js의 FIRST, GAP과 같다
+            before = lines[i - 1] if i else {}
+            old, new = before.get("card") or {}, line.get("card") or {}
+            kept = bool(old) and old.get("kind") == new.get("kind") and old.get("word", old.get("head")) == new.get("word", new.get("head"))
+            count = lambda c: c.get("n", len(c.get("rows", [1])))
+            first, last = (before.get("steps", 0), line["steps"]) if line.get("steps") else (count(old) if kept else 0, count(new))
+            if new and not kept:
+                whoosh(track, start + .02, .1)
+            for k in range(first, last):
+                at = start + (.25 + (k - first) * .75 + .3 if line.get("steps") else .2 + (k - first) * .45)
+                put(track, at, play("harp", [72, 76, 79, 84][min(k, 3)], 1, .4))
+                if line.get("steps"):
+                    put(track, at, hit(kit("impactWood_medium", 1), loud=.3, speed=.8))
+            if new.get("stamp"):
+                put(track, start + .2 + (last - first) * .45 + .46, hit(kit("impactPunch_heavy", 1), loud=.45, speed=.8))
         if line.get("open"):  # 상자: 걸쇠, 나무 뚜껑, 쏟아지는 빛
             put(track, start + .16, hit(kit("impactMetal_medium", 2), loud=.3)), put(track, start + .3, hit(kit("impactWood_medium", 1), loud=.55, speed=.7))
             put(track, start + .34, hit("belltree", 1, .28)), put(track, start + .42, play("harp", 77, 1.5, .5)), put(track, start + .5, play("harp", 81, 1.5, .5)), put(track, start + .58, play("harp", 84, 1.5, .5))

@@ -65,6 +65,8 @@
 | [cinematic-skills](https://github.com/AustinZ21/cinematic-skills) | MIT | 촬영, 편집 |
 | [shorts-studio-skills](https://github.com/fahniazz/shorts-studio-skills) | MIT | 연기, 미술, 평론 |
 | [motion-video-kit](https://github.com/echris6/motion-video-kit) | MIT | 화면기술, 평론 |
+| [bang-motion](https://github.com/bangtutorial/bang-motion) | MIT | 도표·쪽지, 연출: 발표 자료처럼 화면을 갈아 끼우지 않고 한 세계에서 이어 가기 |
+| [feynman-tutor](https://github.com/koukekoukej-glitch/feynman-tutor) | MIT | 뉴스 단어 교육: 배우는 사람이 직접 설명하게 하고 막히는 곳을 묻기 |
 | [visual-skills](https://github.com/smixs/visual-skills) | CC BY 4.0 | 시나리오, 편집 |
 
 visual-skills 저작자 표시: Serge Shima — github.com/smixs/visual-skills (원칙을 요약하고 고쳐 씀).

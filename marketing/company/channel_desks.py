@@ -69,6 +69,60 @@ AI로 만든 이야기와 목소리입니다. 인물과 사건은 모두 지어�
 """
 
 
+STUDY_MORE = "은행 면접까지 30일, 매일 경제뉴스 단어 하나씩 같이 공부해요."
+
+
+def study(ep):
+    """경제뉴스 공부 편: 뜻, 할 일, 근거를 그대로 적는다"""
+    facts = "\n".join(f"- {f['source']} ({f['checked'].replace('-', '.')} 확인) {f['url']}".rstrip() for f in ep["facts"])
+    body = f"""{ep['summary']}
+
+✔ 오늘 확인할 것: {ep['todo']}
+💬 {ep['ask']}
+
+{STUDY_MORE}"""
+    note = "AI로 만든 영상과 목소리예요. 일반적인 경제 공부 자료이고 대출, 투자 권유가 아니에요."
+    word = ep["word"].replace(" ", "")
+    return f"""## 유튜브 쇼츠
+
+**제목**
+```
+{ep['title']} | 은행 면접 D-{ep['day']}
+```
+**설명**
+```
+{body}
+
+근거
+{facts}
+{note}
+
+#경제뉴스 #{word} #은행취업
+```
+**고정 댓글**
+```
+{ep['ask']} 내일은 '{ep['next'].split(': ')[-1]}'를 공부해요.
+```
+
+## 인스타그램 릴스
+
+**본문**
+```
+{ep['title']}
+
+{body}
+
+근거: {ep['disclaimer'].removeprefix('자료: ')}
+{note}
+
+#경제뉴스 #경제공부 #{word} #은행취업 #내생에경제
+```
+**올릴 때 확인**
+- [ ] `facts`의 숫자가 오늘도 그대로인지 공식 자료에서 다시 보기
+- [ ] 유튜브 '변경되거나 합성된 콘텐츠'는 예, 인스타그램 AI 라벨은 켜기
+"""
+
+
 def youtube(ep):
     return f"""## 유튜브 쇼츠
 
@@ -135,4 +189,6 @@ def run(ep):
     if ep.get("channel") == "cinema":
         return cinema(ep)
     print("[유튜브관리부] [인스타관리부] 게시 꾸러미를 만들었습니다.")
+    if ep.get("format") == "study":
+        return f"# {ep['title']}\n\n{study(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
     return f"# {ep['title']}\n\n올릴 곳: https://www.youtube.com/channel/{YOUTUBE} , https://www.instagram.com/{INSTAGRAM}/\n\n{youtube(ep)}\n{instagram(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
