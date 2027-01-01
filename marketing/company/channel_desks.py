@@ -123,6 +123,48 @@ def study(ep):
 """
 
 
+def sheet(ep):
+    """한 장 표: 화면의 표를 글로도 적어 저장하고 찾아보기 쉽게 한다"""
+    table = "\n".join(f"{a} → {b}" for a, b in ep["sheet"]["rows"])
+    facts = "\n".join(f"- {f['source']} ({f['checked'].replace('-', '.')} 확인) {f['url']}".rstrip() for f in ep["facts"])
+    note, word = "AI로 만든 영상과 목소리예요. 일반적인 경제 공부 자료이고 대출, 투자 권유가 아니에요.", ep["word"].replace(" ", "")
+    body = f"{ep['summary']}\n\n{table}\n({ep['sheet']['note']})\n\n✔ {ep['todo']}\n💬 {ep['ask']}"
+    return f"""## 유튜브 쇼츠
+
+**제목**
+```
+{ep['title']} #shorts
+```
+**설명**
+```
+{body}
+
+근거
+{facts}
+{note}
+
+#경제공부 #{word} #돈공부
+```
+
+## 인스타그램 릴스
+
+**본문**
+```
+{ep['title']}
+
+{body}
+
+{ep['disclaimer']}
+{note}
+
+#경제공부 #{word} #돈공부 #사회초년생 #내생에경제
+```
+**올릴 때 확인**
+- [ ] `facts`의 숫자가 오늘도 그대로인지 공식 자료에서 다시 보기
+- [ ] 유튜브 '변경되거나 합성된 콘텐츠'는 예, 인스타그램 AI 라벨은 켜기
+"""
+
+
 def youtube(ep):
     return f"""## 유튜브 쇼츠
 
@@ -189,6 +231,8 @@ def run(ep):
     if ep.get("channel") == "cinema":
         return cinema(ep)
     print("[유튜브관리부] [인스타관리부] 게시 꾸러미를 만들었습니다.")
+    if ep.get("format") == "sheet":
+        return f"# {ep['title']}\n\n{sheet(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
     if ep.get("format") == "study":
         return f"# {ep['title']}\n\n{study(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"
     return f"# {ep['title']}\n\n올릴 곳: https://www.youtube.com/channel/{YOUTUBE} , https://www.instagram.com/{INSTAGRAM}/\n\n{youtube(ep)}\n{instagram(ep)}\n## 댓글 답변 기준\n{REPLIES}\n"

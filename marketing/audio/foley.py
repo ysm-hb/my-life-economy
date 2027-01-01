@@ -106,6 +106,11 @@ def make(length, lines, timing, scenes):
                     put(track, at, hit(kit("impactWood_medium", 1), loud=.3, speed=.8))
             if new.get("stamp"):
                 put(track, start + .2 + (last - first) * .45 + .46, hit(kit("impactPunch_heavy", 1), loud=.45, speed=.8))
+        if line.get("sheet"):  # 한 장 표: 값이 채워질 때마다 딱. 때는 sheet.js의 START, gapOf와 같다
+            n = line["sheet"]
+            for k in range(n):
+                put(track, .9 + k * min(.42, 3.4 / n), hit(kit("impactWood_medium", k), loud=.3, speed=1.25)), put(track, .9 + k * min(.42, 3.4 / n), play("harp", 67 + [0, 2, 4, 7, 9, 12, 14, 16, 19, 21][min(k, 9)], .8, .38))
+            put(track, .9 + n * min(.42, 3.4 / n) + .1, hit("belltree", 1, .2))
         if line.get("open"):  # 상자: 걸쇠, 나무 뚜껑, 쏟아지는 빛
             put(track, start + .16, hit(kit("impactMetal_medium", 2), loud=.3)), put(track, start + .3, hit(kit("impactWood_medium", 1), loud=.55, speed=.7))
             put(track, start + .34, hit("belltree", 1, .28)), put(track, start + .42, play("harp", 77, 1.5, .5)), put(track, start + .5, play("harp", 81, 1.5, .5)), put(track, start + .58, play("harp", 84, 1.5, .5))

@@ -96,7 +96,7 @@ def plan(lines, voices):
         lead = .5 if line.get("act") == "drop" or line.get("shot") == "giant" or line.get("after") else .35 if line.get("fade") else .12
         length = .05 if line.get("silent") else len(voices[i]) / RATE if voices else len(line["text"]) * .115 + .3
         gap = 1.9 if line.get("mute") and line["who"] != "narrator" else 0  # 소리 없는 말이 떨어질 틈
-        dur = round(max(1.4, lead + length + .22 + gap + line.get("hold", 0)) + (line.get("tail", 1.8) if i == len(lines) - 1 else 0), 3)
+        dur = round(max(1.4, line.get("until", 0), lead + length + .22 + gap + line.get("hold", 0)) + (line.get("tail", 1.8) if i == len(lines) - 1 else 0), 3)
         timing.append({"start": round(start, 3), "dur": dur, "lead": lead, "voice": round(length, 3)})
         start += dur
     return timing, start
@@ -164,7 +164,11 @@ def main():
     out = ROOT / "out" / episode["id"]
     out.mkdir(parents=True, exist_ok=True)
     lines = [*episode["lines"], {**episode["end"], "after": episode.get("look") == "film"}]
-    if episode.get("next"):  # 이어지는 이야기는 "2편에서 계속"이 뜰 틈을 둔다
+    if episode.get("format") == "sheet":  # 한 장 표: 줄이 다 채워진 뒤에 답을 말하고, 여운 없이 처음으로 돌아간다
+        n = len(episode["sheet"]["rows"])
+        lines[0] = {**lines[0], "sheet": n, "until": .9 + n * min(.42, 3.4 / n) + .5}
+        lines[1] = {**lines[1], "after": False, "tail": 1.6}
+    elif episode.get("next"):  # 이어지는 이야기는 "2편에서 계속"이 뜰 틈을 둔다
         lines[-2] = {**lines[-2], "hold": lines[-2].get("hold", 0) + .8}
     if "--remix" in sys.argv:
         with np.load(out / "voices.npz") as saved:
@@ -192,7 +196,8 @@ def main():
     mix = mixer.blend(parts["목소리"], wet, parts["효과음"], parts["음악"], parts["현장음"], spans)
     mix = mix[: int(length * RATE)]
     fade = np.ones(len(mix))
-    fade[-RATE:] = np.linspace(1, 0, RATE) ** 1.5
+    out_len = RATE // 4 if episode.get("format") == "sheet" else RATE
+    fade[-out_len:] = np.linspace(1, 0, out_len) ** 1.5
     mix = mixer.master(mix * fade[:, None])
     with wave.open(str(out / "sound.wav"), "wb") as f:
         f.setnchannels(2), f.setsampwidth(2), f.setframerate(RATE)

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from marketing.company import __main__ as company
-from marketing.company import channel_desks, review_desk, script_desk, stats_desk, trend_desk
+from marketing.company import account_desk, channel_desks, review_desk, script_desk, stats_desk, trend_desk
 
 EP = json.loads((Path(__file__).parent.parent / "marketing/episodes/001-lunch-tax.json").read_text("utf-8"))
 FILM = json.loads((Path(__file__).parent.parent / "marketing/episodes/002-gukbap.json").read_text("utf-8"))
@@ -81,6 +81,29 @@ class Marketing(unittest.TestCase):
         kit = channel_desks.run(ep)
         for word in ("은행 면접 D-30", "bok.or.kr", "AI로 만든", "코픽스"):
             self.assertIn(word, kit)
+
+    def test_sheet(self):
+        path = next(p for p in sorted((Path(__file__).parent.parent / "marketing/episodes").glob("[0-9][0-9][0-9]-*.json")) if '"sheet"' in p.read_text("utf-8"))
+        ep = json.loads(path.read_text("utf-8"))
+        self.assertEqual(review_desk.check(ep, ""), [])
+        for change, expect in ((lambda e: e["sheet"]["rows"][0].__setitem__(1, "999만 원"), "근거에 없는 숫자"),
+                               (lambda e: e["sheet"].update(rows=e["sheet"]["rows"][:3]), "sheet.rows"),
+                               (lambda e: e["sheet"].update(hot=40), "hot"),
+                               (lambda e: e["end"].update(text="지금 이 적금에 가입하세요."), "쓸 수 없는 표현"),
+                               (lambda e: e["lines"].append(e["lines"][0]), "lines")):
+            bad = copy.deepcopy(ep)
+            change(bad)
+            self.assertIn(expect, "; ".join(review_desk.check(bad, "")))
+        kit = channel_desks.run(ep)
+        for word in (ep["title"], " → ".join(ep["sheet"]["rows"][-1]), "AI로 만든"):
+            self.assertIn(word, kit)
+
+    def test_account(self):
+        row = lambda at, ep, views: {"at": at, "episode": ep, "platform": "instagram", "views": views}
+        rows = [row("2027-01-01", "a", 10), row("2027-01-02", "a", 300), row("2027-01-02", "b", 120000)]
+        self.assertEqual(sorted(r["views"] for r in account_desk.latest(rows)), [300, 120000])
+        best = account_desk.report(rows, {"a": "study", "b": "sheet"})
+        self.assertEqual([(r["format"], r["median"], r["goal"]) for r in best], [("sheet", 120000, 1), ("study", 300, 0)])
 
     def test_tidy(self):
         def on(who, shot, people):

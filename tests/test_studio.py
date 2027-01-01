@@ -14,7 +14,7 @@ class Studio(unittest.TestCase):
         for team in json.loads((ROOT / "company/teams.json").read_text("utf-8"))["teams"]:
             self.assertGreaterEqual(len(team["members"]), 3, team["name"])
             for name, _, status, file in team["members"]:
-                self.assertIn(status, ("auto", "call", "wait"))
+                self.assertIn(status, ("auto", "call", "wait", "daily"))
                 self.assertTrue((ROOT / file).exists(), f"{name}: {file}")
 
     def test_script_supervisor(self):

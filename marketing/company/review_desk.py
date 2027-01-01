@@ -113,9 +113,38 @@ def check_study(ep):
     return problems
 
 
+def check_sheet(ep):
+    """한 장 표: 한눈에 읽히는지, 값이 모두 근거에 있는지 본다"""
+    problems, s, facts = [], ep.get("sheet") or {}, ep.get("facts") or []
+    for key, low, high in (("title", 6, 34), ("word", 2, 12), ("summary", 20, 400), ("todo", 6, 60), ("ask", 6, 60), ("next", 4, 20), ("disclaimer", 10, 70)):
+        if not isinstance(ep.get(key), str) or not low <= len(ep[key]) <= high:
+            problems.append(f"{key}: {low}~{high}자여야 합니다")
+    if not facts or any(not f.get("text") or not f.get("source") or not f.get("checked") or (not f.get("url") and "계산" not in f["source"]) for f in facts):
+        problems.append("facts: 근거마다 text, source, url, checked(확인한 날)가 있어야 합니다")
+    rows = s.get("rows") or []
+    if len(s.get("title") or []) != 2 or any(not 3 <= len(x) <= 12 for x in s["title"]):
+        problems.append("sheet.title: 3~12자 두 줄이어야 합니다")
+    if not 5 <= len(rows) <= 10 or any(len(r) != 2 or not 1 <= len(r[0]) <= 10 or not 1 <= len(r[1]) <= 11 for r in rows):
+        problems.append("sheet.rows: 왼쪽 10자, 오른쪽 11자 안으로 5~10줄이어야 합니다")
+    if len(s.get("cols") or []) != 2 or not isinstance(s.get("hot"), int) or not 0 <= s["hot"] < len(rows) or not 6 <= len(s.get("punch", "")) <= 24 or not 6 <= len(s.get("note", "")) <= 44:
+        problems.append("sheet: cols 둘, hot(강조할 줄), punch 6~24자, note(조건과 자료) 6~44자가 있어야 합니다")
+    lines = [*(ep.get("lines") or []), ep.get("end") or {}]
+    if len(lines) != 2 or any(not 6 <= len(l.get("text", "")) <= 30 or l.get("act") not in ACTS or l.get("act") == "look" for l in lines) or lines[0].get("shot") != "sheet" or lines[0].get("set") not in SETS or not 1 <= len(lines[0].get("on") or []) <= 2 or any(l.get("who") not in lines[0]["on"] for l in lines):
+        problems.append("lines: 질문 한 줄과 end의 답 한 줄(6~30자)이고, 말하는 사람이 화면에 있어야 합니다")
+    whole = "\n".join([spoken(ep), ep.get("title", ""), *(s.get("title") or []), *(" ".join(r) for r in rows), *(s.get("cols") or []), s.get("punch", ""), s.get("note", ""), lines[-1].get("text", "")])
+    if bad := unsupported_numbers(whole, " ".join(f.get("text", "") + " " + f.get("checked", "").replace("-", "년 ") for f in facts)):
+        problems.append("근거에 없는 숫자: " + ", ".join(bad))
+    for pattern in BANNED + [RIGHTS, HYPE, ADVICE] + (BANNED_PRODUCT if PRODUCT.search(whole) else []):
+        if hit := re.search(pattern, whole):
+            problems.append(f"쓸 수 없는 표현: {hit.group()}")
+    return problems
+
+
 def check(ep, original, knowledge=False):
     if isinstance(ep, dict) and ep.get("channel") == "cinema":
         return check_cinema(ep)
+    if isinstance(ep, dict) and ep.get("format") == "sheet":
+        return check_sheet(ep)
     if isinstance(ep, dict) and ep.get("format") == "study":
         return check_study(ep)
     problems = []

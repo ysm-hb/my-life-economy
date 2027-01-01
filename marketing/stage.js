@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { LIGHT, filmFace, filmMonster, filmSky, hairdo, makeFilm, texturize } from './film.js';
 import { cinemaText, makeCinema } from './cinema.js';
 import { makeCards, makeSteps } from './cards.js';
+import { makeSheet } from './sheet.js';
 import { arm, flow, gait, joints, loosen, rest, shot } from './motion.js';
 
 const W = 1080, H = 1920, INK = '#1b1941', GOLD = '#ffd338', RED = '#e0402c';
@@ -386,6 +387,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5) - (mon ? (big ? .75 : .55) : FILM ? .12 : 0), 0); }
   else if (line.shot === 'over') { const me = on.includes(line.who) ? line.who : on[0], other = on.find(x => x !== me); put(me, -.55 * side, -.6, .12 * side); if (other) put(other, 1.25 * side, 3.3, Math.PI - .25 * side); look(1.05 * side + drift * .4, 2.75, 9.4 - push * .6, -.35 * side, 1.95, 0); }
   else if (line.shot === 'study') { const n = on.length, d = (n > 2 ? 11.6 : 9.8) - push * .5; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * (n > 2 ? 1.42 : 1.75), id === line.who ? .5 : 0, -k * .2); }); look(drift * .5 * side, 3, d, 0, n > 2 ? 2.45 : n === 1 ? 2.15 : 2.68, 0); }
+  else if (line.shot === 'sheet') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * 1.9 - .25, 0, -k * .2); }); look(Math.sin(global * .5) * .35, 4.6, 12.6, 0, 5.15, 0); }
   else if (line.shot === 'steps') { const [x, y] = stairs.place(line, BEFORE?.line, t); put(on[0], x, .1, 0, .8); actors[on[0]].g.position.y += y; look(drift * 1.2, 3, 19.4 - push * .8, 0, 1.95, 0); }
   else if (line.shot === 'aerial') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 1.2, 0)); look(drift * 3 + 5, 11 - push * 1.6, 17 - push * 2, 0, 1.2, -1.5); }
   else if (line.shot === 'floor') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.9, i ? -.4 : .8, 0)); look(-1.6 * side + drift * .8, .5, 9.6 - push * .9, .2 * side, 2.5, 0); }
@@ -431,6 +433,8 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
 
 // ---- 경제뉴스 공부: 신문 쪽지와 금리 계단
 const cards = makeCards(ctx, W), stairs = makeSteps({ THREE, scene, box, cam, ctx, W, H });
+const SHEET = makeSheet(ctx, W);
+const SHEETS = (t, done) => { const l = ep.lines[0], all = timing.at(-1).start + timing.at(-1).dur, punch = timing[1].start, i = t < punch ? 0 : 1, now = i ? ep.end : l, time = timing[i] ?? timing[0]; drawStage({ ...l, ...now, on: l.on, set: l.set, mood: l.mood, shot: 'sheet' }, 0, done ? .8 : t - time.start, time.dur, time.lead + time.voice, t); SHEET(ep.sheet, t, punch + .1, done); };
 const BADGE = t => ep.badge && cards.badge(ep.badge, (t - 2.5) / .3);
 
 // ---- 빛줄기와 떠다니는 먼지
@@ -488,6 +492,7 @@ function endCard(t, dur, global) {
 }
 window.draw = t => {
   let i = timing.findIndex(x => t < x.start + x.dur); if (i < 0) i = timing.length - 1; const time = timing[i], local = t - time.start; NOW = time; BEFORE = i && ep.lines[i - 1] ? { line: ep.lines[i - 1], time: timing[i - 1] } : null;
+  if (ep.format === 'sheet') return SHEETS(t);
   if (i >= ep.lines.length) return CIN ? TXT.end(ep, local) : endCard(local, time.dur, t);
   let line = ep.lines[i], n = 0; if (FILM) { const plan = cutPlan(line, i, time.dur); while (n + 1 < plan.length && local >= plan[n + 1].at * time.dur) n++; const { at, ...cut } = plan[n]; line = { ...line, ...cut, ct: local - at * time.dur, cdur: ((plan[n + 1]?.at ?? 1) - at) * time.dur }; }
   drawStage(line, i + n, local, time.dur, time.lead + time.voice, t); if (CIN) return TXT.captions(ep.lines[i], local, time, time.dur, ep.lang); FILM ? filmCaptions(ep.lines[i], local, i, time) : captions(ep.lines[i], local, i, time);
@@ -503,6 +508,7 @@ window.cover = () => { // 유튜브 썸네일과 인스타 표지. 인스타 프
 };
 // 배급팀: 표지 후보. 주인공의 놀란 얼굴, 악역의 눈, 우는 얼굴을 뽑아 고르게 한다
 window.covers = () => {
+  if (ep.format === 'sheet') return ['shock', 'point', 'think'].map(act => { ctx.clearRect(0, 0, W, H); const l = ep.lines[0]; NOW = timing[0]; drawStage({ ...l, act, shot: 'sheet' }, 0, .6, 3, 9, .6); SHEET(ep.sheet, 99, 0, true); return out.toDataURL('image/jpeg', .93); });
   if (CIN) return ep.covers.map(c => { ctx.clearRect(0, 0, W, H); drawStage({ ...c, on: Object.keys(c.blocks), shot: 'set' }, 0, 1, 2, c.voice ?? 0, 40); TXT.captions({ head: ep.poster, silent: true }, 1, { lead: 0, voice: 1 }, 9, ep.lang); return out.toDataURL('image/jpeg', .93); });
   const hero = ep.cover?.who ?? 'starter', looks = ep.format === 'study' ? [{ who: 'midlife', act: 'point', on: ['midlife'], shot: 'close', set: 'bank', mood: 'day' }, { who: 'starter', act: 'stun', on: ['starter'], shot: 'close', set: 'bank', mood: 'day' }] : [{ who: 'monster', act: 'loom', on: ['monster'], shot: 'close', set: 'town', mood: 'evil', poster: true }, { who: hero, act: 'sad', on: [hero], shot: 'close', set: 'town', mood: 'night', tear: true }];
   return [window.cover(), ...looks.map(line => { ctx.clearRect(0, 0, W, H); drawStage(line, 1, .6, 3, 0, 40); title(330); return out.toDataURL('image/jpeg', .93); })];

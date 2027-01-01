@@ -66,6 +66,9 @@
 | [shorts-studio-skills](https://github.com/fahniazz/shorts-studio-skills) | MIT | 연기, 미술, 평론 |
 | [motion-video-kit](https://github.com/echris6/motion-video-kit) | MIT | 화면기술, 평론 |
 | [bang-motion](https://github.com/bangtutorial/bang-motion) | MIT | 도표·쪽지, 연출: 발표 자료처럼 화면을 갈아 끼우지 않고 한 세계에서 이어 가기 |
+| [data-animation-skills](https://github.com/iart-ai/data-animation-skills) | MIT | 한 장 표: 멈춘 화면부터 완성하고, 중요한 차례로 드러내기 |
+| [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) | MIT | 따라잡기 연구: 조회수를 그 채널의 보통 편과 견주기, 계정관리: 고칠 것 하나만 고르기 |
+| [youtube-skills](https://github.com/sergebulaev/youtube-skills) | MIT | 제목 연구: 제목과 첫 3초가 같은 약속을 지키기 |
 | [feynman-tutor](https://github.com/koukekoukej-glitch/feynman-tutor) | MIT | 뉴스 단어 교육: 배우는 사람이 직접 설명하게 하고 막히는 곳을 묻기 |
 | [visual-skills](https://github.com/smixs/visual-skills) | CC BY 4.0 | 시나리오, 편집 |
 
