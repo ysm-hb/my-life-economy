@@ -73,7 +73,7 @@ def typical(rows, get=youtube, most=14):
 
 def channel(handle, get=youtube, most=2000):
     """공개 채널 하나의 영상 목록과 조회수를 본다. 영상은 받지 않는다."""
-    c = get("channels", part="snippet,statistics,contentDetails", forHandle=handle, maxResults=1)["items"][0]
+    c = get("channels", part="snippet,statistics,contentDetails", **({"id": handle} if handle.startswith("UC") else {"forHandle": handle}), maxResults=1)["items"][0]
     ids, page = [], {}
     while len(ids) < most:
         try:
@@ -96,10 +96,10 @@ def channel(handle, get=youtube, most=2000):
 if __name__ == "__main__":
     topic = sys.argv[2] if len(sys.argv) > 2 else ""
     try:
-        found = channel(topic) if topic.startswith("@") else run(queries=CINEMA) if topic == "cinema" else run(days=365, queries=STUDY) if topic == "study" else run()
+        found = [c for t in topic.split() for c in channel(t, most=150)] if topic.startswith(("@", "UC")) else run(queries=CINEMA) if topic == "cinema" else run(days=365, queries=STUDY) if topic == "study" else run()
         if topic == "study":
             found = {"videos": found, "typical": typical(found)}
     except Exception as error:  # 오류 글에 키가 섞일 수 있어 종류만 적는다
         sys.exit(f"[흥행분석부] 조사 실패({type(error).__name__})")
     Path(sys.argv[1]).write_text(json.dumps(found, ensure_ascii=False), "utf-8")
-    print(f"[흥행분석부] {len(found[0]["videos"]) if topic.startswith("@") else len(found["videos"]) if topic == "study" else len(found)}편을 살폈습니다.")
+    print(f"[흥행분석부] {len(found[0]["videos"]) if topic.startswith(("@", "UC")) else len(found["videos"]) if topic == "study" else len(found)}편을 살폈습니다.")
