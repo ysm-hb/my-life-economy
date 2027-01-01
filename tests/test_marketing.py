@@ -74,7 +74,7 @@ class Marketing(unittest.TestCase):
                                (lambda e: e["lines"][7].update(text="지금 이 적금에 가입하세요."), "쓸 수 없는 표현"),
                                (lambda e: e["lines"][7].update(text="내년에는 금리가 오를 거예요."), "쓸 수 없는 표현"),
                                (lambda e: e["facts"][0].update(url=""), "facts"),
-                               (lambda e: [l.pop("card") for l in e["lines"] if l.get("card", {}).get("kind") == "flow"], "빠진 쪽지: flow")):
+                               (lambda e: [l.pop("card") for l in e["lines"] if l.get("card", {}).get("kind") == "check"], "빠진 쪽지: check")):
             bad = copy.deepcopy(ep)
             change(bad)
             self.assertIn(expect, "; ".join(review_desk.check(bad, "")))

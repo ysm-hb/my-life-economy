@@ -59,7 +59,7 @@ def check_cinema(ep):
 
 
 CARDS = {"term": (2, 3), "flow": (2, 4), "case": None, "check": (2, 4), "answer": (1, 3)}  # 쪽지 종류와 줄 수
-ADVICE = r"(?:가입|매수|매도|대출받|갈아타)(?:하세요|으세요|세요)|사세요|파세요|오를\s*(?:겁|거예|것)|내릴\s*(?:겁|거예|것)|반드시\s*오|추천(?:해|합|드)"
+ADVICE = r"(?:가입|매수|매도|대출받|갈아타)(?:하세요|으세요|세요)|사세요|파세요|오를\s*(?:겁|거예|것|전망)|내릴\s*(?:겁|거예|것)|반드시\s*오|추천(?:해|합|드)"
 
 
 def check_study(ep):
@@ -95,7 +95,9 @@ def check_study(ep):
                 problems.append(at + f".card: 1~15자 글 {size[0]}~{size[1]}줄이어야 합니다")
             elif not size and not all(isinstance(card.get(k), str) and len(card[k]) <= 20 for k in ("head", "ask", "big", "note")):
                 problems.append(at + ".card: head, ask, big, note가 20자 안이어야 합니다")
-    if missing := {"term", "flow", "check", "answer"} - set(kinds):
+    if not any("steps" in l or (l.get("card") or {}).get("kind") in ("flow", "case") for l in lines):
+        problems.append("원인이나 크기를 보여 주는 flow, case, steps가 하나는 있어야 합니다")
+    if missing := {"term", "check", "answer"} - set(kinds):
         problems.append("빠진 쪽지: " + ", ".join(sorted(missing)))
     if len({p for l in lines for p in l.get("on", [])} & set(PEOPLE)) < 4:
         problems.append("누구에게 어떤 영향인지 보이도록 네 명 이상 나와야 합니다")

@@ -1,0 +1,39 @@
+{
+ "id": "020-cpi", "format": "study", "look": "film", "day": 29,
+ "badge": "은행 면접 D-29 · 소비자물가",
+ "title": "물가 2.7%의 비밀",
+ "word": "소비자물가",
+ "summary": "소비자물가는 사람들이 자주 사는 물건과 서비스의 값을 모아 평균 낸 지수예요. 평균이라서 무엇을 많이 쓰느냐에 따라 내가 느끼는 물가는 달라요.",
+ "todo": "월급과 예금 이자가 물가보다 더 올랐는지 나란히 놓고 보기",
+ "ask": "요즘 여러분 장바구니에서 제일 많이 오른 건 뭔가요?",
+ "next": "다음 단어: 환율",
+ "disclaimer": "자료: 국가데이터처 2026년 11월 소비자물가동향 (2027.01.01 확인)",
+ "facts": [
+  {"text": "2026년 11월 소비자물가지수는 1년 전보다 2.7% 상승했다. 서비스, 공업제품, 전기·가스·수도가 올랐고 농축수산물은 내렸다. 신선식품지수는 1년 전보다 7.4% 하락했다.", "source": "국가데이터처 2026년 11월 소비자물가동향", "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156791854", "checked": "2027-01-01"},
+  {"text": "계산: 100만 원 × 1.027 = 102만 7천 원. 월급이 1% 오르고 물가가 2.7% 오르면 살 수 있는 양은 줄어든다. 월급 1%는 이해를 돕는 예시.", "source": "직접 계산", "url": "", "checked": "2027-01-01"}
+ ],
+ "cover": {"who": "senior", "act": "shock"},
+ "end": {"who": "narrator", "text": "매일 뉴스 단어 공부, 내 생에 경제."},
+ "lines": [
+  {"who": "senior", "text": "물가가 2.7퍼센트만 올랐다고? 거짓말!", "say": "물가가 이 점 칠 퍼센트만 올랐다고? 거짓말!", "shot": "study", "on": ["senior"], "act": "shock", "set": "market", "mood": "day", "cuts": [{"at": 0}, {"at": 0.62, "shot": "react", "focus": "senior"}]},
+  {"who": "midlife", "text": "오늘 면접은 시장입니다. 설명해 보세요.", "shot": "pair", "on": ["starter", "midlife"], "act": "point", "set": "market", "mood": "day", "cuts": [{"at": 0}, {"at": 0.55, "shot": "react", "focus": "starter", "act": "stun"}]},
+  {"who": "starter", "text": "그 숫자 이름은, 소비자물가 상승률이에요.", "shot": "study", "on": ["starter", "senior"], "act": "talk", "set": "market", "mood": "day", "card": {"kind": "term", "word": "소비자물가", "rows": ["자주 사는 물건·서비스", "값을 모아 평균 낸 지수"], "n": 0}},
+  {"who": "starter", "text": "자주 사는 물건값을 모아서, 평균 낸 거예요.", "shot": "study", "on": ["starter", "senior"], "act": "talk", "set": "market", "mood": "day", "card": {"kind": "term", "word": "소비자물가", "rows": ["자주 사는 물건·서비스", "값을 모아 평균 낸 지수"]}},
+  {"who": "senior", "text": "평균? 그럼 내 장바구니랑은 다르겠네?", "shot": "close", "on": ["senior"], "act": "think", "set": "market", "mood": "day"},
+  {"who": "starter", "text": "맞아요! 신선식품은 내렸고, 서비스는 올랐거든요.", "shot": "study", "on": ["senior", "student"], "offscreen": true, "act": "stun", "set": "market", "mood": "day", "heads": {"senior": "신선식품 ▼", "student": "서비스 ▲"}, "cuts": [{"at": 0}]},
+  {"who": "student", "text": "내가 돈 쓰는 건, 죄다 오른 쪽이네…", "shot": "close", "on": ["student"], "act": "sad", "set": "market", "mood": "day", "cuts": [{"at": 0}]},
+  {"who": "midlife", "text": "그래서 2.7퍼센트면, 얼마나 오른 겁니까?", "say": "그래서 이 점 칠 퍼센트면, 얼마나 오른 겁니까?", "shot": "pair", "on": ["starter", "midlife"], "act": "point", "set": "market", "mood": "day", "cuts": [{"at": 0}]},
+  {"who": "starter", "text": "작년 100만 원어치가, 지금은 102만 7천 원이에요.", "say": "작년 백만 원어치가, 지금은 백이만 칠천 원이에요.", "shot": "study", "on": ["starter", "senior"], "act": "talk", "set": "market", "mood": "day", "card": {"kind": "case", "head": "똑같은 장바구니인데", "ask": "작년에 100만 원어치", "big": "102만 7천 원", "note": "2026년 11월, 1년 전과 비교"}},
+  {"who": "family", "text": "어? 나 월급 1퍼센트 올랐다고 좋아했는데…", "say": "어? 나 월급 일 퍼센트 올랐다고 좋아했는데…", "shot": "study", "on": ["family"], "act": "shock", "set": "office", "mood": "day", "nobaby": true, "heads": {"family": "월급 +1%"}, "cuts": [{"at": 0}, {"at": 0.6, "shot": "react", "focus": "family", "act": "sad", "heads": {}}]},
+  {"who": "starter", "text": "물가보다 덜 오르면, 살 수 있는 건 줄어요.", "shot": "study", "on": ["starter", "family"], "act": "sad", "set": "office", "mood": "day", "nobaby": true, "card": {"kind": "flow", "head": "월급이 올랐는데 왜?", "rows": ["월급 +1%", "물가 +2.7%", "살 수 있는 물건 ▼"]}},
+  {"who": "senior", "text": "그럼 은행에 넣어 둔 내 돈은?", "shot": "close", "on": ["senior"], "act": "think", "set": "home", "mood": "sunset"},
+  {"who": "starter", "text": "이자가 물가보다 낮으면, 돈의 힘이 약해져요.", "shot": "pair", "on": ["starter", "senior"], "act": "talk", "set": "home", "mood": "sunset", "cuts": [{"at": 0}, {"at": 0.55, "shot": "react", "focus": "senior", "act": "stun"}]},
+  {"who": "midlife", "text": "그럼 뉴스 숫자에, 안 속으려면?", "shot": "close", "on": ["midlife"], "act": "think", "set": "market", "mood": "day"},
+  {"who": "starter", "text": "하나, 내가 어디에 돈을 많이 쓰는지 보기.", "shot": "study", "on": ["starter", "senior"], "act": "point", "set": "market", "mood": "day", "card": {"kind": "check", "head": "내 물가 확인하는 법", "rows": ["내가 많이 쓰는 것", "월급·이자 옆에 물가"], "n": 1}},
+  {"who": "starter", "text": "둘, 월급과 이자를 물가 옆에 놓아 보기.", "shot": "study", "on": ["starter", "senior"], "act": "talk", "set": "market", "mood": "day", "card": {"kind": "check", "head": "내 물가 확인하는 법", "rows": ["내가 많이 쓰는 것", "월급·이자 옆에 물가"]}},
+  {"who": "senior", "text": "가만, 난 신선식품을 많이 사니까 덜 올랐겠네!", "shot": "study", "on": ["senior"], "act": "jump", "set": "market", "mood": "day", "cuts": [{"at": 0}]},
+  {"who": "student", "text": "난 배달비, 미용실, 헬스장인데…", "shot": "close", "on": ["student"], "act": "sad", "set": "market", "mood": "day", "cuts": [{"at": 0}]},
+  {"who": "starter", "text": "물가는 모두의 평균, 내 물가는 내 장바구니!", "shot": "study", "on": ["starter", "midlife"], "act": "point", "set": "market", "mood": "day", "card": {"kind": "answer", "head": "면접 한 줄 답", "rows": ["물가는 모두의 평균", "내 물가는 내 장바구니"], "mark": [1], "stamp": "통과"}},
+  {"who": "midlife", "text": "그럼 달러가 비싸지면, 물가는 어떻게 될까요?", "shot": "pair", "on": ["starter", "midlife"], "act": "point", "set": "market", "mood": "day", "hold": 1.2, "cuts": [{"at": 0}, {"at": 0.45, "shot": "react", "focus": "starter", "act": "stun"}]}
+ ]
+}
