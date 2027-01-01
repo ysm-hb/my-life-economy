@@ -9,7 +9,7 @@ on:
         description: "watch에서 볼 유튜브 영상 ID (띄어쓰기로 구분)"
         default: ""
       topic:
-        description: "search에서 볼 갈래. cinema면 두 번째 계정(영화, 공포, 연재), @채널이면 그 채널의 영상 목록"
+        description: "search에서 볼 갈래. study면 경제 공부 쇼츠와 그 채널들의 보통 조회수, cinema면 두 번째 계정(영화, 공포, 연재), @채널이면 그 채널의 영상 목록"
         default: ""
       ours:
         description: "watch에서 함께 볼 우리 영상 이름"
