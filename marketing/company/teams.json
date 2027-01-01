@@ -4,37 +4,45 @@
     {"group": "기획", "name": "기획·제작팀", "job": "무엇을 언제 만들지 정하고 끝까지 챙깁니다", "members": [
       ["편성 담당", "하루 두 편, 오늘 만들 이야기 고르기", "auto", "company/__main__.py"],
       ["제작 진행", "목소리, 그림, 합치기 순서대로 돌리기", "auto", "../.github/workflows/shorts.yml"],
-      ["보관·기록 담당", "완성본과 표지, 자막을 비공개 보관함에 저장", "auto", "../.github/workflows/shorts.yml"]]},
+      ["보관·기록 담당", "완성본과 표지, 자막을 비공개 보관함에 저장", "auto", "../.github/workflows/shorts.yml"]
+    ]},
     {"group": "기획", "name": "조사팀", "job": "잘되는 영상의 까닭을 찾습니다", "members": [
       ["트렌드 조사원", "요즘 뜨는 쇼츠의 제목과 길이 조사", "auto", "company/trend_desk.py"],
-      ["흥행 분석가", "평소보다 유난히 잘된 영상 비교", "call", "company/research_desk.py"],
+      ["흥행 분석가", "유난히 잘된 영상과 채널 하나를 통째로 살피기", "call", "company/research_desk.py"],
       ["영상 관람원", "참고 영상을 끝까지 보고 듣기", "call", "company/watch_desk.py"],
-      ["성과 분석가", "우리 조회 기록을 다음 대본에 반영", "auto", "company/stats_desk.py"]]},
+      ["성과 분석가", "우리 조회 기록을 다음 대본에 반영", "auto", "company/stats_desk.py"]
+    ]},
     {"group": "기획", "name": "시나리오팀", "job": "다음 장면이 궁금한 이야기를 씁니다", "members": [
       ["작가 3명", "서로 다른 이야기를 경쟁으로 쓰기", "call", "company/WRITER.md"],
       ["대본 작가", "써 둔 대본이 떨어지면 새로 쓰기", "auto", "company/script_desk.py"],
       ["이야기 감독", "첫 대사와 반전이 약하면 돌려보내기", "auto", "company/prompts/story_editor.md"],
-      ["이야기 평론가 2명", "시청자와 편집자의 눈으로 채점", "call", "company/WRITER.md"]]},
-    {"group": "제작", "name": "연출팀", "job": "이야기를 장면으로 바꿉니다", "new": true, "members": [
+      ["이야기 평론가 2명", "시청자와 편집자의 눈으로 채점", "call", "company/WRITER.md"]
+    ]},
+    {"group": "제작", "name": "연출팀", "job": "이야기를 장면으로 바꿉니다", "members": [
       ["감독", "대사마다 누구를 어떻게 보여 줄지 정하기", "auto", "stage.js"],
       ["콘티 작가", "영상 전에 모든 컷을 한 장에 그려 보기", "call", "render.mjs"],
-      ["스크립터", "숫자, 우산, 비, 낮밤이 어긋나는 곳 찾기", "auto", "studio/continuity.py"]]},
-    {"group": "제작", "name": "미술팀", "job": "마을과 사람의 생김새를 만듭니다", "new": true, "members": [
+      ["스크립터", "숫자, 우산, 비, 낮밤이 어긋나는 곳 찾기", "auto", "studio/continuity.py"]
+    ]},
+    {"group": "제작", "name": "미술팀", "job": "마을과 사람의 생김새를 만듭니다", "members": [
       ["무대 디자이너", "마을, 집, 가게, 은행 짓기", "auto", "stage.js"],
       ["의상·분장 담당", "얼굴, 머리카락, 옷감의 질감", "auto", "film.js"],
-      ["소품 담당", "우산, 상자, 국밥, 편지, 금화", "auto", "stage.js"]]},
-    {"group": "제작", "name": "촬영·조명팀", "job": "감정에 맞는 거리와 빛을 고릅니다", "new": true, "members": [
+      ["소품 담당", "우산, 편지, 신발, 걸어 다니는 상자", "auto", "stage.js"]
+    ]},
+    {"group": "제작", "name": "촬영·조명팀", "job": "감정에 맞는 거리와 빛을 고릅니다", "members": [
       ["촬영감독", "눈 클로즈업, 어깨 너머, 다가가기", "auto", "stage.js"],
       ["조명감독", "노을, 달빛, 창문 불빛", "auto", "film.js"],
-      ["색보정 담당", "장면마다 영화 같은 색 입히기", "auto", "film.js"]]},
-    {"group": "제작", "name": "연기팀", "job": "인물을 살아 있게 합니다", "new": true, "members": [
+      ["색보정 담당", "장면마다 영화 같은 색 입히기", "auto", "film.js"]
+    ]},
+    {"group": "제작", "name": "연기팀", "job": "인물을 살아 있게 합니다", "members": [
       ["입모양 담당", "실제 목소리와 모음에 입을 맞추기", "auto", "audio/lips.py"],
       ["표정 담당", "놀람, 울음, 웃음, 눈 깜빡임", "auto", "film.js"],
-      ["동작 담당", "말에 힘이 들어갈 때 몸과 손 움직이기", "auto", "stage.js"]]},
-    {"group": "제작", "name": "특수효과팀", "job": "공기와 날씨를 만듭니다", "new": true, "members": [
+      ["동작 담당", "말에 힘이 들어갈 때 몸과 손 움직이기", "auto", "stage.js"]
+    ]},
+    {"group": "제작", "name": "특수효과팀", "job": "공기와 날씨를 만듭니다", "members": [
       ["날씨 담당", "비, 젖지 않는 자리, 눈물", "auto", "stage.js"],
       ["빛·먼지 담당", "빛줄기, 떠다니는 먼지, 불빛 번짐", "auto", "film.js"],
-      ["화면 합성 담당", "사라지고 나타나는 사람, 시점 바꾸기", "auto", "stage.js"]]},
+      ["화면 합성 담당", "사라지고 나타나는 사람, 시점 바꾸기", "auto", "stage.js"]
+    ]},
     {"group": "후반", "name": "음향팀", "job": "말, 음악, 공간의 소리를 만듭니다", "members": [
       ["성우부 (목소리 7개)", "해설 1, 마을 사람 5, 악역 1", "auto", "sound.py"],
       ["작곡팀", "감정에 맞춰 곡 쓰기, 실제 악기 연주", "auto", "audio/score.py"],
@@ -43,34 +51,56 @@
       ["믹싱팀", "말은 또렷하게, 크기는 알맞게", "auto", "audio/mixer.py"],
       ["발음 검사원", "받아 적어 대본과 비교", "auto", "listen.py"],
       ["재녹음 담당", "안 들리는 대사만 다시 녹음", "auto", "retake.py"],
-      ["청음 평론가", "완성된 소리를 듣고 채점", "call", "audio/critic.py"]]},
-    {"group": "후반", "name": "편집팀", "job": "넘기지 않게 박자를 만듭니다", "new": true, "members": [
+      ["청음 평론가", "완성된 소리를 듣고 채점", "call", "audio/critic.py"]
+    ]},
+    {"group": "후반", "name": "편집팀", "job": "넘기지 않게 박자를 만듭니다", "members": [
       ["컷 편집자", "1~2초마다 바꾸고 감정에서 머물기", "auto", "stage.js"],
       ["박자 검사원", "컷 길이를 재서 참고 영상과 비교", "auto", "studio/editing.py"],
       ["자막 담당", "화면 자막과 유튜브 자막 파일", "auto", "studio/editing.py"],
-      ["번역 담당", "영어, 일본어 자막 파일", "auto", "studio/screening.py"]]},
-    {"group": "후반", "name": "화면기술팀", "job": "깨끗한 완성본을 뽑습니다", "new": true, "members": [
+      ["번역 담당", "영어, 일본어 자막 파일", "auto", "studio/screening.py"]
+    ]},
+    {"group": "후반", "name": "화면기술팀", "job": "깨끗한 완성본을 뽑습니다", "members": [
       ["렌더링 담당", "컴퓨터 8대가 나눠서 그리기", "auto", "render.mjs"],
       ["화면 검사원", "너무 어둡거나 멈춘 화면 찾기", "auto", "studio/picture.py"],
-      ["마감 담당", "그림과 소리를 합쳐 한 편으로", "auto", "render.mjs"]]},
-    {"group": "공개", "name": "시사·평론팀", "job": "완성본을 냉정하게 봅니다", "new": true, "members": [
+      ["마감 담당", "그림과 소리를 합쳐 한 편으로", "auto", "render.mjs"]
+    ]},
+    {"group": "공개", "name": "시사·평론팀", "job": "완성본을 냉정하게 봅니다", "members": [
       ["AI 관객 3명", "어느 순간 넘기고 싶은지 말하기", "auto", "studio/screening.py"],
       ["화면 평론가", "구도, 빛, 얼굴, 글자 채점", "auto", "studio/screening.py"],
       ["연기 평론가", "입, 표정, 몸짓, 시선 채점", "auto", "studio/screening.py"],
-      ["편집 평론가", "첫 3초와 늘어지는 곳 채점", "auto", "studio/screening.py"]]},
+      ["편집 평론가", "첫 3초와 늘어지는 곳 채점", "auto", "studio/screening.py"]
+    ]},
     {"group": "공개", "name": "심의·법무팀", "job": "내보내도 되는지 정합니다", "members": [
       ["사실 검사원", "발표 원문과 숫자 대조", "auto", "../newsroom/fact_desk.py"],
       ["표현 심의원", "과장, 투자 권유, 남의 상표 막기", "auto", "company/review_desk.py"],
-      ["이용 허락 담당", "악기, 글꼴, 도구의 이용 조건 기록", "call", "audio/samples/LICENSES.md"]]},
+      ["이용 허락 담당", "악기, 글꼴, 도구의 이용 조건 기록", "call", "audio/samples/LICENSES.md"]
+    ]},
     {"group": "공개", "name": "배급·마케팅팀", "job": "눌러 보고 싶게 내보냅니다", "members": [
       ["표지 담당", "편마다 표지 후보 3장", "auto", "stage.js"],
       ["유튜브 담당", "제목, 설명, 태그", "auto", "company/channel_desks.py"],
-      ["인스타 담당", "글과 댓글 답변 기준", "auto", "company/channel_desks.py"]]},
+      ["인스타 담당", "글과 댓글 답변 기준", "auto", "company/channel_desks.py"]
+    ]},
+    {"group": "공포", "name": "공포 기획팀", "job": "다음 편이 궁금한 연재를 씁니다", "new": true, "members": [
+      ["연재 작가", "단서를 숨기고 다음 편으로 넘기기", "call", "company/CINEMA.md"],
+      ["공포 채널 조사원", "해외 공포 채널을 보고 배울 점 정리", "call", "company/watch_desk.py"],
+      ["영어 편집자", "제목, 설명, 고정 댓글을 영어로", "auto", "company/channel_desks.py"]
+    ]},
+    {"group": "공포", "name": "공포 제작팀", "job": "별장, 지하실, 괴물을 만듭니다", "new": true, "members": [
+      ["공포 연출가", "깜박이는 불, 입김, 뒤에 선 괴물", "auto", "cinema.js"],
+      ["공포 배우 담당", "배우의 얼굴, 옷, 영어 목소리", "auto", "cast-cinema.json"],
+      ["공포 효과음 담당", "뼈 꺾이는 소리, 심장, 문 쾅", "auto", "audio/scary.py"]
+    ]},
+    {"group": "공포", "name": "새 그림 연구팀", "job": "영화 같은 3D 그림을 시험합니다", "new": true, "members": [
+      ["3D 조각가", "둥근 얼굴과 괴물 빚기", "wait", "film3d/kit.py"],
+      ["3D 촬영 담당", "빛, 눈동자, 카메라 움직이기", "wait", "film3d/look_test.py"],
+      ["3D 렌더링 담당", "컴퓨터 16대로 나눠 그리기", "wait", "../.github/workflows/look.yml"]
+    ]},
     {"group": "언론사", "name": "편집국", "job": "경제 소식을 쉬운 글로 씁니다. 인터넷 신문 등록 답변을 기다리는 중입니다.", "members": [
       ["뉴스 분석가", "공공기관 발표에서 사실 정리", "wait", "../newsroom/fact_desk.py"],
       ["웹 운영자", "쉬운 해설, 퀴즈, 사이트", "wait", "../newsroom"],
       ["사실 검증인", "원문과 다시 대조", "wait", "../newsroom/checks.py"],
       ["준법 감시인", "출처와 저작권 확인", "wait", "../newsroom/checks.py"],
-      ["운영 관리자", "자료 보관과 실행 기록", "wait", "../newsroom"]]}
+      ["운영 관리자", "자료 보관과 실행 기록", "wait", "../newsroom"]
+    ]}
   ]
 }
