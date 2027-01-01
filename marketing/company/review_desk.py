@@ -81,6 +81,8 @@ def check_study(ep):
             problems.append(at + ": 말하는 사람이 화면에 없습니다")
         if cuts[0]["at"] != 0 or [c["at"] for c in cuts] != sorted(c["at"] for c in cuts) or any(c.get("focus", on[0] if on else None) not in on for c in cuts):
             problems.append(at + ".cuts: 0에서 시작해 차례로, focus는 화면에 있는 사람이어야 합니다")
+        if line.get("act") == "look":
+            problems.append(at + ".act: look은 뒤로 돌아서는 동작이라 얼굴이 안 보입니다")
         if any(len(str(v)) > 8 for v in line.get("heads", {}).values()) or set(line.get("heads", {})) - set(on):
             problems.append(at + ".heads: 화면에 있는 사람 머리 위 8자까지입니다")
         if (line.get("shot") == "steps") != ("steps" in line) or ("steps" in line and not 1 <= line["steps"] <= len(ep.get("steps", [])) <= 4):

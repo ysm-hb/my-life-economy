@@ -67,7 +67,7 @@
   {"who": "starter", "text": "지금은 3.25퍼센트. 벌써 세 번째예요.", "say": "지금은 삼 점 이오 퍼센트. 벌써 세 번째예요.", "shot": "steps", "on": ["family"], "offscreen": true, "act": "shock", "set": "bank", "mood": "day", "nobaby": true, "steps": 4},
   {"who": "family", "text": "왜 자꾸 올리는데요?", "shot": "close", "on": ["family"], "act": "shrug", "set": "bank", "mood": "day", "nobaby": true},
   {"who": "starter", "text": "물가 때문에요. 이자가 비싸지면 돈을 덜 쓰거든요.", "shot": "close", "on": ["starter"], "act": "talk", "set": "bank", "mood": "day"},
-  {"who": "family", "text": "그건 한국은행 사정이죠. 왜 제 이자가 올라요?", "shot": "over", "on": ["family", "starter"], "act": "shake", "set": "bank", "mood": "day", "nobaby": true},
+  {"who": "family", "text": "그건 한국은행 사정이죠. 왜 제 이자가 올라요?", "shot": "pair", "on": ["starter", "family"], "act": "shrug", "set": "bank", "mood": "day", "nobaby": true, "cuts": [{"at": 0}, {"at": 0.45, "shot": "react", "focus": "family"}]},
   {"who": "starter", "text": "기준금리가 오르면, 은행도 돈을 비싸게 구해요.", "shot": "study", "on": ["starter", "family"], "act": "talk", "set": "bank", "mood": "day", "nobaby": true, "card": {"kind": "flow", "head": "내 통장까지 오는 길", "rows": ["기준금리 ▲", "시장금리·은행 조달비용 ▲", "대출·예금 금리 대체로 ▲"], "n": 2}},
   {"who": "starter", "text": "그래서 대출도 예금도, 대체로 금리가 따라 올라요.", "shot": "study", "on": ["starter", "family"], "act": "point", "set": "bank", "mood": "day", "nobaby": true, "card": {"kind": "flow", "head": "내 통장까지 오는 길", "rows": ["기준금리 ▲", "시장금리·은행 조달비용 ▲", "대출·예금 금리 대체로 ▲"]}},
   {"who": "starter", "text": "3억 변동금리면, 한 번 오를 때 일 년에 75만 원.", "say": "삼억 변동금리면, 한 번 오를 때 일 년에 칠십오만 원.", "shot": "study", "on": ["starter", "family"], "act": "talk", "set": "bank", "mood": "day", "nobaby": true, "card": {"kind": "case", "head": "3억 원, 변동금리라면", "ask": "기준금리 0.25%포인트 오르면", "big": "연 +75만 원", "note": "오른 만큼 그대로 반영됐을 때"}},
@@ -81,6 +81,6 @@
   {"who": "family", "text": "어? 저 지난달에 승진했는데요!", "shot": "study", "on": ["family"], "act": "jump", "set": "bank", "mood": "day", "nobaby": true, "heads": {"family": "대상일까?"}, "cuts": [{"at": 0}]},
   {"who": "starter", "text": "대상 대출인지 먼저 확인! 거절될 수도 있어요.", "shot": "pair", "on": ["starter", "family"], "act": "nod", "set": "bank", "mood": "day", "nobaby": true},
   {"who": "starter", "text": "빌린 사람은 부담이, 맡긴 사람은 이자가 늘어요.", "shot": "study", "on": ["starter", "midlife"], "act": "talk", "set": "bank", "mood": "day", "card": {"kind": "answer", "head": "기준금리가 오르면", "rows": ["빌린 사람은 부담 ▲", "맡긴 사람은 이자 ▲"], "mark": [0, 1], "stamp": "통과"}},
-  {"who": "midlife", "text": "그럼 변동금리가 따라 움직이는, 코픽스는요?", "shot": "pair", "on": ["starter", "midlife"], "act": "look", "set": "bank", "mood": "day", "hold": 1.2, "cuts": [{"at": 0}, {"at": 0.5, "shot": "ecu", "focus": "starter"}]}
+  {"who": "midlife", "text": "그럼 변동금리가 따라 움직이는, 코픽스는요?", "shot": "pair", "on": ["starter", "midlife"], "act": "point", "set": "bank", "mood": "day", "hold": 1.2, "cuts": [{"at": 0}, {"at": 0.45, "shot": "react", "focus": "starter", "act": "stun"}]}
  ]
 }
