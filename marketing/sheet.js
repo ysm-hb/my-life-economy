@@ -10,9 +10,9 @@ export function makeSheet(ctx, W) {
   const write = (text, x, y, font, size, fill, max, align = 'left') => { do ctx.font = `${size}px ${font}`; while (ctx.measureText(text).width > max && (size -= 2) > 24); ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = fill; ctx.fillText(text, x, y); return ctx.measureText(text).width; };
   const box = (x, y, w, h, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); };
   return (s, t, punchAt, done = false) => {
-    const n = s.rows.length, top = 410, rowH = Math.min(112, 740 / n), head = 74, foot = 206, h = head + n * rowH + foot, gap = gapOf(n), last = START + (n - 1) * gap;
-    ctx.save(); const shade = ctx.createLinearGradient(0, 0, 0, 430); shade.addColorStop(0, '#0d0b2aee'); shade.addColorStop(1, '#0d0b2a00'); ctx.fillStyle = shade; ctx.fillRect(0, 0, W, 430);
-    ctx.lineJoin = 'round'; s.title.forEach((line, i) => { const y = 168 + i * 138; let size = 124; do ctx.font = `${size}px ${HEAD}`; while (ctx.measureText(line).width > 980 && (size -= 2)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 26; ctx.strokeStyle = INK; ctx.strokeText(line, W / 2, y); ctx.fillStyle = i ? MARK : '#fff'; ctx.fillText(line, W / 2, y); });
+    const n = s.rows.length, top = 540, rowH = Math.min(106, 700 / n), head = 74, foot = 206, h = head + n * rowH + foot, gap = gapOf(n), last = START + (n - 1) * gap;
+    ctx.save(); const shade = ctx.createLinearGradient(0, 0, 0, 560); shade.addColorStop(0, '#0d0b2aee'); shade.addColorStop(1, '#0d0b2a00'); ctx.fillStyle = shade; ctx.fillRect(0, 0, W, 560);
+    ctx.lineJoin = 'round'; s.title.forEach((line, i) => { const y = 312 + i * 134 /* 프로필 목록에서는 위아래 240씩 잘린다 */; let size = 124; do ctx.font = `${size}px ${HEAD}`; while (ctx.measureText(line).width > 980 && (size -= 2)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 26; ctx.strokeStyle = INK; ctx.strokeText(line, W / 2, y); ctx.fillStyle = i ? MARK : '#fff'; ctx.fillText(line, W / 2, y); });
     ctx.save(); ctx.shadowColor = '#0009'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14; box(X, top, WIDE, h, 30, PAPER); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.roundRect(X, top, WIDE, h, 30); ctx.clip(); ctx.fillStyle = INK; ctx.fillRect(X, top, WIDE, head); write(s.cols[0], LEFT, top + head / 2 + 2, BODY, 42, '#cfcbe8', 400); write(s.cols[1], RIGHT, top + head / 2 + 2, BODY, 42, '#cfcbe8', 430, 'right');
     s.rows.forEach(([label, value], i) => {

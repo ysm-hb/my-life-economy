@@ -387,7 +387,7 @@ function drawStage(line, idx, t, dur, voiceEnd, global, lift = 0) {
   else if (line.shot === 'ecu' || line.shot === 'react') { const big = line.shot === 'ecu', me = line.focus ?? (on.includes(line.who) ? line.who : on[0]), a = (line.angle ?? side * .3) + drift * .1; put(me, 0, 0, 0); const mon = me === 'monster', y = mon ? 2.1 : 2.22 * actors[me].g.scale.y + actors[me].g.position.y, d = (big ? 3.7 : 6.1) * (mon ? 1.75 : 1) * (1 - push * .07); look(Math.sin(a) * d, y + (line.tilt ?? (big ? .1 : .25)), Math.cos(a) * d, 0, y - (big ? .22 : .5) - (mon ? (big ? .75 : .55) : FILM ? .12 : 0), 0); }
   else if (line.shot === 'over') { const me = on.includes(line.who) ? line.who : on[0], other = on.find(x => x !== me); put(me, -.55 * side, -.6, .12 * side); if (other) put(other, 1.25 * side, 3.3, Math.PI - .25 * side); look(1.05 * side + drift * .4, 2.75, 9.4 - push * .6, -.35 * side, 1.95, 0); }
   else if (line.shot === 'study') { const n = on.length, d = (n > 2 ? 11.6 : 9.8) - push * .5; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * (n > 2 ? 1.42 : 1.75), id === line.who ? .5 : 0, -k * .2); }); look(drift * .5 * side, 3, d, 0, n > 2 ? 2.45 : n === 1 ? 2.15 : 2.68, 0); }
-  else if (line.shot === 'sheet') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * 1.9 - .25, 0, -k * .2); }); look(Math.sin(global * .5) * .35, 4.6, 12.6, 0, 5.15, 0); }
+  else if (line.shot === 'sheet') { const n = on.length; on.forEach((id, i) => { const k = i - (n - 1) / 2; put(id, k * 1.9 - .25, 0, -k * .2); }); look(Math.sin(global * .5) * .35, 4.7, 13.4, 0, 5.75, 0); }
   else if (line.shot === 'steps') { const [x, y] = stairs.place(line, BEFORE?.line, t); put(on[0], x, .1, 0, .8); actors[on[0]].g.position.y += y; look(drift * 1.2, 3, 19.4 - push * .8, 0, 1.95, 0); }
   else if (line.shot === 'aerial') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.5, 1.2, 0)); look(drift * 3 + 5, 11 - push * 1.6, 17 - push * 2, 0, 1.2, -1.5); }
   else if (line.shot === 'floor') { on.forEach((id, i) => put(id, (i - (on.length - 1) / 2) * 1.9, i ? -.4 : .8, 0)); look(-1.6 * side + drift * .8, .5, 9.6 - push * .9, .2 * side, 2.5, 0); }
@@ -516,17 +516,17 @@ window.covers = () => {
 window.art = kind => { // 채널 프로필 사진(원으로 잘림)과 배너(휴대전화에서는 가운데 1546x423만 보임)
   const banner = kind === 'banner', w = banner ? 2560 : 1024, h = banner ? 1440 : 1024; out.width = w; out.height = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sun.shadow.camera.left = -18; sun.shadow.camera.updateProjectionMatrix();
   drawStage({ who: '', act: 'warm', on: ['starter'], shot: 'burst' }, 0, 1, 3, 9, 0); Object.values(actors).forEach(a => a.g.visible = false);
-  const line = { who: '', act: 'warm', on: banner ? ['student', 'midlife', 'starter', 'family', 'senior'] : ['student', 'senior'] };
+  const line = { who: '', act: 'warm', on: banner ? ['student', 'midlife', 'starter', 'family', 'senior'] : ['starter'] };
   const stand = (id, x, y, z, ry, i) => { const a = actors[id]; pose(a, line, 1, 3, i, 0); a.g.visible = true; a.g.position.set(x, y, z); a.g.rotation.y = ry; joints(a); };
   hemi.color.set('#fff1e0'); hemi.intensity = 1.6; sun.color.set('#ffd9a0'); sun.intensity = 2.6; rim.color.set('#ff9a7a'); rim.intensity = 1.6; ctx.clearRect(0, 0, w, h);
   if (banner) {
     sets.town.visible = riser.visible = true; line.on.forEach((id, i) => { const k = i - 2, back = i % 2; stand(id, k * (back ? 1.3 : 1.12), back ? 1.05 : 0, back ? -1 : 1.2, -k * .06, i); });
     look(-3.5, 3.3, 21.5, -3.5, 2.35, 0); const g = ctx.createLinearGradient(0, 0, 0, h * .75); g.addColorStop(0, '#ff9a6b'); g.addColorStop(1, '#ffe7b3'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const words = (text, y, size, fill) => { ctx.font = `${size}px Jua`; ctx.lineWidth = size * .24; ctx.strokeStyle = INK; ctx.strokeText(text, 540, y); ctx.fillStyle = fill; ctx.fillText(text, 540, y); };
-    words('내 생에 경제', 680, 144, GOLD); words('블록 마을에 숨은 돈 이야기', 812, 58, '#fff');
+    words('내 생에 경제', 680, 144, GOLD); words('하루 한 장, 내 돈 계산표', 812, 58, '#fff');
   } else {
-    stand('senior', .98, .12, 0, -.16, 1); stand('student', -.86, -.22, .25, .16, 0); actors.senior.head.rotation.z = .1; actors.student.head.rotation.z = -.1;
-    look(.06, 2.5, 7, .06, 2.32, 0); ctx.fillStyle = '#ffc93a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#ffd960'; ctx.beginPath(); ctx.arc(w / 2, h / 2, w * .42, 0, 7); ctx.fill(); gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
+    stand('starter', 0, 0, 0, -.12, 0); actors.starter.head.rotation.z = -.06; // 은행원 지망생 윤수빈
+    look(0, 2.5, 6.1, 0, 2.2, 0); ctx.fillStyle = '#ffc93a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#ffd960'; ctx.beginPath(); ctx.arc(w / 2, h / 2, w * .42, 0, 7); ctx.fill(); gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
   }
   return out.toDataURL(banner ? 'image/jpeg' : 'image/png', .93);
 };

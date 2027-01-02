@@ -128,7 +128,8 @@ def sheet(ep):
     table = "\n".join(f"{a} → {b}" for a, b in ep["sheet"]["rows"])
     facts = "\n".join(f"- {f['source']} ({f['checked'].replace('-', '.')} 확인) {f['url']}".rstrip() for f in ep["facts"])
     note, word = "AI로 만든 영상과 목소리예요. 일반적인 경제 공부 자료이고 대출, 투자 권유가 아니에요.", ep["word"].replace(" ", "")
-    body = f"{ep['summary']}\n\n{table}\n({ep['sheet']['note']})\n\n✔ {ep['todo']}\n💬 {ep['ask']}"
+    follow = "📌 저장해 두고 내 줄을 찾아보세요. 매일 낮 12시에 돈 계산표가 한 장씩 올라와요."
+    body = f"{ep['summary']}\n\n{table}\n({ep['sheet']['note']})\n\n✔ {ep['todo']}\n💬 {ep['ask']}\n{follow}"
     return f"""## 유튜브 쇼츠
 
 **제목**
