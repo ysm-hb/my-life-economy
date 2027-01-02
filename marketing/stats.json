@@ -100,5 +100,29 @@
     "reach": 113,
     "watch": 8.79,
     "length": 71.4
+  },
+  {
+    "at": "2027-01-02T10:47Z",
+    "episode": "019-cofix",
+    "platform": "youtube",
+    "views": 130,
+    "likes": 1,
+    "comments": 0
+  },
+  {
+    "at": "2027-01-02T10:47Z",
+    "episode": "021-total-interest",
+    "platform": "youtube",
+    "views": 1513,
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "at": "2027-01-02T10:47Z",
+    "episode": "018-base-rate",
+    "platform": "youtube",
+    "views": 198,
+    "likes": 1,
+    "comments": 1
   }
 ]
