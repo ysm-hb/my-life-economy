@@ -166,7 +166,8 @@ def main():
     lines = [*episode["lines"], {**episode["end"], "after": episode.get("look") == "film"}]
     if episode.get("format") == "sheet":  # 한 장 표: 줄이 다 채워진 뒤에 답을 말하고, 여운 없이 처음으로 돌아간다
         n = len(episode["sheet"]["rows"])
-        lines[0] = {**lines[0], "sheet": n, "until": .9 + n * min(.42, 3.4 / n) + .5}
+        guess = episode["sheet"]["hot"] if episode["sheet"].get("guess") else None  # 맞혀 보는 표: 답하기 전에 생각할 틈을 둔다
+        lines[0] = {**lines[0], "sheet": n, "guess": guess, "until": .9 + n * min(.42, 3.4 / n) + (.5 if guess is None else 1.3)}
         lines[1] = {**lines[1], "after": False, "tail": 1.6}
     elif episode.get("next"):  # 이어지는 이야기는 "2편에서 계속"이 뜰 틈을 둔다
         lines[-2] = {**lines[-2], "hold": lines[-2].get("hold", 0) + .8}

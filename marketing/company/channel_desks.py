@@ -129,6 +129,9 @@ def sheet(ep):
     facts = "\n".join(f"- {f['source']} ({f['checked'].replace('-', '.')} 확인) {f['url']}".rstrip() for f in ep["facts"])
     note, word = "AI로 만든 영상과 목소리예요. 일반적인 경제 공부 자료이고 대출, 투자 권유가 아니에요.", ep["word"].replace(" ", "")
     follow = "📌 저장해 두고 내 줄을 찾아보세요. 매일 낮 12시에 돈 계산표가 한 장씩 올라와요."
+    if ep["sheet"].get("guess"):  # 정답은 영상에서 보게 하고, 글에는 스포일러를 마지막에 둔다
+        rows, hot = ep["sheet"]["rows"], ep["sheet"]["hot"]
+        table = "\n".join(f"{a} → {'영상에서 맞혀 보세요' if i == hot else b}" for i, (a, b) in enumerate(rows)) + f"\n\n정답: {rows[hot][0]} {rows[hot][1]}"
     body = f"{ep['summary']}\n\n{table}\n({ep['sheet']['note']})\n\n✔ {ep['todo']}\n💬 {ep['ask']}\n{follow}"
     return f"""## 유튜브 쇼츠
 

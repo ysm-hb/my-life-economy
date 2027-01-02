@@ -70,6 +70,8 @@
 | [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) | MIT | 따라잡기 연구: 조회수를 그 채널의 보통 편과 견주기, 계정관리: 고칠 것 하나만 고르기 |
 | [youtube-skills](https://github.com/sergebulaev/youtube-skills) | MIT | 제목 연구: 제목과 첫 3초가 같은 약속을 지키기 |
 | [feynman-tutor](https://github.com/koukekoukej-glitch/feynman-tutor) | MIT | 뉴스 단어 교육: 배우는 사람이 직접 설명하게 하고 막히는 곳을 묻기 |
+| [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT | 단골 만들기: 프로필은 3초 안에 더 볼 까닭을 주는 곳, 고정 영상 세 개 |
+| [viral-teardown-testing](https://github.com/SaifMHAlrefay/viral-teardown-testing) | MIT | 실험, 눈길 붙잡기: 숫자 읽는 차례, 한 번에 하나만 바꾸기 |
 | [visual-skills](https://github.com/smixs/visual-skills) | CC BY 4.0 | 시나리오, 편집 |
 
 visual-skills 저작자 표시: Serge Shima — github.com/smixs/visual-skills (원칙을 요약하고 고쳐 씀).

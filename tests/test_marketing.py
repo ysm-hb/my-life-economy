@@ -95,6 +95,7 @@ class Marketing(unittest.TestCase):
             change(bad)
             self.assertIn(expect, "; ".join(review_desk.check(bad, "")))
         kit = channel_desks.run(ep)
+        ep["sheet"].update(guess=False)
         for word in (ep["title"], " → ".join(ep["sheet"]["rows"][-1]), "AI로 만든"):
             self.assertIn(word, kit)
 
@@ -104,6 +105,8 @@ class Marketing(unittest.TestCase):
         self.assertEqual(sorted(r["views"] for r in account_desk.latest(rows)), [300, 120000])
         best = account_desk.report(rows, {"a": "study", "b": "sheet"})
         self.assertEqual([(r["format"], r["median"], r["goal"]) for r in best], [("sheet", 120000, 1), ("study", 300, 0)])
+        self.assertEqual(account_desk.grip({"views": 635, "reach": 400, "watch": 4.4, "length": 8.8, "saves": 2}), "끝까지의 50% 시청, 천 명에 저장 5.0")
+        self.assertEqual(account_desk.grip({"views": 10}), "")
 
     def test_tidy(self):
         def on(who, shot, people):
