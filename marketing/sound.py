@@ -170,7 +170,7 @@ def main():
         lines[0] = {**lines[0], "sheet": n, "guess": guess, "until": .9 + n * min(.42, 3.4 / n) + (.5 if guess is None else 1.3)}
         lines[1] = {**lines[1], "after": False, "tail": 1.6}
     elif episode.get("next"):  # 이어지는 이야기는 "2편에서 계속"이 뜰 틈을 둔다
-        lines[-2] = {**lines[-2], "hold": lines[-2].get("hold", 0) + .8}
+        lines[-2] = {**lines[-2], "hold": lines[-2].get("hold", 0) + 1.8}  # 말이 끝난 뒤에 어두워지게 (stage.js의 1.3 + .5)
     if "--remix" in sys.argv:
         with np.load(out / "voices.npz") as saved:
             voices = [saved[f"v{i}"] / 32767 for i in range(len(lines))]
