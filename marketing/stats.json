@@ -14,5 +14,21 @@
     "views": 30,
     "likes": 1,
     "comments": 0
+  },
+  {
+    "at": "2027-01-02T00:23Z",
+    "episode": "018-base-rate",
+    "platform": "youtube",
+    "views": 191,
+    "likes": 1,
+    "comments": 1
+  },
+  {
+    "at": "2027-01-02T00:23Z",
+    "episode": "018-base-rate",
+    "platform": "instagram",
+    "views": 55,
+    "likes": 1,
+    "comments": 0
   }
 ]

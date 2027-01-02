@@ -1,0 +1,296 @@
+{
+ "id": "024-exchange",
+ "format": "study",
+ "look": "film",
+ "day": 27,
+ "badge": "은행 면접 D-27 · 환율",
+ "title": "100달러 신발의 배신",
+ "word": "환율",
+ "headline": "100달러 신발이 왜 13만 원에서 14만 원이 됐을까?",
+ "summary": "환율은 우리 돈과 외국 돈을 바꾸는 비율이에요. 환율이 오르면 달러로 사 오는 물건의 원화값이 올라요. 반대로 달러를 받는 사람은 원화로 더 많이 받아요. 1,300원과 1,400원은 이해를 돕는 예시예요.",
+ "todo": "해외 결제 전에 오늘 환율과 카드 수수료까지 더한 원화값 보기",
+ "ask": "환율 때문에 사려다 그만둔 물건이 있나요?",
+ "next": "다음 단어: 변동금리",
+ "disclaimer": "자료: 한국은행 경제교육, 직접 계산 (환율은 예시)",
+ "facts": [
+  {
+   "text": "환율이 오르면 수입 물건의 원화 가격이 오르고 국내 물가도 오를 수 있다. 수출하는 쪽은 같은 달러로 원화를 더 받는다.",
+   "source": "한국은행 경제교육: 환율따라 변하는 수출입물가",
+   "url": "https://www.bok.or.kr/portal/bbs/B0000218/view.do?nttId=10017507&menuNo=200147",
+   "checked": "2027-01-02"
+  },
+  {
+   "text": "계산: 100달러 × 1,300원 = 13만 원, 100달러 × 1,400원 = 14만 원, 차이 1만 원. 1300원, 1400원, 1달러는 이해를 돕는 예시.",
+   "source": "직접 계산",
+   "url": "",
+   "checked": "2027-01-02"
+  }
+ ],
+ "cover": {
+  "who": "student",
+  "act": "shock"
+ },
+ "end": {
+  "who": "narrator",
+  "text": "매일 뉴스 단어 공부, 내 생에 경제."
+ },
+ "lines": [
+  {
+   "who": "student",
+   "text": "100달러 신발인데, 왜 만 원을 더 내래?!",
+   "shot": "study",
+   "on": [
+    "student"
+   ],
+   "act": "shock",
+   "set": "home",
+   "mood": "day",
+   "say": "백 달러 신발인데, 왜 만 원을 더 내래?!",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.6,
+     "shot": "react",
+     "focus": "student"
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "신발값은 그대로예요. 오른 건, 환율!",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "student",
+     "act": "stun"
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "우리 돈과 외국 돈을, 바꾸는 비율이에요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "talk",
+   "set": "home",
+   "mood": "day",
+   "card": {
+    "kind": "term",
+    "word": "환율",
+    "rows": [
+     "우리 돈과 외국 돈을",
+     "바꾸는 비율"
+    ]
+   }
+  },
+  {
+   "who": "starter",
+   "text": "1300원일 땐 13만 원, 1400원이면 14만 원!",
+   "shot": "study",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "talk",
+   "set": "home",
+   "mood": "day",
+   "say": "천삼백 원일 땐 십삼만 원, 천사백 원이면 십사만 원!",
+   "card": {
+    "kind": "case",
+    "head": "똑같은 100달러 신발",
+    "ask": "1달러 1,300원 → 13만 원",
+    "big": "14만 원",
+    "note": "1달러가 1,400원일 때 · 예시"
+   }
+  },
+  {
+   "who": "student",
+   "text": "신발이 아니라, 내 돈이 약해진 거네…",
+   "shot": "close",
+   "on": [
+    "student"
+   ],
+   "act": "sad",
+   "set": "home",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "family",
+   "text": "난 해외 직구 안 하니까, 상관없지?",
+   "shot": "study",
+   "on": [
+    "family"
+   ],
+   "act": "talk",
+   "set": "market",
+   "mood": "day",
+   "nobaby": true,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "기름이랑 밀은, 외국에서 사 오거든요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "family"
+   ],
+   "act": "talk",
+   "set": "market",
+   "mood": "day",
+   "nobaby": true,
+   "card": {
+    "kind": "flow",
+    "head": "직구를 안 해도 오는 길",
+    "rows": [
+     "환율 ▲",
+     "수입 재료값 ▲",
+     "우리 동네 물가 ▲"
+    ]
+   }
+  },
+  {
+   "who": "family",
+   "text": "그럼 내 빵값까지?!",
+   "shot": "close",
+   "on": [
+    "family"
+   ],
+   "act": "shock",
+   "set": "market",
+   "mood": "day",
+   "nobaby": true,
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "senior",
+   "text": "난 좋던데? 딸이 달러로 용돈을 보내거든!",
+   "shot": "study",
+   "on": [
+    "senior"
+   ],
+   "act": "jump",
+   "set": "market",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "맞아요. 같은 달러로, 원화를 더 받으시죠.",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "senior"
+   ],
+   "act": "nod",
+   "set": "market",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "해외 결제 전엔, 수수료까지 더한 값을 보세요.",
+   "shot": "study",
+   "on": [
+    "starter",
+    "student"
+   ],
+   "act": "point",
+   "set": "home",
+   "mood": "day",
+   "card": {
+    "kind": "check",
+    "head": "해외 결제 전에",
+    "rows": [
+     "오늘 환율",
+     "수수료 더한 원화값"
+    ]
+   }
+  },
+  {
+   "who": "midlife",
+   "text": "그럼 환율이 오르면, 좋습니까? 나쁩니까?",
+   "shot": "pair",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "cuts": [
+    {
+     "at": 0
+    },
+    {
+     "at": 0.55,
+     "shot": "react",
+     "focus": "starter",
+     "act": "stun"
+    }
+   ]
+  },
+  {
+   "who": "starter",
+   "text": "달러를 쓰면 부담, 달러를 받으면 이득!",
+   "shot": "study",
+   "on": [
+    "starter",
+    "midlife"
+   ],
+   "act": "point",
+   "set": "bank",
+   "mood": "day",
+   "card": {
+    "kind": "answer",
+    "head": "면접 한 줄 답",
+    "rows": [
+     "달러를 쓰면 부담",
+     "달러를 받으면 이득"
+    ],
+    "mark": [
+     1
+    ],
+    "stamp": "통과"
+   }
+  }
+ ]
+}
